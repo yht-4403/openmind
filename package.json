@@ -1,0 +1,45 @@
+{
+  "name": "jc-mindmap",
+  "version": "0.6.1",
+  "private": true,
+  "description": "本地中文思维导图编辑器、命令行、Node.js SDK 和 MCP 服务",
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "test:ui": "node tests/browser.cjs && node tests/rail.cjs && node tests/vault.cjs && node tests/precision.cjs && node tests/editor.cjs && node tests/reading.cjs",
+    "mcp": "node scripts/cli.cjs mcp",
+    "cli": "node scripts/cli.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  },
+  "main": "lib/index.cjs",
+  "bin": {
+    "jc-mindmap": "scripts/cli.cjs"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "src",
+    "index.html",
+    "vendor",
+    "skills",
+    "examples",
+    "THIRD_PARTY.md",
+    "UI-GUIDE.md",
+    "API.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yht-4403/jc-mindmap.git"
+  },
+  "homepage": "https://github.com/yht-4403/jc-mindmap#readme",
+  "license": "MIT"
+}

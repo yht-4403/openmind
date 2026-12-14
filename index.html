@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<!-- JC MindMap
+MIT License
+
+Copyright (c) 2026 JC MindMap contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<!-- Mind Elixir 5.11.2
+MIT License
+
+Copyright (c) 2019 DjZhou
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>枝图 · JC MindMap</title>
+<link rel="stylesheet" href="vendor/mind-elixir/MindElixir.css">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body data-view="outline">
+<header>
+ <button id="railToggle" data-icon="rail" title="显示或收起侧栏" aria-label="显示或收起侧栏" aria-controls="rail"></button>
+ <div class="crumb"><button id="library" aria-label="切换本机导图">我的文档</button><span>/</span><span id="title"></span></div>
+ <button id="linkNote" data-icon="link" title="关联笔记或插入图片" aria-label="关联笔记或插入图片"><span>关联笔记</span></button>
+ <span id="status" role="status"></span>
+ <button id="toggle" class="switch" title="切换视图  ⌘ + ⌥ + ⇧ + M"></button>
+ <button id="fold" data-icon="levels" aria-label="展开或折叠主题" title="展开或折叠主题"></button>
+ <button id="paste" data-icon="paste" aria-label="粘贴 AI 大纲" title="粘贴 AI 大纲"><span>粘贴大纲</span></button>
+ <button id="export" data-icon="export" aria-label="导出" title="导出"></button>
+ <button id="extra" data-icon="more" aria-label="更多" title="更多"></button>
+</header>
+<div id="workspace">
+ <aside id="rail" aria-label="本机导图和知识库" hidden>
+  <div class="railTop">
+   <button id="spaceName" aria-label="本机工作区">
+    <svg class="avatar" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ebe2c3"/><circle cx="21" cy="9" r="4" fill="#d7ae67"/><path fill="#828570" d="M0 16L10 6l9 11 6-5 7 7v13H0Z"/><path fill="#3c4a40" d="M0 18l7-5 10 8 7-4 8 4v11H0z"/><path fill="#ece7d5" d="M9 32q20-6 3-11 24 4 6 11z"/></svg>
+    <span>枝图</span><span data-icon="down"></span>
+   </button>
+   <button id="hideRail" data-icon="rail" aria-label="关闭侧栏" title="收起侧栏"></button>
+  </div>
+  <div class="railSearch">
+   <button id="startFind" data-icon="search" aria-label="搜索文档"><span>⌘+⇧+F</span></button>
+   <button id="newMap" data-icon="plus" aria-label="新建" title="新建"></button>
+  </div>
+  <div class="railScroll" role="region" aria-label="文档列表" tabindex="0">
+   <button id="aiOutline" class="navLine" data-icon="spark">粘贴大纲<span class="aiMark">AI</span></button>
+   <button id="templates" class="navLine" data-icon="sheets">导图模板</button>
+   <div class="railCaption">我的文档</div>
+   <button class="navLine navMode" id="recentTab" data-icon="clock">最近编辑</button>
+   <button class="navLine navMode" id="starTab" data-icon="bolt">快速访问</button>
+   <div class="railGroup"><button class="navLine navMode" id="draftTab" data-icon="folder">全部文档</button><button class="groupPlus" id="addDoc" data-icon="plus" aria-label="新建本机文档"></button></div>
+   <div id="railList"></div>
+   <div id="vaultSection">
+    <div class="railCaption">本地知识库</div>
+    <div class="railGroup"><button class="navLine navMode" id="notesTab" data-icon="books"><span id="vaultLabel">连接知识库</span></button>
+    <button id="refreshVault" class="groupPlus" data-icon="refresh" aria-label="刷新目录" title="刷新目录"></button></div>
+    <div id="vaultList"></div>
+   </div>
+  </div>
+  <footer id="railBottom">
+   <button id="pickRoot" data-icon="folder" title="连接或切换 Markdown 文件夹">连接文件夹</button>
+   <button id="bin" data-icon="trash">回收站</button>
+  </footer>
+  <div id="searchPane" hidden>
+   <div class="searchTop">搜索<button id="stopFind" data-icon="close" aria-label="关闭搜索"></button></div>
+   <div class="finder"><span data-icon="search"></span><input type="search" id="findMap" placeholder="⌘+⇧+F" aria-label="搜索笔记和导图"><button id="scope" data-icon="filter" aria-label="筛选范围"></button></div>
+   <div id="results" role="region" aria-label="搜索结果" tabindex="0"></div>
+  </div>
+ </aside>
+ <button id="shade" hidden aria-label="返回画布"></button>
+<main>
+ <article id="paper" aria-label="大纲笔记">
+  <div id="note">
+   <h1 id="topic" contenteditable="plaintext-only" spellcheck="false" aria-label="文档标题"></h1>
+   <div id="rows" tabindex="-1" role="group" aria-label="大纲主题"></div>
+   <button id="append" data-icon="plus" aria-label="添加一级主题">添加主题</button>
+   <div id="count"></div>
+  </div>
+  <nav id="marks" aria-label="跳转到主题"></nav>
+ </article>
+ <div id="batch" role="toolbar" aria-label="批量编辑" hidden>
+  <span id="batchCount" role="status"></span>
+  <button data-cmd="outdent" title="提升一级　Shift + Tab">提升</button>
+  <button data-cmd="indent" title="缩进一级　Tab">缩进</button>
+  <button data-cmd="up" title="上移　Alt + ↑">上移</button>
+  <button data-cmd="down" title="下移　Alt + ↓">下移</button>
+  <button data-cmd="fold" title="折叠　←">折叠</button>
+  <button data-cmd="expand" title="展开　→">展开</button>
+  <button data-cmd="copy" data-icon="copy" title="复制所选分支" aria-label="复制所选分支"></button>
+  <button data-cmd="delete" data-icon="trash" title="删除所选分支" aria-label="删除所选分支"></button>
+  <button data-cmd="cancel" data-icon="close" title="取消选择　Esc" aria-label="取消选择"></button>
+ </div>
+ <section id="scene" aria-label="思维导图">
+  <div id="map"></div>
+  <div id="dock">
+   <button id="percent" aria-label="缩放">100%</button>
+   <button id="layout" aria-label="结构" data-icon="right"></button>
+   <button id="theme" aria-label="配色" data-icon="palette"></button>
+   <button id="reading" aria-label="阅读模式" title="阅读模式">普通</button>
+   <div id="zoomBox" class="fly" hidden>
+    <button id="fit" data-icon="fit" aria-label="适应画布" title="适应画布"></button>
+    <button id="less" data-icon="less" aria-label="缩小" title="缩小"></button>
+    <input type="range" id="slider" min="5" max="200" step="1" aria-label="缩放比例">
+    <button id="more" data-icon="plusZoom" aria-label="放大" title="放大"></button>
+    <button id="reset" title="恢复原始大小">100%</button>
+   </div>
+   <div id="layoutBox" class="fly" hidden><h2>结构</h2><div class="choices"></div></div>
+   <div id="themeBox" class="fly" hidden><h2>配色<button id="restoreColor">恢复默认</button></h2><div class="choices"></div><label>背景色<input type="color" id="background"></label></div>
+  </div>
+  <div id="guide" hidden>
+   <button id="readPrev" title="上一步 ↑" aria-label="上一步">↑</button>
+   <span id="readStep" aria-live="polite"></span>
+   <button id="readNext" title="下一步 ↓" aria-label="下一步">↓</button>
+   <button id="readExit" title="退出引导 Esc">看全图</button>
+  </div>
+  <div id="selection" hidden>
+   <button id="editNode" data-icon="edit">改字</button>
+   <button id="addChild" data-icon="plus">子主题</button>
+   <button id="addSibling" data-icon="list">同级</button>
+   <button id="copyBranch" data-icon="copy">复制分支</button>
+   <button id="deleteNode" data-icon="trash" aria-label="删除节点" title="删除节点"></button>
+  </div>
+ </section>
+</main>
+</div>
+<div id="menu" hidden></div>
+<input hidden id="file" type="file" accept=".md,.markdown,.txt,.json">
+<dialog id="modal" aria-labelledby="heading">
+ <div class="head"><h2 id="heading"></h2><button id="dismiss" aria-label="关闭" data-icon="close"></button></div>
+ <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="vendor/mind-elixir/MindElixir.iife.js"></script>
+<script src="src/core.js"></script>
+<script src="src/outline.js"></script>
+<script src="src/controls.js"></script>
+<script src="src/branches.js"></script>
+<script src="src/editor.js"></script>
+<script src="src/notes.js"></script>
+<script src="src/folder.js"></script>
+<script src="src/scroll.js"></script>
+<script src="src/sidebar.js"></script>
+<script src="src/app.js"></script>
+</body></html>
