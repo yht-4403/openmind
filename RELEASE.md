@@ -13,3 +13,9 @@
 ## README 演示
 
 安装 Chrome、FFmpeg 和 WebP 命令行工具后先执行 `npm run build`。运行 `node scripts/readme-motion.cjs` 检查各视口关键帧，再用 `node scripts/readme-motion.cjs --render` 输出 12 秒的循环 WebP 与 60 fps MP4。文件保存在 test-results/motion。只将成品放入版本附件。重新录制前使用空的帧目录。
+
+## README 多语言与示例图
+
+根目录 README.md 使用简体中文。繁体中文、英文、日文和韩文分别在 docs/zh-TW、docs/en、docs/ja 和 docs/ko。涉及界面路径、安装和隐私的更改需同步到各语言版。外语版保留简体中文的实际按钮名。
+
+修改各版的第一段 Markdown 示例后，执行 `npm run build` 和 `node scripts/readme-examples.cjs`。脚本调用离线编辑器，分别导出桌面和手机宽度的浅色、深色 SVG。发布前运行 `npm test`，确认本地链接、示例和插图一致。更换演示时检查各版指向的 Release 附件。
