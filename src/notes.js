@@ -25,7 +25,7 @@
     if(d.version!==1||!noteName(d.note)||typeof d.map?.text!=='string'||
       !Number.isInteger(d.map.layout)||d.map.layout<0||d.map.layout>2||
       !Number.isInteger(d.map.theme)||d.map.theme<0||d.map.theme>8||
-      !/^[a-f0-9]{64}$/.test(d.pngSha256))throw Error('枝图源文件格式不正确。')
+      !/^[a-f0-9]{64}$/.test(d.pngSha256))throw Error('导图源文件格式不正确。')
     return {...d,map:source(d.map)}
   }
 

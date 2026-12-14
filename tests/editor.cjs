@@ -27,7 +27,7 @@ const fs=require('node:fs')
  },type)
  try{
   fs.mkdirSync('test-results',{recursive:true})
-  await p.goto(pathToFileURL(path.resolve('dist/JC-MindMap.html')).href)
+  await p.goto(pathToFileURL(path.resolve('dist/open-mubu.html')).href)
   await line('全景交代环境').click()
   await press('Shift+ArrowDown')
   assert.deepEqual(await state(),['全景交代环境','中景记录人物动作'])

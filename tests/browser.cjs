@@ -5,7 +5,7 @@ const {pathToFileURL}=require('node:url')
 const fs=require('node:fs')
 const out=path.resolve('test-results')
 fs.mkdirSync(out,{recursive:true})
-const url=pathToFileURL(path.resolve('dist/JC-MindMap.html')).href
+const url=pathToFileURL(path.resolve('dist/open-mubu.html')).href
 async function run(){
  const b=await chromium.launch({channel:'chrome',headless:true})
  try{

@@ -367,7 +367,7 @@ function mountLibrary(){
     }else treeRows(notesList,target)
     if(!notesList.length)target.append(el('empty','没有匹配的笔记'))
     for(const m of index.orphans)target.append(row(nameOf(m.data.map),'原笔记已移动，打开后可重新关联','map',()=>openMap(m)))
-    info.textContent=index.notes.size+' 篇笔记 · '+[...index.notes.values()].reduce((a,n)=>a+n.maps.length,0)+' 张枝图'+(index.skipped?' · '+index.skipped+' 项跳过':'')
+    info.textContent=index.notes.size+' 篇笔记 · '+[...index.notes.values()].reduce((a,n)=>a+n.maps.length,0)+' 张导图'+(index.skipped?' · '+index.skipped+' 项跳过':'')
     target.append(info)
   }
   async function refresh(){

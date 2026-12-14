@@ -15,7 +15,7 @@ fs.mkdirSync(out,{recursive:true})
  const shot=name=>p.screenshot({path:path.join(out,'rail-'+name+'.png')})
  const menu=label=>p.locator('#menu').getByText(label,{exact:true}).click()
  try{
-   await p.goto(pathToFileURL(path.resolve('dist/JC-MindMap.html')).href)
+   await p.goto(pathToFileURL(path.resolve('dist/open-mubu.html')).href)
    assert.equal((await p.locator('#rail').boundingBox()).width,271)
    assert(await p.locator('#shade').isHidden())
    await p.click('#newMap')

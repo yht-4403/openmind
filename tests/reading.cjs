@@ -10,7 +10,7 @@ const sdk=require('../lib/index.cjs')
  p.setDefaultTimeout(3200)
  const errors=[]
  p.on('pageerror',e=>{errors.push(e.message);console.error(e)})
- const data=fs.readFileSync('examples/枝图用法.md','utf8')
+ const data=fs.readFileSync('examples/导图用法.md','utf8')
  const demo=path.join(out,'guide.html')
  fs.writeFileSync(demo,sdk.render(data,{reading:'guided',format:'html'}))
  await p.goto(pathToFileURL(demo).href)

@@ -1,6 +1,6 @@
 {
-  "name": "jc-mindmap",
-  "version": "0.6.1",
+  "name": "open-mubu",
+  "version": "0.7.0",
   "private": true,
   "description": "本地中文思维导图编辑器、命令行、Node.js SDK 和 MCP 服务",
   "scripts": {
@@ -22,6 +22,7 @@
   },
   "main": "lib/index.cjs",
   "bin": {
+    "open-mubu": "scripts/cli.cjs",
     "jc-mindmap": "scripts/cli.cjs"
   },
   "files": [
@@ -34,12 +35,13 @@
     "examples",
     "THIRD_PARTY.md",
     "UI-GUIDE.md",
+    "GUIDE.md",
     "API.md"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yht-4403/jc-mindmap.git"
+    "url": "git+https://github.com/yht-4403/open-mubu.git"
   },
-  "homepage": "https://github.com/yht-4403/jc-mindmap#readme",
+  "homepage": "https://github.com/yht-4403/open-mubu#readme",
   "license": "MIT"
 }

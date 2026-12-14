@@ -17,5 +17,5 @@ module.exports=bundle
 if(require.main===module){
   const dist=path.join(__dirname,'../dist')
   fs.mkdirSync(dist,{recursive:true})
-  fs.writeFileSync(path.join(dist,'JC-MindMap.html'),bundle())
+  fs.writeFileSync(path.join(dist,'open-mubu.html'),bundle())
 }

@@ -1,6 +1,6 @@
 interface:
-  display_name: "JC MindMap Latest"
-  short_description: "读取正文提炼层级，调用本机枝图生成横向导图，按需关联 Markdown 笔记"
+  display_name: "Open Mubu"
+  short_description: "读取正文提炼层级，调用本机 Open Mubu 生成横向导图，按需关联 Markdown 笔记"
   default_prompt: "使用 $jc-mindmap-latest 阅读正文，提炼要点，生成一张从左向右的直角思维导图。"
 policy:
   allow_implicit_invocation: true

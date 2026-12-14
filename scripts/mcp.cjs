@@ -38,7 +38,7 @@ function start(){
       if(typeof params?.protocolVersion!=='string')return fail(id,-32602,'缺少协议版本。')
       state='waiting'
       return ok({protocolVersion:supported.includes(params.protocolVersion)?params.protocolVersion:supported[0],
-        capabilities:{tools:{listChanged:false}},serverInfo:{name:'jc-mindmap',version}})
+        capabilities:{tools:{listChanged:false}},serverInfo:{name:'open-mubu',version}})
     }
     if(state!=='ready')return fail(id,-32002,'尚未初始化。')
     if(method==='tools/list')return ok({tools:[tool]})

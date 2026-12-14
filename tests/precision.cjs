@@ -9,7 +9,7 @@ fs.mkdirSync(out,{recursive:true})
  try{
   const p=await browser.newPage({viewport:{width:1250,height:760},offline:true,reducedMotion:'reduce'})
   p.setDefaultTimeout(3500)
-  await p.goto(pathToFileURL(path.resolve('dist/JC-MindMap.html')).href)
+  await p.goto(pathToFileURL(path.resolve('dist/open-mubu.html')).href)
   const shortWidth=await p.locator('.railScroll').evaluate(s=>s.clientWidth)
   await p.locator('.railScroll + .scrollTrack').waitFor({state:'hidden'})
   const fixed=async()=>p.evaluate(()=>['.railTop','.railSearch','#railBottom'].map(s=>document.querySelector(s).getBoundingClientRect().y))

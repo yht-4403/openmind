@@ -5,11 +5,11 @@ const {themes}=require('../lib/index.cjs')
 function run(args){
   let mode=args[0]
   if(mode==='--help'||mode==='help'||!mode)return [
-    '枝图 · 在本地渲染 Markdown 大纲或 JSON',
-    'jc-mindmap render 输入.md 输出.png [--layout right|both|left] [--theme 暖纸] [--scale 3]',
-    'jc-mindmap link 输入.md 原文.md [--update 原图.jcmap.json] [--after 唯一标题 | --end]',
+    'Open Mubu · 在本地渲染 Markdown 大纲或 JSON',
+    'open-mubu render 输入.md 输出.png [--layout right|both|left] [--theme 暖纸] [--scale 3]',
+    'open-mubu link 输入.md 原文.md [--update 原图.jcmap.json] [--after 唯一标题 | --end]',
     '阅读模式 --reading plain|numbered|guided，静态图片保留全部分支。',
-    'jc-mindmap mcp',
+    'open-mubu mcp',
     '输入文件用 - 可从标准输入读取。输出支持 PNG、SVG 和离线 HTML。',
     '配色可选 '+themes.join('、')
   ].join('\n')

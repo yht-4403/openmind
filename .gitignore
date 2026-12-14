@@ -10,3 +10,6 @@ test-results/
 *.tgz
 *.jcmap.json
 *.trash
+*.webp
+*.mp4
+*.gif
