@@ -48,7 +48,7 @@ const demo=`# 旅行摄影
 - 按日期和地点归档
 - 备份原片
 - 挑出能串成故事的照片`
-let store={active:0,docs:[seed?JSON.parse(seed):{text:demo,theme:4,layout:0}]}
+let store={active:0,docs:[seed?JSON.parse(seed):{text:MapWriting.tutorial,theme:3,layout:0,reading:'numbered'}]}
 let engine,tree,dirty=true,lock=false,view='outline'
 try{
   const saved=JSON.parse(localStorage.getItem(key))
@@ -66,11 +66,6 @@ const current=()=>store.docs[store.active]
 function walk(node,fn,depth=0){
   fn(node,depth)
   node.children?.forEach(c=>walk(c,fn,depth+1))
-}
-function stats(root){
-  let count=0,chars=0
-  walk(root,n=>{count++;chars+=n.topic.length})
-  return (count-1)+' 个主题，'+chars+' 字'
 }
 function save(){
   document.dispatchEvent(new Event('draftchange'))
@@ -99,18 +94,6 @@ function changed(root,redraw=true){
   dirty=redraw
   title()
   save()
-}
-async function copyText(text,label='Markdown'){
-  try{await navigator.clipboard.writeText(text);notify('已复制'+label)}
-  catch{
-    if(modal.open)modal.close()
-    const box=dialog('复制'+label)
-    const field=document.createElement('textarea')
-    field.value=text;field.readOnly=true;box.append(field);field.select()
-  }
-}
-function menuFor(b,node,child,sibling,remove,pick){
-  openMenu(b,[['添加子主题',child,'plus'],['添加同级主题',sibling,'list'],['选择分支',pick,'list'],['复制分支',()=>copyText(O.stringify(node)),'copy'],['删除主题',remove,'trash']])
 }
 const editor=makeEditor({change:changed,menuFor,sendPaste:text=>pasteDialog(text)})
 function colors(id=current().theme,override=current().background){
@@ -154,7 +137,8 @@ function initialView(){
   fit()
   // 长图先展示顶部，留出阅读字号。缩放面板仍可随时查看完整画布。
   const minimum=engine.container.clientWidth<=600 ? .75 : .78
-  if(engine.scaleVal>=minimum)return
+  // 中等宽度下，略缩小就能容纳整张图时，避免截断末项。
+  if(engine.scaleVal>=minimum||engine.container.clientWidth>600&&engine.scaleVal>=.64)return
   engine.scale(minimum)
   const page=engine.container.getBoundingClientRect(),bounds=engine.nodes.getBoundingClientRect()
   const dy=bounds.height>page.height?page.top-bounds.top:0
@@ -178,7 +162,26 @@ function counts(){
   }
 }
 // 编号按大纲顺序计算，双向布局也不依赖屏幕左右顺序。
-let step=0
+let guideId='',guideScope='',readingPlan
+const readControls=MapReading.controls($('readSettings'),change=>{
+  const doc=current()
+  if(change.scope){
+    guideScope=guideScope?'':guideId
+    return paintGuide(true)
+  }
+  if(change.toggle)return setReading(doc.reading==='guided'?(doc.numberDepth===0?'plain':'numbered'):'guided')
+  if(change.numberDepth!==undefined){
+    doc.numberDepth=change.numberDepth
+    if(doc.reading!=='guided'){
+      if(doc.numberDepth)doc.reading='numbered'
+      else delete doc.reading
+    }
+  }
+  if(change.guide!==undefined)doc.guide=change.guide
+  $('map').classList.toggle('numbered',!!doc.reading)
+  paintGuide(true)
+  save()
+})
 const readingModes={plain:'普通',numbered:'序号',guided:'引导'}
 function nextReading(){
   if(!current().reading)return 'numbered'
@@ -187,8 +190,15 @@ function nextReading(){
 function paintGuide(follow=false){
   const scene=$('scene'),mode=current().reading
   const guided=mode==='guided'
-  const list=engine.nodeData.children||[]
-  step=Math.min(Math.max(0,step),Math.max(0,list.length-1))
+  const prefs=MapReading.options({numberDepth:mode?current().numberDepth:0,guide:current().guide})
+  const previous=readingPlan?.entries.get(guideId)
+  readingPlan=MapReading.plan(engine.nodeData,prefs.guide,n=>n.expanded===false,guideScope,true)
+  guideScope=readingPlan.scope
+  const list=readingPlan.steps
+  guideId=guided?(readingPlan.closest(guideId)||previous?.path.slice().reverse().find(id=>readingPlan.closest(id))||list[0]?.id||''):''
+  guideId=readingPlan.closest(guideId)||''
+  const step=list.findIndex(n=>n.id===guideId)
+  readControls.sync(prefs,guideId,readingPlan)
   const button=$('reading')
   button.textContent=readingModes[mode||'plain']
   button.title='当前为'+button.textContent+'模式，点击切换到'+readingModes[nextReading()]+'模式'
@@ -203,18 +213,34 @@ function paintGuide(follow=false){
   let active
   const wrappers=engine.nodes.querySelectorAll('me-main>me-wrapper')
   wrappers.forEach((wrap,j)=>{
-    const node=wrap.querySelector('me-tpc')
-    const i=list.findIndex(n=>n.id===node.nodeObj.id)
-    const dim=guided&&i!==step
-    wrap.classList.toggle('dimBranch',dim)
-    paths[j]?.classList.toggle('dimBranch',dim)
-    if(i===step)active=wrap
-    if(!mode)return
-    node.dataset.seq=i+1
-    node.style.setProperty('--digit-size',MapCore.badgeSize(i+1)+'px')
-    const t=node.querySelector('.text')?.firstChild
-    if(t?.nodeType===3&&t.data!==MapCore.label(t.data)){t.data=MapCore.label(t.data);reflow=true}
+    const id=wrap.querySelector('me-tpc').nodeObj.id
+    paths[j]?.classList.toggle('dimBranch',!readingPlan.lit(id,guideId))
   })
+  for(const node of engine.nodes.querySelectorAll('me-parent>me-tpc')){
+    const id=node.nodeObj.id,info=readingPlan.entries.get(id)
+    if(!info)continue
+    const dim=!readingPlan.lit(id,guideId)
+    node.parentElement.classList.toggle('dimBranch',dim)
+    if(guideId===id){
+      active=node.closest('me-wrapper')
+      node.setAttribute('aria-current','step')
+    }else node.removeAttribute('aria-current')
+    const prose=!info.branch&&info.depth>=2&&info.topic.length>=16
+    if(prose!==node.classList.contains('explanation')){
+      node.classList.toggle('explanation',prose)
+      reflow=true
+    }
+    const numbered=info.number>0&&info.depth<=prefs.numberDepth
+    if(numbered!==node.hasAttribute('data-seq'))reflow=true
+    if(numbered){
+      node.dataset.seq=info.number
+      node.style.setProperty('--digit-size',MapCore.badgeSize(info.number,info.depth)+'px')
+      node.style.setProperty('--circle',(info.depth===1?29:info.number<100?22:25)+'px')
+    }else delete node.dataset.seq
+    const t=node.querySelector('.text')?.firstChild
+    const label=numbered?MapCore.label(node.nodeObj.topic):node.nodeObj.topic
+    if(t?.nodeType===3&&t.data!==label){t.data=label;reflow=true}
+  }
   if(reflow){engine.linkDiv();paintGuide(follow);return}
   if(!guided||!active)return
   $('readStep').textContent=(step+1)+' / '+list.length
@@ -226,7 +252,7 @@ function paintGuide(follow=false){
   const focus=box.width<=width?box:head
   let dx=0,dy=0
   if(focus.right>port.left+width+14||focus.left<port.left+12)dx=port.left+18+(width-focus.width)/2-focus.left
-  if(box.height>height)dy=port.top+20-box.top
+  if(box.height>height)dy=port.top+height/2-head.top
   else if(box.top<port.top+16||box.bottom>port.bottom-78)dy=port.top+16+(height-box.height)/2-box.top
   if(dx||dy)engine.move(dx,dy)
 }
@@ -235,35 +261,50 @@ function setReading(mode){
   if(mode==='guided'&&!tree.children.length){notify('请先添加一级分支。');return}
   const before=!!current().reading
   if(mode==='plain')delete current().reading
-  else current().reading=mode
-  step=0;engine.clearSelection()
+  else {
+    current().reading=mode
+    if(mode==='numbered'&&!current().numberDepth)current().numberDepth=3
+  }
+  guideId='';guideScope='';engine.clearSelection()
   if(before!==!!current().reading){dirty=true;render()}
   else {initialView();paintGuide(true)}
   save()
 }
 $('reading').onclick=()=>setReading(nextReading())
 function advance(delta){
-  const length=engine.nodeData.children.length
-  if(!length)return
-  step=(step+delta+length)%length
+  const target=readingPlan.next(guideId,delta)
+  if(!target)return
+  // 使用真实折叠控件的展开路径，保留其他分支的折叠选择。
+  for(const id of target.path){
+    const parent=[...engine.nodes.querySelectorAll('me-tpc')].find(el=>el.nodeObj.id===id)
+    if(parent?.nodeObj.expanded===false)engine.expandNode(parent)
+  }
+  guideId=target.id
   paintGuide(true)
 }
 $('readPrev').onclick=()=>advance(-1)
 $('readNext').onclick=()=>advance(1)
-$('readExit').onclick=()=>setReading('numbered')
+function leaveGuide(){setReading(current().numberDepth===0?'plain':'numbered')}
+$('readExit').onclick=leaveGuide
 window.addEventListener('keydown',e=>{
-  if(view!=='map'||current().reading!=='guided'||modal.open||!menu.hidden||
+  if(view!=='map'||current().reading!=='guided'||modal.open||readControls.open()||!menu.hidden||
     e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.target.isContentEditable||
     e.target.closest('input,textarea,select,#input-box,#rail,.fly')||document.querySelector('#input-box'))return
   if(!['ArrowUp','ArrowDown','Escape'].includes(e.key))return
   e.preventDefault();e.stopImmediatePropagation()
-  if(e.key==='Escape')setReading('numbered')
+  if(e.key==='Escape')leaveGuide()
   else advance(e.key==='ArrowDown'?1:-1)
 },true)
 $('map').addEventListener('click',e=>{
   if(current().reading!=='guided'||e.target.closest('me-epd,#input-box'))return
-  const n=e.target.closest('me-main>me-wrapper')?.querySelector('me-tpc')
-  if(n?.dataset.seq){step=Number(n.dataset.seq)-1;paintGuide(true)}
+  const selected=e.target.closest('me-tpc')?.nodeObj.id
+  if(!selected)return
+  if(guideScope&&!readingPlan.closest(selected)){
+    guideScope=''
+    paintGuide()
+  }
+  const id=readingPlan.closest(selected)
+  if(id){guideId=id;paintGuide(true)}
 },true)
 
 function render(){
@@ -321,7 +362,7 @@ function switchTo(mode,reset=false){
   }
 }
 function load(mode){
-  step=0
+  guideId='';guideScope=''
   const doc=current()
   tree=O.parse(doc.text)
   if(Array.isArray(doc.folded))walk(tree,n=>{if(n!==tree&&doc.folded.includes(n.id))n.expanded=false})
@@ -512,6 +553,35 @@ $('map').onpointermove=e=>{
   pan=[e.clientX,e.clientY]
 }
 $('map').onlostpointercapture=()=>{pan=null}
+function writingHelp(field){
+  const details=document.createElement('details')
+  details.id='writingHelp'
+  details.innerHTML='<summary>让 AI 帮我写大纲</summary><div class="writeRow"><label>文案风格 <select id="writingStyle"></select></label><button id="copyPrompt" type="button">复制 AI 指令</button></div><p id="leafPreview"></p><textarea id="promptText" aria-label="可复制的 AI 指令" readonly hidden></textarea><p role="status" id="promptStatus"></p>'
+  const select=details.querySelector('select'),fallback=details.querySelector('textarea')
+  const hint=details.querySelector('#promptStatus'),button=details.querySelector('button')
+  for(const [key,style] of Object.entries(MapWriting.styles))select.add(new Option(style.name,key))
+  try{const saved=localStorage.getItem('open-mubu:writing');if(Object.hasOwn(MapWriting.styles,saved))select.value=saved}catch{}
+  function preview(){
+    const style=MapWriting.styles[select.value]
+    details.querySelector('#leafPreview').textContent='末项示例　'+style.example
+    hint.textContent='把指令和材料发给 AI，再把它返回的大纲粘贴到下方。'
+    fallback.hidden=true
+    fallback.value=MapWriting.prompt(select.value)
+  }
+  preview()
+  select.onchange=()=>{preview();try{localStorage.setItem('open-mubu:writing',select.value)}catch{}}
+  button.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(fallback.value)
+      hint.textContent='已复制指令。请把指令和材料发给 AI。'
+    }catch{
+      fallback.hidden=false;fallback.select()
+      hint.textContent='请按 ⌘ 或 Ctrl + C 复制选中的指令。'
+    }
+  }
+  details.addEventListener('toggle',()=>{if(!details.open)field.focus()})
+  return details
+}
 function pasteDialog(value='',replace=false){
   const box=dialog(replace?'编辑 Markdown':'粘贴大纲')
   const field=document.createElement('textarea'),foot=document.createElement('div'),msg=document.createElement('span')
@@ -545,6 +615,7 @@ function pasteDialog(value='',replace=false){
     if(!e.isComposing&&(e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();submit.click()}
   }
   foot.append(msg,submit)
+  if(!replace)box.append(writingHelp(field))
   box.append(field,foot)
   check();field.focus()
 }
@@ -578,7 +649,7 @@ function blank(){
 }
 function help(){
   const box=dialog('编辑帮助')
-  for(const s of ['导图右侧点阅读、序号或引导切换模式。引导阅读时用 ↑ ↓ 或点分支跳转，Esc 看全图。','粘贴 AI 生成的大纲后，按 ⌘ / Ctrl + Enter 直接出图。新图会单独保存。','Enter 新增同级，⌘ / Ctrl + Enter 添加子主题。多行粘贴可保留缩进。','拖过多行或按 Shift + ↑ / ↓ 连选。按住 ⌘ / Ctrl 点选不相邻的行。⌘ / Ctrl + A 先选当前文字，再按一次选全部分支。','Tab 缩进，Shift + Tab 提升。⌥ / Alt + ↑ / ↓ 移动。拖圆点到目标行中部可移为子主题，拖到行边缘可重新排序。','选中后，← 折叠，→ 展开，Esc 取消。⌘ / Ctrl + Z 撤销，按住 Shift 重做。','双击导图节点改字，选中后按 Tab 添加子主题。滚轮平移，按住 ⌘ / Ctrl 滚动缩放。','图片只导出展开的主题。Markdown 和 JSON 保留所有节点。本机草稿自动保存，知识库配图需要点击更新。']){
+  for(const s of ['点右侧「设置」选序号深度和引导范围。用 ↑ ↓ 或点分支跳转，Esc 看全图。','粘贴 AI 生成的大纲后，按 ⌘ / Ctrl + Enter 直接出图。新图会单独保存。','Enter 新增同级，⌘ / Ctrl + Enter 添加子主题。多行粘贴可保留缩进。','拖过多行或按 Shift + ↑ / ↓ 连选。按住 ⌘ / Ctrl 点选不相邻的行。⌘ / Ctrl + A 先选当前文字，再按一次选全部分支。','Tab 缩进，Shift + Tab 提升。⌥ / Alt + ↑ / ↓ 移动。拖圆点到目标行中部可移为子主题，拖到行边缘可重新排序。','选中后，← 折叠，→ 展开，Esc 取消。⌘ / Ctrl + Z 撤销，按住 Shift 重做。','双击导图节点改字，选中后按 Tab 添加子主题。滚轮平移，按住 ⌘ / Ctrl 滚动缩放。','图片只导出展开的主题。Markdown 和 JSON 保留所有节点。本机草稿自动保存，知识库配图需要点击更新。']){
     const p=document.createElement('p');p.textContent=s;box.append(p)
   }
 }
@@ -665,11 +736,11 @@ function vector(){
     const css=getComputedStyle(node)
     draw('rect',{x,y,width,height,rx:parseFloat(css.borderRadius)||0,fill:css.backgroundColor,
       stroke:css.borderColor,'stroke-width':css.borderWidth})
-    if(node.dataset.seq&&node.matches('me-main>me-wrapper>me-parent>me-tpc')){
+    if(node.dataset.seq){
       const [bg,fg]=MapCore.badgeColors(colors().bg)
       const badge=getComputedStyle(node,'::before')
-      const cx=x+parseFloat(badge.left)+14.5,cy=y+height/2
-      draw('circle',{cx,cy,r:14.5,fill:bg})
+      const r=parseFloat(badge.width)/2,cx=x+parseFloat(badge.left)+r,cy=y+height/2
+      draw('circle',{cx,cy,r,fill:bg})
       draw('text',{x:cx,y:cy,fill:fg,'dominant-baseline':'central','text-anchor':'middle',
         'font-family':'Arial,sans-serif','font-size':badge.fontSize,'font-weight':700}).textContent=node.dataset.seq
     }

@@ -12,6 +12,8 @@
     const {text,theme,layout,background,folded}=doc
     const result={text,theme,layout}
     if(['numbered','guided'].includes(doc.reading))result.reading=doc.reading
+    if(Number.isInteger(doc.numberDepth)&&doc.numberDepth>=0&&doc.numberDepth<=17)result.numberDepth=doc.numberDepth
+    if(['branches','nodes'].includes(doc.guide)||Number.isInteger(doc.guide)&&doc.guide>=1&&doc.guide<=17)result.guide=doc.guide
     if(/^#[a-f\d]{6}$/i.test(background))result.background=background
     if(Array.isArray(folded))result.folded=folded.filter(v=>/^j\d+$/.test(v))
     return result

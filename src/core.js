@@ -14,7 +14,7 @@ const themes=[
   ['焦点','#202022','#e0e0e1'],
   ['深潜','#151623','#b9c9ed']
 ]
-function colors(id=4,override){
+function colors(id=3,override){
   const [name,base,color,palette]=themes[id]
   const bg=override||base
   const light=(parseInt(bg.slice(1,3),16)*.299+parseInt(bg.slice(3,5),16)*.587+parseInt(bg.slice(5),16)*.114)>145
@@ -32,11 +32,13 @@ function orthogonal(x1,y1,x2,y2){
 function scaleFor(w,h,scale=3){
   return Math.min(scale,8192/Math.max(w,h),Math.sqrt(24000000/(w*h)))
 }
-function badgeSize(i){return i<10?18:i<100?15:12}
+// 序号按原大纲计算。临时聚焦、布局分栏和折叠都不会改变同级总数。
+function siblingNumber(siblings,index){return siblings.length>1?index+1:0}
+function badgeSize(i,depth=1){return depth>1?(i<10?14:12):i<10?18:i<100?15:12}
 function label(title){return title.replace(/^[①-⑳❶-❿]\s*(?=\S)/u,'')}
 function badgeColors(bg){
   const light=parseInt(bg.slice(1,3),16)*.299+parseInt(bg.slice(3,5),16)*.587+parseInt(bg.slice(5),16)*.114>145
   return light?['#3a3a3a','#ffffff']:['#e0e0e1','#202022']
 }
-return {themes,colors,orthogonal,scaleFor,badgeColors,badgeSize,label}
+return {themes,colors,orthogonal,scaleFor,siblingNumber,badgeColors,badgeSize,label}
 })())

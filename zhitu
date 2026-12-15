@@ -1,0 +1,27 @@
+#!/bin/sh
+# 两个版本使用相同入口。打包时标准版会写入固定的目标平台。
+set -eu
+edition=lite
+case "$0" in
+  */*) base=${0%/*} ;;
+  *) base=. ;;
+esac
+base=$(CDPATH='' cd -P -- "$base" && pwd)
+if [ "$edition" = lite ]; then
+  if ! command -v node >/dev/null 2>&1 || ! node -e 'process.exit(Number(process.versions.node.split(".")[0])>=20?0:1)' >/dev/null 2>&1; then
+    echo '枝图轻量版需要 Node.js 20 或更新版本。也可以下载自带 Node.js 的标准版。' >&2
+    exit 1
+  fi
+  runtime=node
+else
+  runtime="$base/runtime/bin/node"
+  if [ ! -x "$runtime" ]; then
+    echo '枝图标准版缺少可执行的内置 Node.js。请检查解压是否完整，或重新下载对应平台的标准版。' >&2
+    exit 1
+  fi
+  if ! "$runtime" -e 'if((process.platform+"-"+process.arch)!==process.argv[1])process.exit(1)' "$edition" >/dev/null 2>&1; then
+    echo "内置的 Node.js 无法在此设备运行。请核对系统和处理器。当前包为 $edition。" >&2
+    exit 1
+  fi
+fi
+exec "$runtime" "$base/scripts/panel.cjs" "$@"

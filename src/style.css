@@ -1,7 +1,7 @@
 :root{
   --ink:#2c2c2c;--sub:#707078;--faint:#96969d;--line:#e5e5e9;--paper:#fff;
-  --soft:#f4f4f6;--accent:#5856d9;--marked:#eeeefe;--warn:#a64130;
-  --surface:var(--paper);--bar:var(--surface);--map-bg:#faead7;--map-ink:#3a3a3a;
+  --soft:#f4f4f6;--accent:#242527;--marked:#efeff0;--warn:#a64130;
+  --surface:var(--paper);--bar:var(--surface);--map-bg:#ffffff;--map-ink:#3a3a3a;
   --shadow:0 3px 18px #24243d14,0 0 0 1px #2929420c;
   font:87.5%/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)
 }
@@ -32,34 +32,7 @@ main{flex:1;position:relative;min-height:0}
 article,section{position:absolute;inset:0;overflow:hidden}
 body[data-view=outline] section,body[data-view=map] article{visibility:hidden;pointer-events:none}
 article{overflow-y:auto;scroll-padding-top:50px}
-#note{width:min(780px,calc(100% - 144px));margin:0 auto;padding:54px 0 130px}
-#note [contenteditable]{outline:none;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:var(--accent)}
 h1,h2,p{margin:0}
-h1{font-size:34px;line-height:1.38;letter-spacing:.01em;margin-bottom:22px;font-weight:650}
-#rows{font-size:16px;line-height:1.65}
-.row{display:flex;position:relative;align-items:flex-start;padding:3px 0}
-.body{flex:1;min-width:0}
-#rows>.block>.row>.body{font-weight:600}
-#topic:empty:before,.body:empty:before{content:attr(aria-placeholder);color:var(--faint);pointer-events:none}
-.children{margin-left:10px;padding-left:17px;border-left:1px solid var(--line)}
-.bullet{width:28px;min-height:26px;padding:0;justify-content:flex-start}
-.bullet:before{content:"";display:block;width:6px;height:6px;margin-left:8px;border-radius:50%;background:#98989a}
-.bullet:hover{background:none}
-.bullet:hover:before,.closed .bullet:before{box-shadow:0 0 0 5px var(--line)}
-.row .twisty,.row .rowmenu{position:absolute;width:18px;top:6px;padding:0;height:20px;color:var(--faint);opacity:0}
-.row .twisty{left:-12px;background:var(--paper)}
-.row .rowmenu{left:-32px}
-.row .twisty .icon{width:12px}
-.row .rowmenu .icon{width:15px}
-.row:hover .twisty,.row:hover .rowmenu,.closed>.row>.twisty,.row:focus-within button{opacity:1}
-.closed>.row .twisty{transform:rotate(-90deg)}
-#append{color:var(--sub);margin:8px 0 0 0;padding-left:3px;opacity:0}
-#note:hover #append,#append:focus-visible,#rows:empty+#append{opacity:1}
-#count{margin-top:28px;font-size:12px;color:var(--sub)}
-#marks{position:fixed;right:12px;top:100px;display:flex;flex-direction:column;max-height:70vh;overflow:auto}
-#marks button{width:24px;height:12px;padding:0}
-#marks button:before{content:"";width:12px;height:2px;background:var(--line);border-radius:1px}
-#marks button:hover:before,#marks button.active:before{background:var(--accent)}
 section{background:var(--map-bg);container-type:inline-size}
 #map{height:100%;width:100%}
 #map .map-container{background:transparent}
@@ -76,7 +49,7 @@ section{background:var(--map-bg);container-type:inline-size}
 #map me-tpc.selected{outline:1.7px solid var(--map-ink);outline-offset:0}
 #map #input-box{line-height:1.5;max-width:32em;background:var(--map-bg);outline:2px solid var(--accent)}
 #map .lines path,#map .subLines path{stroke-linecap:round;stroke-linejoin:miter;stroke-width:2}
-#map me-parent me-epd{display:flex;align-items:center;justify-content:center;top:50%;transform:translateY(-50%);right:1px;left:auto;background:var(--map-bg);border-radius:12px;border:1.5px solid var(--map-ink);height:19px;min-width:19px;width:auto;color:var(--map-ink);font:600 11px/1 system-ui;opacity:1;padding:0 4px;z-index:50}
+#map me-parent me-epd{display:flex;align-items:center;justify-content:center;top:50%;transform:translateY(-50%);right:1px;left:auto;background:var(--map-bg);border-radius:12px;border:1.5px solid var(--map-ink);height:19px;min-width:19px;width:auto;color:var(--map-ink);font:600 12px/1 system-ui;opacity:1;padding:0 4px;z-index:50}
 #map .lhs me-parent me-epd{left:1px;right:auto}
 #map me-main.rhs>me-wrapper>me-parent me-epd{right:-22px}
 #map me-main.lhs>me-wrapper>me-parent me-epd{left:-22px}
@@ -130,15 +103,12 @@ dialog::backdrop{background:#17171f36}
 .foot span{margin-right:auto;font-size:13px;color:var(--sub)}
 .foot span.bad,.danger{color:var(--warn)}
 #toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#303039;color:white;padding:10px 18px;border-radius:6px;z-index:80;width:max-content;max-width:90vw}
-@media (hover:none){#map me-parent me-epd.minus{opacity:1}.row .twisty,#append{opacity:1}}
+@media (hover:none){#map me-parent me-epd.minus{opacity:1}}
 @media(max-width:720px){
  header{padding:0 10px;gap:2px}
  #library{padding:0}
- #status,#paste span,#marks{display:none}
+ #status,#paste span{display:none}
  .crumb{gap:6px}
- #note{width:auto;padding:28px 22px 100px 38px}
- h1{font-size:27px}
- .children{padding-left:12px;margin-left:6px}
  #dock{right:10px;top:12px;padding:3px;gap:3px}
  #dock>button{width:40px;height:41px;font-size:12px}
  #dock>button .icon{width:23px}
@@ -213,7 +183,7 @@ dialog::backdrop{background:#17171f36}
 #rail #newMap .icon{width:19px;height:19px;stroke-width:2}
 #rail .navLine{width:100%;position:relative}
 #rail .navLine+.navLine,#rail .navLine+.railGroup,#rail .docRow,#rail .folderRow,#rail .childMap{margin-top:var(--rail-gap)}
-#rail .aiMark{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 4px;background:var(--accent);color:white;border-radius:3px;font:600 11px/1 system-ui}
+#rail .aiMark{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 4px;background:var(--accent);color:white;border-radius:3px;font:600 12px/1 system-ui}
 .railCaption{padding:0 6px;color:var(--rail-muted);font-size:12px;margin:19px 0 7px;line-height:20px}
 #rail .navMode:after{content:"";margin-left:auto;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg);width:5px;height:5px;margin-right:12px;opacity:0;flex:none}
 #rail .navMode[aria-expanded=true]:after{transform:rotate(225deg);margin-top:3px}
@@ -231,7 +201,7 @@ dialog::backdrop{background:#17171f36}
 #rail .entry.current svg[data-which=file] path{fill-rule:evenodd}
 #rail .entry.current{font-weight:600;color:var(--rail-bold);background:var(--rail-active)}
 #rail .current .icon{stroke-width:2.2}
-#rail .entry.childMap{padding-left:50px;color:#514dad;font-size:14px}
+#rail .entry.childMap{padding-left:50px;color:var(--ink);font-size:14px}
 #rail .entry.folderRow{padding-left:7px}
 #rail .folderRow .icon:first-child,#rail .treeArrow .icon{width:12px;height:12px}
 #rail .folderRow[aria-expanded=true] .icon:first-child,#rail .treeArrow[aria-expanded=true] .icon{transform:rotate(90deg)}
@@ -272,7 +242,7 @@ dialog::backdrop{background:#17171f36}
 #railToggle{margin-right:7px}
 #railToggle .icon{width:20px;height:20px}
 #linkNote{margin-right:10px}
-#linkNote.linked{color:#356057}
+#linkNote.linked{color:var(--ink)}
 #linkNote.pending{color:var(--accent)}
 .mapRecord,.linkActions{display:flex;align-items:center;gap:5px}
 @media(min-width:741px){
@@ -337,12 +307,6 @@ dialog::backdrop{background:#17171f36}
 #rail .current .fileLines{fill:none;stroke:var(--rail-active);stroke-width:1.5}
 #rail .entry .entryTitle{font-weight:inherit}
 #rail .aiMark{letter-spacing:.02em}
-/* 标题按正文列的实际宽度排版，给窄窗内的中文词组留足空间。 */
-#paper{container-type:inline-size}
-#topic{text-wrap:balance}
-@container(max-width:640px){
-  #topic{font-size:clamp(1.65rem,5.15cqw,2.14rem)}
-}
 @media(min-width:741px) and (max-width:900px){
   body:has(#rail:not([hidden])) .crumb #library,
   body:has(#rail:not([hidden])) .crumb>span:not(#title){display:none}
@@ -392,25 +356,7 @@ dialog::backdrop{background:#17171f36}
   #rail{--rail-line:44px}
 }
 /* 分支选择和放置位置独立呈现，文字光标仍使用系统选区。 */
-#rows{outline:none}
-#rows .row{border-radius:5px;scroll-margin-block:8px 88px}
-#rows .picked{background:var(--marked)}
-#rows .picked>.bullet:before{background:var(--accent)}
-#rows .bullet{cursor:grab}
-.dragBranches #rows,.dragBranches #rows *{user-select:none}
-#rows .row[data-drop=before]{box-shadow:inset 0 2px var(--accent)}
-#rows .row[data-drop=after]{box-shadow:inset 0 -2px var(--accent)}
-#rows .row[data-drop=inside]{outline:2px solid var(--accent);outline-offset:-2px}
-#batch{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;width:max-content;max-width:calc(100% - 22px);gap:2px;background:#323238;color:white;box-shadow:var(--shadow);border-radius:9px;padding:5px;z-index:12;font-size:13px}
-#batchCount{margin:0 6px 0 9px;padding-right:12px;border-right:1px solid #ffffff36;color:#e5e5ef}
-#batch button{padding:6px 8px;min-height:31px}
-#batch button:hover{background:#55555b}
-#batch button[data-cmd=delete]:hover{background:#973d39}
-#batch button:focus-visible{outline-color:white}
 body[data-view=map] #batch{display:none}
-@container(max-width:520px){
-  .children .children .children .children{margin-left:3px;padding-left:6px}
-}
 /* 保持圆点尺寸和节点位置，扩大可点击的透明区域。 */
 #map me-parent me-epd{touch-action:none;user-select:none}
 #map me-parent me-epd::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,var(--fold-hit,34px));height:max(100%,var(--fold-hit,34px))}
@@ -425,12 +371,15 @@ body[data-view=map] #batch{display:none}
 #content .removeMapConfirm:hover{background:#982b2a}
 #rail .mapRow .removeMap{height:28px;width:28px;right:4px}
 /* 编号在测量布局前留位，编辑和复制仍使用原始文字。 */
-#map.numbered me-main>me-wrapper>me-parent>me-tpc{position:relative;padding-left:58px;max-width:calc(32em + 39px)}
-#map.numbered me-main>me-wrapper>me-parent>me-tpc[data-seq]::before{
+#map.numbered me-main>me-wrapper>me-parent>me-tpc[data-seq]{position:relative;padding-left:58px;max-width:calc(32em + 39px)}
+#map.numbered me-children me-parent>me-tpc[data-seq]{position:relative;padding-left:calc(12px + var(--circle))}
+#map.numbered me-children me-parent>me-tpc[data-seq]::before{left:6px}
+#map.numbered me-parent>me-tpc[data-seq]::before{
  content:attr(data-seq);position:absolute;left:19px;top:50%;transform:translateY(-50%);
- width:29px;height:29px;border-radius:50%;color:var(--digit);background:var(--badge);
- text-align:center;font:700 var(--digit-size)/29px Arial,sans-serif
+ width:var(--circle);height:var(--circle);border-radius:50%;color:var(--digit);background:var(--badge);
+ text-align:center;font:700 var(--digit-size)/var(--circle) Arial,sans-serif
 }
+#map me-tpc[aria-current=step]{box-shadow:0 0 0 1.5px var(--map-ink)}
 #map .dimBranch{opacity:.26}
 #dock #reading{font-size:14px;font-weight:550}
 #dock #reading.readingOn{background:var(--marked);color:var(--accent)}
@@ -441,6 +390,22 @@ body[data-view=map] #batch{display:none}
 #readPrev,#readNext{font-size:19px;line-height:22px;width:38px}
 .guiding #selection{display:none}
 @container(max-width:600px){
- #map.numbered me-main>me-wrapper>me-parent>me-tpc{padding-left:45px;max-width:calc(7em + 39px)}
+ #map.numbered me-main>me-wrapper>me-parent>me-tpc[data-seq]{padding-left:45px;max-width:calc(7em + 39px)}
  #map.numbered me-main>me-wrapper>me-parent>me-tpc[data-seq]::before{left:6px}
+}
+#writingHelp{background:var(--soft);border-radius:9px;padding:10px 12px;font-size:13px}
+#writingHelp summary{cursor:pointer;font-weight:550}
+.writeRow,.writeRow label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.writeRow{justify-content:space-between;margin-top:10px}
+.writeRow select{font:inherit;padding:5px 6px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:6px}
+#copyPrompt{color:var(--accent);background:white;border:1px solid var(--line);font-size:13px}
+#writingHelp p{margin:8px 0 0;line-height:1.6}
+#writingHelp #leafPreview{color:var(--ink)}
+#content #promptText{height:112px;margin:6px 0 0;font-size:14px;resize:none}
+#content:has(#writingHelp[open]) #outline{height:min(25vh,200px)}
+
+/* 末项常用一两句话解释操作结果。窄屏也给句子留出可读的行宽。 */
+#map me-children me-parent>me-tpc.explanation{max-width:21em;text-wrap:pretty;line-height:1.6}
+@container(max-width:600px){
+ #map me-children me-parent>me-tpc.explanation{max-width:clamp(12em,49cqw,16em)}
 }

@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+:root{font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#232629;--line:#e3e5e7;--shadow:0 4px 22px #1a24300d,0 0 0 1px #10131a1a}
+body{margin:0;height:100dvh;overflow:hidden;position:relative;background:#fff}
+select,button,input,textarea{font:inherit;color:inherit}
+#gallery{font-weight:550;font-size:13px;border:none;background:#f1f3f4;padding:6px 5px;border-radius:7px;cursor:pointer}
+[hidden]{display:none!important}
+button{cursor:pointer;background:none;border:0;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 9px;min-height:32px;white-space:nowrap}
+button svg{width:17px;height:17px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none}
+button:hover{background:#f0f2f4}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid #31383f}
+#tools,#viewTools,nav,footer{display:flex;align-items:center}
+#tools{height:47px;gap:12px;padding:0 12px;border-bottom:1px solid var(--line);font-size:13px}
+#diagramTitle{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+#kind{padding-right:12px;border-right:1px solid var(--line);color:#626872;white-space:nowrap}
+#viewTools{margin-left:auto;flex:none;gap:4px}
+#download{background:#232629;color:white}
+#scene{position:absolute;inset:47px 0 60px;overflow:auto;overflow-anchor:none;scrollbar-width:thin;cursor:grab;outline:none;user-select:none}
+#canvas{position:relative;min-width:100%;min-height:100%;overflow:clip}
+#canvas>svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block}
+#canvas g[role=button]{cursor:pointer;outline:none;transition:opacity .14s}
+#canvas .muted{opacity:.22}
+#canvas g:is(:hover,:focus-visible,[aria-current=step])>:is(rect,polygon,path,ellipse,polyline:first-of-type){stroke:#15191f;stroke-width:2.4}
+#canvas [data-edge][aria-current=step] text{font-weight:700}
+#canvas [data-edge] rect{stroke:none!important}
+#canvas [data-node][aria-current=step]{filter:drop-shadow(0 2px 3px #0002)}
+#scene.moving{cursor:grabbing}
+nav,#status{position:absolute;left:50%;transform:translateX(-50%);bottom:11px;padding:4px;box-shadow:var(--shadow);background:white;border-radius:12px;font-variant-numeric:tabular-nums}
+nav i{height:17px;border-left:1px solid var(--line);margin:0 5px}
+#step{min-width:66px;font-weight:600}
+#status{bottom:66px;max-width:95%;width:max-content;background:#232629;color:#fff;padding:7px 12px;font-size:13px}
+#status:empty{display:none}
+dialog,#formats{border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 12px 52px #151e3020;color:inherit;width:min(390px,94vw)}
+#formats{position:fixed;margin:0;inset:45px 8px auto auto;width:244px;padding:6px;max-height:calc(100dvh - 56px)}
+#formats button{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:39px}
+#formats b{font-weight:500}
+small{color:#696e76}
+dialog::backdrop{background:#13171d30}
+dialog input,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:7px;display:block;margin:10px auto}
+textarea{height:48dvh;font:12px/1.5 monospace}
+footer{justify-content:flex-end;gap:6px;margin-top:10px}
+#save{background:#232629;color:white}
+@media(max-width:475px){#tools{gap:6px;padding:0 6px}#kind{display:none}button{padding:0 6px;font-size:13px}#viewTools{gap:2px}}
+@media(max-width:330px){button{padding:0 4px}#step{min-width:50px}}

@@ -108,7 +108,7 @@ function mountLibrary(){
     store.bin??=[]
     store.bin.unshift(doc)
     store.docs.splice(store.docs.indexOf(doc),1)
-    if(!store.docs.length)store.docs.push({text:'# 未命名导图',theme:4,layout:0})
+    if(!store.docs.length)store.docs.push({text:'# 未命名导图',theme:3,layout:0})
     store.active=Math.max(0,store.docs.indexOf(active))
     load(view);draw()
     notify('已移到本机回收站。知识库文件不受影响。')

@@ -1,0 +1,87 @@
+{
+  "format": "zhitu/1",
+  "mapId": "refund-swimlane",
+  "version": 1,
+  "diagram": {
+    "kind": "swimlane",
+    "title": "退货退款由谁处理",
+    "lanes": [
+      {
+        "id": "buyer",
+        "label": "买家"
+      },
+      {
+        "id": "store",
+        "label": "商家"
+      },
+      {
+        "id": "pay",
+        "label": "支付平台"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "request",
+        "label": "申请退货",
+        "lane": "buyer"
+      },
+      {
+        "id": "approve",
+        "label": "审核申请",
+        "lane": "store"
+      },
+      {
+        "id": "send",
+        "label": "寄回商品",
+        "lane": "buyer"
+      },
+      {
+        "id": "inspect",
+        "label": "验收商品",
+        "lane": "store"
+      },
+      {
+        "id": "refund",
+        "label": "原路退款",
+        "lane": "pay"
+      },
+      {
+        "id": "notice",
+        "label": "收到通知",
+        "lane": "buyer"
+      }
+    ],
+    "edges": [
+      {
+        "id": "apply",
+        "from": "request",
+        "to": "approve",
+        "label": "提交申请"
+      },
+      {
+        "id": "pass",
+        "from": "approve",
+        "to": "send",
+        "label": "同意退货"
+      },
+      {
+        "id": "ship",
+        "from": "send",
+        "to": "inspect",
+        "label": "寄出"
+      },
+      {
+        "id": "ok",
+        "from": "inspect",
+        "to": "refund",
+        "label": "验收通过"
+      },
+      {
+        "id": "result",
+        "from": "refund",
+        "to": "notice",
+        "label": "退款成功"
+      }
+    ]
+  }
+}

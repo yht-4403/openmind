@@ -1,0 +1,73 @@
+{
+  "format": "zhitu/1",
+  "mapId": "refund-network",
+  "version": 1,
+  "diagram": {
+    "kind": "network",
+    "title": "退货商品与原因",
+    "nodes": [
+      {
+        "id": "shirt",
+        "label": "衬衫"
+      },
+      {
+        "id": "shoes",
+        "label": "跑鞋"
+      },
+      {
+        "id": "bag",
+        "label": "背包"
+      },
+      {
+        "id": "size",
+        "label": "尺码不合适"
+      },
+      {
+        "id": "color",
+        "label": "颜色有差异"
+      },
+      {
+        "id": "damage",
+        "label": "运输破损"
+      }
+    ],
+    "edges": [
+      {
+        "id": "shirt_size",
+        "from": "shirt",
+        "to": "size",
+        "directed": false
+      },
+      {
+        "id": "shirt_color",
+        "from": "shirt",
+        "to": "color",
+        "directed": false
+      },
+      {
+        "id": "shoes_size",
+        "from": "shoes",
+        "to": "size",
+        "directed": false
+      },
+      {
+        "id": "shoes_damage",
+        "from": "shoes",
+        "to": "damage",
+        "directed": false
+      },
+      {
+        "id": "bag_color",
+        "from": "bag",
+        "to": "color",
+        "directed": false
+      },
+      {
+        "id": "bag_damage",
+        "from": "bag",
+        "to": "damage",
+        "directed": false
+      }
+    ]
+  }
+}

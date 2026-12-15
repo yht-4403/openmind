@@ -1,0 +1,37 @@
+{
+  "format": "zhitu/1",
+  "mapId": "refund-timeline",
+  "version": 1,
+  "diagram": {
+    "kind": "timeline",
+    "title": "一笔退货退款的进度",
+    "nodes": [
+      {
+        "id": "submit",
+        "label": "买家提交退货申请",
+        "time": "周一 09:10"
+      },
+      {
+        "id": "accept",
+        "label": "商家同意退货",
+        "time": "周一 10:45"
+      },
+      {
+        "id": "send",
+        "label": "快递员取件",
+        "time": "周二 14:00"
+      },
+      {
+        "id": "arrive",
+        "label": "仓库签收并验货",
+        "time": "周四 11:20"
+      },
+      {
+        "id": "done",
+        "label": "原路退款到账",
+        "time": "周四 11:36"
+      }
+    ],
+    "edges": []
+  }
+}

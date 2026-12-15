@@ -1,0 +1,63 @@
+#note{width:min(780px,calc(100% - 144px));margin:0 auto;padding:54px 0 130px}
+#note [contenteditable]{outline:none;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:var(--accent)}
+#topic{margin:0;font-size:34px;line-height:1.38;letter-spacing:.01em;margin-bottom:22px;font-weight:650}
+#rows{font-size:16px;line-height:1.65}
+.row{display:flex;position:relative;align-items:flex-start;padding:3px 0}
+.body{flex:1;min-width:0}
+#rows>.block>.row>.body{font-weight:600}
+#topic:empty:before,.body:empty:before{content:attr(aria-placeholder);color:var(--faint);pointer-events:none}
+.children{margin-left:10px;padding-left:17px;border-left:1px solid var(--line)}
+/* 三个相邻控件各自占位。只旋转箭头图标，按钮不伸进圆点或盖住层级线。 */
+.row .rowmenu,.row .twisty,.row .bullet{top:3px;min-height:26px;padding:0;flex-shrink:0}
+.row .rowmenu,.row .twisty{position:absolute;color:var(--faint);opacity:0;background:transparent}
+.row .rowmenu{left:-36px;width:20px}
+.row .twisty{left:-16px;width:16px}
+.row .rowmenu .icon{width:15px}
+.row .twisty .icon{width:12px;height:12px}
+.row .twisty:hover,.row .rowmenu:hover,.row .rowmenu.open{color:var(--ink)}
+.row:hover .twisty,.row:hover .rowmenu,.closed>.row>.twisty,.row:focus-within button,.row .rowmenu.open{opacity:1}
+.closed>.row>.twisty .icon{transform:rotate(-90deg)}
+.row .bullet{width:28px;justify-content:flex-start;background:transparent}
+.row .bullet:before{content:"";width:6px;height:6px;margin-left:8px;border-radius:50%;background:#98989a}
+.closed>.row>.bullet:before,.row .bullet:hover:before{box-shadow:0 0 0 4px var(--line)}
+.row .bullet:hover:before{background:var(--ink)}
+.row button:focus-visible{outline-offset:-2px}
+#append{color:var(--sub);margin:8px 0 0 0;padding-left:3px;opacity:0}
+#note:hover #append,#append:focus-visible,#rows:empty+#append{opacity:1}
+#count{margin-top:28px;font-size:12px;color:var(--sub)}
+#marks{position:fixed;right:12px;top:100px;display:flex;flex-direction:column;max-height:70vh;overflow:auto}
+#marks button{width:24px;height:12px;padding:0}
+#marks button:before{content:"";width:12px;height:2px;background:var(--line);border-radius:1px}
+#marks button:hover:before,#marks button.active:before{background:var(--accent)}
+#rows{outline:none}
+#rows .row{border-radius:5px;scroll-margin-block:8px 88px}
+#rows .picked{background:var(--marked)}
+#rows .picked>.bullet:before{background:var(--accent)}
+#rows .bullet{cursor:grab}
+.dragBranches #rows,.dragBranches #rows *{user-select:none}
+#rows .row[data-drop=before]{box-shadow:inset 0 2px var(--accent)}
+#rows .row[data-drop=after]{box-shadow:inset 0 -2px var(--accent)}
+#rows .row[data-drop=inside]{outline:2px solid var(--accent);outline-offset:-2px}
+#batch{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;width:max-content;max-width:calc(100% - 22px);gap:2px;background:#323238;color:white;box-shadow:var(--shadow);border-radius:9px;padding:5px;z-index:12;font-size:13px}
+#batchCount{margin:0 6px 0 9px;padding-right:12px;border-right:1px solid #ffffff36;color:#e5e5ef}
+#batch button{padding:6px 8px;min-height:31px}
+#batch button:hover{background:#55555b}
+#batch button[data-cmd=delete]:hover{background:#973d39}
+#batch button:focus-visible{outline-color:white}
+@media (hover:none){.row .twisty,#append{opacity:1}}
+@media(max-width:720px){
+ #marks{display:none}
+ #note{width:auto;padding:28px 22px 100px 38px}
+ #topic{font-size:27px}
+ .children{padding-left:12px;margin-left:6px}
+}
+/* 标题按正文列的实际宽度排版，给窄窗内的中文词组留足空间。 */
+#paper{container-type:inline-size}
+#topic{text-wrap:balance}
+@container(max-width:640px){
+  #topic{font-size:clamp(1.65rem,5.15cqw,2.14rem)}
+}
+@container(max-width:520px){
+  .children .children .children .children{margin-left:1px;padding-left:12px}
+  .children .children .children .children .children .children{margin-left:0;padding-left:clamp(5px,2.4cqw,11px);border-color:transparent}
+}

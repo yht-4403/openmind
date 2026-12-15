@@ -1,0 +1,57 @@
+{
+  "format": "zhitu/1",
+  "mapId": "refund-sequence",
+  "version": 1,
+  "diagram": {
+    "kind": "sequence",
+    "title": "退款到账通知",
+    "nodes": [
+      {
+        "id": "customer",
+        "label": "买家"
+      },
+      {
+        "id": "after",
+        "label": "售后服务"
+      },
+      {
+        "id": "pay",
+        "label": "支付服务"
+      }
+    ],
+    "edges": [
+      {
+        "id": "ask",
+        "from": "customer",
+        "to": "after",
+        "label": "查询退款进度"
+      },
+      {
+        "id": "lookup",
+        "from": "after",
+        "to": "pay",
+        "label": "核对退款流水"
+      },
+      {
+        "id": "answer",
+        "from": "pay",
+        "to": "after",
+        "label": "已退款",
+        "style": "dashed"
+      },
+      {
+        "id": "log",
+        "from": "after",
+        "to": "after",
+        "label": "记录到账时间"
+      },
+      {
+        "id": "result",
+        "from": "after",
+        "to": "customer",
+        "label": "展示退款结果",
+        "style": "dashed"
+      }
+    ]
+  }
+}

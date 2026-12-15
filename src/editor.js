@@ -1,5 +1,5 @@
 // 文字光标由浏览器处理。选中分支时焦点转到大纲，避免把节点操作写进文字。
-function makeEditor({change,menuFor,sendPaste}){
+function makeEditor({change,menuFor,sendPaste,validate,prepareNew}){
   const topic=$('topic'),rows=$('rows'),marks=$('marks'),paper=$('paper'),bar=$('batch')
   const B=Branches
   let root,all=[],byNode,dirty=false,history=[],future=[],editing=null
@@ -94,6 +94,7 @@ function makeEditor({change,menuFor,sendPaste}){
     try{
       const next=fn()
       Outline.normalize(root)
+      validate?.(root)
       if(JSON.stringify(root)!==before.data)record(before)
       change(root);draw()
       if(next.select?.length)pick(next.select)
@@ -118,6 +119,7 @@ function makeEditor({change,menuFor,sendPaste}){
     apply(()=>{
       const {node,parent}=entry
       const next={topic:'新主题',children:[],expanded:true}
+      prepareNew?.(next)
       if(split!==undefined){
         next.topic=node.topic.slice(split).trim()||'新主题'
         node.topic=node.topic.slice(0,split).trim()||'新主题'
@@ -161,6 +163,7 @@ function makeEditor({change,menuFor,sendPaste}){
     apply(()=>{
       const nodes=B.paste(value,Outline)
       if(!nodes.length)throw Error('请粘贴大纲。')
+      if(prepareNew)for(const node of nodes)for(const child of B.index(node).order)prepareNew(child)
       const set=entry?[entry.node]:B.roots(root,selected)
       const {parent}=byNode.get(set[0]),list=parent.children
       const at=list.indexOf(set[0])
@@ -241,7 +244,7 @@ function makeEditor({change,menuFor,sendPaste}){
     }
   })
   document.addEventListener('keydown',e=>{
-    if(!paper.inert&&e.target===document.body&&!modal.open&&menu.hidden&&
+    if(root&&paper.getClientRects().length&&!paper.inert&&e.target===document.body&&!modal.open&&menu.hidden&&
        (e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='a'){
       e.preventDefault();pick(root.children)
     }
@@ -377,6 +380,7 @@ function makeEditor({change,menuFor,sendPaste}){
       el.textContent=node.topic
       const entry={node,parent,el,index:all.length,row}
       row.entry=entry;all.push(entry);edit(entry)
+      if(node.id)row.dataset.line=node.id
       const remove=()=>{
         if(!node.children.length||confirm('同时删除该主题及其子主题？'))operate('delete',node)
       }
@@ -422,6 +426,19 @@ function makeEditor({change,menuFor,sendPaste}){
   paper.onscroll=highlight
   return {
     flush:commit,
+    locate(id){
+      const entry=all.find(e=>e.node.id===id)||all[0]
+      focus(entry.el,entry.el.textContent.length)
+      if(entry.index)entry.el.scrollIntoView({block:'center'})
+    },
+    pasteChildren(text){
+      apply(()=>{
+        const nodes=B.paste(text,Outline)
+        if(prepareNew)for(const node of nodes)for(const child of B.index(node).order)prepareNew(child)
+        root.children.push(...nodes)
+        return {select:nodes}
+      })
+    },
     show(tree,reset=false){
       if(reset||root!==tree){history=[];future=[]}
       root=tree;draw()

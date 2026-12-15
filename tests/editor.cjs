@@ -28,6 +28,7 @@ const fs=require('node:fs')
  try{
   fs.mkdirSync('test-results',{recursive:true})
   await p.goto(pathToFileURL(path.resolve('dist/open-mubu.html')).href)
+  await p.evaluate(()=>create(demo,'outline'))
   await line('全景交代环境').click()
   await press('Shift+ArrowDown')
   assert.deepEqual(await state(),['全景交代环境','中景记录人物动作'])

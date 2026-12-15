@@ -1,0 +1,26 @@
+#readingOptions {
+  box-sizing:border-box;position:fixed;inset:auto;margin:0;width:min(318px,calc(100vw - 12px));
+  padding:16px;max-height:calc(100dvh - 12px);overflow:auto;
+  border:1px solid #dedee0;border-radius:14px;background:#fff;color:#202124;
+  box-shadow:0 8px 28px #14151818;font-size:14px;line-height:1.5
+}
+#readingOptions header,#readingOptions footer,#readingOptions .guideHelp {display:flex;align-items:center;justify-content:space-between;gap:4px}
+#readingOptions header {margin-bottom:14px;height:auto;padding:0;background:none;border:none;color:inherit}
+#readingOptions header strong {font-size:15px}
+#readingOptions fieldset {border:none;margin:0 0 15px;min-width:0;padding:0}
+#readingOptions legend {font-size:13px;font-weight:550;margin-bottom:7px;padding:0}
+#readingOptions button {border:none;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:13px;white-space:nowrap;background:none;color:inherit;padding:0 6px;min-height:30px}
+#readingOptions .readChoice {display:flex;align-items:center;padding:3px;gap:2px;background:#f1f1f2;border-radius:9px;color:#54565a}
+#readingOptions .readChoice>button {flex:1}
+#readingOptions .readChoice>button[aria-pressed=true],#readingOptions .depthPicker.chosen {color:#18191b;background:#fff;box-shadow:0 1px 3px #0002;font-weight:550}
+#readingOptions .depthPicker:not([hidden]) {display:flex;align-items:center;border-radius:6px;font-size:13px;font-variant-numeric:tabular-nums}
+#readingOptions .depthPicker>:nth-child(2) {min-width:60px;text-align:center}
+#readingOptions .depthPicker button:first-child,#readingOptions .depthPicker button:last-child {width:30px;font-size:17px}
+#readingOptions button:disabled {opacity:.3;cursor:default}
+#readingOptions button:not(:disabled):hover {background:#0000000a;color:#101112}
+#readingOptions .guideHelp {margin-top:6px;min-height:26px}
+#readingOptions small,#readingOptions #readReset {color:#636568;font-size:12px}
+#readingOptions footer {border-top:1px solid #ededee;padding-top:12px}
+#readingOptions #readToggle {margin-left:auto;background:#232426;color:white;padding:6px 16px}
+#readingOptions :focus-visible {outline:2px solid #242526;outline-offset:1px}
+#readSettings.scoped {color:#191a1c;background:#ececee}

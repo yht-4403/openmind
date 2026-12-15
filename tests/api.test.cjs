@@ -72,3 +72,13 @@ test('MCP stdio 握手、工具发现、PNG、SVG、拒绝路径及错误恢复'
  assert.equal(out[5].result.isError,true)
  assert.deepEqual(out[6].result,{})
 })
+
+test('静态序号按深度、折叠和同级次序绘制，原大纲不变',()=>{
+ const circles=numberDepth=>(api.render(data,{reading:'numbered',numberDepth,format:'svg'}).match(/<circle/g)||[]).length
+ assert.deepEqual([0,1,2,3,17].map(circles),[0,2,2,2,2])
+ assert.throws(()=>circles(18))
+ const {tree,style}=api.prepare(data,{reading:'guided',guide:'nodes',numberDepth:2})
+ assert.equal(style.guide,'nodes')
+ assert.equal(style.text,data)
+ assert.deepEqual(layout(tree,style,s=>s.length*16).nodes.map(n=>n.number),[0,1,0,0,2,0])
+})

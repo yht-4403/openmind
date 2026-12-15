@@ -2,21 +2,25 @@
 // 只开放内存绘图。协议消息占一行，标准输出只写 JSON-RPC。
 const {render,layouts,themes}=require('../lib/index.cjs')
 const {version}=require('../package.json')
+const app=require('./mcp-app.cjs')
+const diagrams=require('./diagram-app.cjs')
+const writing=require('../src/writing.js')
 const tool={
-  name:'render_mindmap',description:'将已提炼的 Markdown 大纲绘成中文思维导图。一个 # 标题，## 分支，子项用缩进列表。只返回图片或 SVG，不读写用户文档。',
+  name:'render_mindmap',description:writing.guide+'将已提炼的 Markdown 大纲绘成中文思维导图。一个 # 标题，## 分支，子项用缩进列表。只返回图片或 SVG，不读写用户文档。',
   inputSchema:{type:'object',additionalProperties:false,required:['outline'],properties:{
     outline:{type:'string',minLength:1,maxLength:131072},
     format:{type:'string',enum:['png','svg'],default:'png'},
     layout:{type:'string',enum:layouts,default:'right'},
+    numberDepth:{type:'integer',minimum:0,maximum:17,default:3},
     reading:{type:'string',enum:['plain','numbered'],default:'numbered'},
-    theme:{type:'string',enum:themes,default:'暖纸'},
+    theme:{type:'string',enum:themes,default:'素页'},
     scale:{type:'integer',minimum:1,maximum:3,default:2}
   }},
   annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false,idempotentHint:true}
 }
 const supported=['2025-11-25','2025-06-18','2025-03-26','2024-11-05']
-function start(){
-  let state='new'
+function start({interactiveOnly=false}={}){
+  let state='new',uiAdvertised=false
   const send=body=>process.stdout.write(JSON.stringify({jsonrpc:'2.0',...body})+'\n')
   const fail=(id,code,message)=>send({id,error:{code,message}})
   function dispatch(line){
@@ -37,16 +41,42 @@ function start(){
     if(method==='initialize'){
       if(typeof params?.protocolVersion!=='string')return fail(id,-32602,'缺少协议版本。')
       state='waiting'
+      uiAdvertised=app.advertised(params.capabilities)
       return ok({protocolVersion:supported.includes(params.protocolVersion)?params.protocolVersion:supported[0],
-        capabilities:{tools:{listChanged:false}},serverInfo:{name:'open-mubu',version}})
+        capabilities:{tools:{listChanged:false},prompts:{listChanged:false},resources:{listChanged:false,subscribe:false}},serverInfo:{name:'open-mubu',version}})
     }
     if(state!=='ready')return fail(id,-32002,'尚未初始化。')
-    if(method==='tools/list')return ok({tools:[tool]})
+    if(method==='prompts/list')return ok({prompts:[{
+      name:'write_outline',description:'把材料写成枝图能直接读取的 Markdown 大纲，默认直述讲解。',
+      arguments:[{name:'style',description:'direct 直述讲解或 brief 精简提纲',required:false}]
+    }]})
+    if(method==='prompts/get'){
+      if(params?.name!=='write_outline')return fail(id,-32602,'未知写作指令。')
+      try{return ok({messages:[{role:'user',content:{type:'text',text:writing.prompt(params.arguments?.style)}}]})}
+      catch(e){return fail(id,-32602,e.message)}
+    }
+    if(method==='tools/list')return ok({tools:interactiveOnly?[app.tool,diagrams.tool]:[tool,app.tool,diagrams.tool]})
+    if(method==='resources/list')return ok({resources:[app.resource,diagrams.resource]})
+    if(method==='resources/templates/list')return ok({resourceTemplates:[]})
+    if(method==='resources/read'){
+      const page=params?.uri===diagrams.resource.uri?diagrams.read():params?.uri&&app.read(params.uri)
+      return page?ok(page):fail(id,-32002,'找不到该资源。')
+    }
     if(method!=='tools/call')return fail(id,-32601,'未知方法。')
-    if(params?.name!==tool.name)return fail(id,-32602,'未知工具。')
+    if(params?.name===app.tool.name){
+      if(!app.valid(params.arguments))return fail(id,-32602,'请检查大纲、图 ID 和阅读模式。')
+      try{return ok(app.call(params.arguments,uiAdvertised))}
+      catch(e){return ok({isError:true,content:[{type:'text',text:e.message}]})}
+    }
+    if(params?.name===diagrams.tool.name){
+      try{return ok(diagrams.call(params.arguments,uiAdvertised))}
+      catch(e){return ok({isError:true,content:[{type:'text',text:e.message}]})}
+    }
+    if(interactiveOnly||params?.name!==tool.name)return fail(id,-32602,'未知工具。')
     const a=params.arguments
     if(typeof a?.outline!=='string'||!a.outline.trim()||a.outline.length>131072||
       Object.keys(a).some(k=>!Object.hasOwn(tool.inputSchema.properties,k))||
+      a.numberDepth!==undefined&&(!Number.isInteger(a.numberDepth)||a.numberDepth<0||a.numberDepth>17)||
       a.format!==undefined&&!['png','svg'].includes(a.format)||
       a.reading!==undefined&&!['plain','numbered'].includes(a.reading)||
       a.layout!==undefined&&!layouts.includes(a.layout)||a.theme!==undefined&&!themes.includes(a.theme)||

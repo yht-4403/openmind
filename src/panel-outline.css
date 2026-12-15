@@ -1,0 +1,31 @@
+.viewSwitch {display:flex;align-items:center;flex:none;padding:3px;border-radius:9px;background:#f0f0f1;gap:1px}
+.viewSwitch span,#tools .viewSwitch button,#outlineEditor .viewSwitch button {display:flex;align-items:center;justify-content:center;height:26px;padding:0 10px;font-size:13px;border-radius:6px;color:#57585b}
+.viewSwitch span {background:white;box-shadow:0 1px 3px #14151824;font-weight:550;color:#191a1c}
+.viewSwitch button:hover {background:#e5e5e6}
+#outlineEditor {position:fixed;inset:0;margin:0;padding:0;border-radius:0;max-width:none;max-height:none;width:100%;height:100dvh;background:var(--paper);font:inherit}
+#outlineEditor[open] {display:flex;flex-direction:column}
+#outlineEditor header {padding:0 12px;height:47px;display:flex;gap:6px;align-items:center;flex:none;border-bottom:1px solid var(--line)}
+#outlineEditor header button {height:31px;gap:3px;font-size:13px;padding:0 8px}
+#outlineEditor header small {font-size:12px;color:var(--muted);margin-right:auto;padding-left:6px}
+#outlineEditor #saveOutline {color:white;background:var(--ink);padding:0 14px}
+#outlineNotice {font-size:13px;line-height:1.55;padding:9px 16px;border-top:1px solid var(--line);color:var(--warn)}
+#outlineEditor {--faint:#96969d;--sub:#707078;--marked:#efeff0;--line:#e5e5e9;--accent:#242527;color:#2c2c2c}
+#outlineEditor #paper {min-height:0;flex:1;overflow:auto;scroll-padding-top:50px;overscroll-behavior:contain}
+#outlineEditor .icon {width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#outlineEditor .twisty .icon {width:12px}
+#outlineEditor .rowmenu .icon {width:15px}
+#outlineEditor #append {padding:6px 9px 6px 3px;gap:5px}
+#outlineEditor #menu {position:fixed;z-index:60;width:204px;max-height:75vh;overflow:auto;background:white;border-radius:7px;padding:6px;box-shadow:var(--shadow)}
+#outlineEditor #menu button {gap:10px;width:100%;justify-content:flex-start;text-align:left;padding:6px 9px}
+#outlineEditor #toast {position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#303039;color:white;padding:10px 18px;border-radius:6px;z-index:80;width:max-content;max-width:90vw;pointer-events:none}
+#outlineEditor #modal .head {display:flex;justify-content:space-between;align-items:center}
+#outlineEditor #modal textarea {width:100%;min-height:128px}
+@media(max-width:480px){
+  #outlineEditor header {padding:0 6px;gap:2px}
+  .viewSwitch span,#tools .viewSwitch button,#outlineEditor .viewSwitch button {padding:0 7px}
+}
+@media(max-width:365px){
+  #outlineEditor header small {padding:0}
+  #outlineEditor header button {padding:0 5px}
+  #tools .viewSwitch button,.viewSwitch span,#outlineEditor .viewSwitch button {padding:0 5px;font-size:12px}
+}

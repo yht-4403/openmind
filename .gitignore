@@ -13,3 +13,10 @@ test-results/
 *.webp
 *.mp4
 *.gif
+*.omubu.json
+*.pcm
+*.wav
+*.mp3
+*.m4a
+# 随面板提供的小型教学插图
+!examples/coffee.webp

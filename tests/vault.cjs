@@ -20,6 +20,7 @@ fs.mkdirSync(out,{recursive:true})
    })
    await p.route('http://127.0.0.1:4318/**',route=>route.fulfill({contentType:'text/html',path:path.resolve('dist/open-mubu.html')}))
    await p.goto('http://127.0.0.1:4318/')
+   await p.evaluate(()=>create(demo,'outline'))
    const original='# 旅行摄影\n\n出发前先看天气预报。\n\n## 规划路线\n\n沿河岸取景。\n\n## 拍摄现场\n\n保留原片。\n'
    await p.evaluate(async text=>{
      const root=await window.showDirectoryPicker()

@@ -10,58 +10,71 @@
 </p>
 
 <p align="center">
-  <strong>開源版幕布 · 大綱與心智圖雙向編輯</strong><br>
-  下載一個 HTML 檔案，點兩下就能離線用。
+  <strong>枝圖 · 左邊聊，右邊畫</strong><br>
+  跟著 AI 讀完一章書，聊完就有一張能繼續修改的圖。
 </p>
 
 <p align="center">
   <a href="https://github.com/yht-4403/open-mubu/releases/latest/download/open-mubu.html"><img src="../readme/download-tw.svg" alt="下載離線編輯器" height="40"></a>
   &nbsp;
-  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.7.0/open-mubu.mp4"><img src="../readme/play.svg" alt="觀看 12 秒操作示範，60 fps MP4" title="觀看 12 秒操作示範，60 fps MP4" height="40"></a>
+  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu.mp4"><img src="../readme/play.svg" alt="看 30 秒示範，從咖啡定價到退款流程" title="看 30 秒示範，從咖啡定價到退款流程" height="40"></a>
 </p>
 
 <p align="center"><a href="../../GUIDE.md">指南（簡中）</a> · <a href="../../API.md">API（簡中）</a> · <a href="https://github.com/yht-4403/open-mubu/releases">版本紀錄</a> · <a href="../../LICENSE">MIT</a></p>
 
 <p align="center">
-  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.7.0/open-mubu.mp4"><img src="https://github.com/yht-4403/open-mubu/releases/download/v0.7.0/open-mubu.webp" alt="把旅行攝影大綱轉成心智圖，再逐一檢視各個分支。" width="100%"></a>
+  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu.mp4"><img src="https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu.webp" alt="看 30 秒示範，從咖啡定價到退款流程" width="100%"></a>
 </p>
 
-## 用面試大綱試做一張心智圖
+## [試用咖啡定價案例](https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu-coffee.html)
 
-開啟[離線編輯器](https://github.com/yht-4403/open-mubu/releases/latest/download/open-mubu.html)。目前介面為簡體中文。點選「粘贴大纲」（貼上大綱），貼入下方文字，按 <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>Enter</kbd>。標題會變成分支，縮排決定層級。
+雙擊檔案，點咖啡圖片放大，再展開 HTML 問答。支援本機命令和分割畫面的桌面端可請 AI 執行 `./zhitu coffee`，在右側開啟範例。再問「如果只剩 6 分鐘就發車呢？加在同一張圖上」。也可以把[六種退款關係圖](../../DIAGRAMS.md)交給同事用 draw.io 繼續編輯。
+
+## 打開第一張心智圖
+
+下載上方的 **open-mubu.html**，用電腦上的 Chrome 或 Edge 開啟。介面為簡體中文。第一次開啟會看到「枝图入门」。點 **思维导图** 查看心智圖，點 **大纲笔记** 回到大綱。
+
+想試試繁體中文範例，點 **粘贴大纲**，貼上下方內容，再點 **生成导图**。
+
+<details>
+<summary>複製繁體中文範例</summary>
 
 ```markdown
-# 面試準備
-## 看職缺
-- 找出三項關鍵條件
-## 選專案
-- 挑一個能展現能力的例子
-  - 我做了什麼
-  - 如何驗證成效
-## 準備提問
-- 到職前三個月要達成什麼目標
+# 枝圖入門
+## 切換檢視
+- 點上方的「思维导图」，大綱就會變成一張圖。
+## 調整層級
+- 在大綱裡按 Tab 縮排
+  - 在「出發前」的下一行寫「查天氣」，按 Tab 後，「查天氣」就成了「出發前」的子項。
+## 選擇分享格式
+- 對方只需要看圖
+  - 匯出 PNG 前先展開想分享的分支，收起的內容不會出現在圖片裡。
+- 對方還要編輯
+  - 匯出 HTML，對方用瀏覽器開啟檔案就能繼續編輯。
 ```
+
+</details>
 
 <p align="center">
   <picture>
     <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="../readme/map-tw-small-night.svg">
     <source media="(max-width: 560px)" srcset="../readme/map-tw-small-day.svg">
     <source media="(prefers-color-scheme: dark)" srcset="../readme/map-tw-night.svg">
-    <img src="../readme/map-tw-day.svg" width="100%" alt="面試準備心智圖。先看職缺，再選專案，最後準備提問。">
+    <img src="../readme/map-tw-day.svg" width="100%" alt="三個分支說明如何切換檢視、調整層級和選擇分享格式。">
   </picture>
 </p>
 
-- **調整層級**　在「大纲笔记」（大綱筆記）拖曳選取多行，按 <kbd>Tab</kbd> 一起縮排。切回「思维导图」（心智圖）就能看到變化。
-- **練習回答**　點右邊的「序号」（編號）進入導讀模式。按 <kbd>↓</kbd> 切換分支，按 <kbd>Esc</kbd> 回到全圖。
-- **分享**　只分享圖片可以匯出 PNG 或 SVG。想讓對方繼續編輯，請匯出 HTML。收合的內容也會保留，分享前請先確認。
+在說明末尾按 Enter 新增同層項目。同層只有一項時不顯示序號。點 **序号** 開始引導閱讀，按 ↓ 逐項看，按 Esc 回到全圖。
 
-## 用 AI 整理筆記
+## 讓 AI 解釋每個要點
 
-在能存取本機檔案的 AI 工具中設定 [Open Mubu Skill](../../skills/jc-mindmap-latest/SKILL.md)，試著這樣說。
+開啟 **粘贴大纲 → 让 AI 帮我写大纲**。選 **直述讲解**，標題簡短，最後一層會用一兩句話說明原因或結果。複習時可選 **精简提纲**。點 **复制 AI 指令**，將指令和材料交給 AI，再將回覆貼回來。編輯器不會自動傳送筆記。
 
-> 讀完這份面試紀錄，把我答得最不好的三題整理成心智圖。每題列出漏掉的重點，以及下次可以怎麼回答。
+## 在 Codex 右側同步更新心智圖
 
-AI 負責閱讀和整理，Open Mubu 在本機繪圖。手動編輯只需要離線版。
+[面板安裝與試用（簡體中文）](../../PANEL.md) · macOS 或 Linux
+
+建議選擇適用於作業系統和處理器的標準版，已內含 Node.js。輕量版 `open-mubu-panel.zip` 使用現有的 Node.js 20 以上版本。在 Codex 開啟解壓後的資料夾，請它執行 `./zhitu coffee` 並在右側開啟範例。按 ⌘ K 或 Ctrl K 搜尋收起的主題，點「专注」聚焦分支。導圖和閱讀位置儲存在本機。切換對話前請備份，勿分享含憑證的網址。
 
 ## 本機設定
 
@@ -77,10 +90,10 @@ npm start
 
 用電腦版 Chrome 或 Edge 開啟[本機編輯器](http://127.0.0.1:4318/)，點「连接知识库」（連接知識庫）。圖片和可編輯的原始檔會存到筆記旁的 `assets/` 資料夾。選好位置並確認後，編輯器才會把圖片連結插入內文。
 
-將上方範例存為 `interview.md`，再從專案目錄另開終端機執行下列指令。
+將上方範例存為 `tutorial.md`，再從專案目錄另開終端機執行下列指令。
 
 ```sh
-node scripts/cli.cjs render interview.md interview.html --reading guided
+node scripts/cli.cjs render tutorial.md tutorial.html --reading guided
 ```
 
 [CLI、Node.js SDK 與 MCP 範例（簡中）](../../API.md)

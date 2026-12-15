@@ -53,6 +53,8 @@ SOFTWARE.
 <title>开源版幕布 · Open Mubu</title>
 <link rel="stylesheet" href="vendor/mind-elixir/MindElixir.css">
 <link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/editor.css">
+<link rel="stylesheet" href="src/reading.css">
 </head>
 <body data-view="outline">
 <header>
@@ -106,27 +108,7 @@ SOFTWARE.
  </aside>
  <button id="shade" hidden aria-label="返回画布"></button>
 <main>
- <article id="paper" aria-label="大纲笔记">
-  <div id="note">
-   <h1 id="topic" contenteditable="plaintext-only" spellcheck="false" aria-label="文档标题"></h1>
-   <div id="rows" tabindex="-1" role="group" aria-label="大纲主题"></div>
-   <button id="append" data-icon="plus" aria-label="添加一级主题">添加主题</button>
-   <div id="count"></div>
-  </div>
-  <nav id="marks" aria-label="跳转到主题"></nav>
- </article>
- <div id="batch" role="toolbar" aria-label="批量编辑" hidden>
-  <span id="batchCount" role="status"></span>
-  <button data-cmd="outdent" title="提升一级　Shift + Tab">提升</button>
-  <button data-cmd="indent" title="缩进一级　Tab">缩进</button>
-  <button data-cmd="up" title="上移　Alt + ↑">上移</button>
-  <button data-cmd="down" title="下移　Alt + ↓">下移</button>
-  <button data-cmd="fold" title="折叠　←">折叠</button>
-  <button data-cmd="expand" title="展开　→">展开</button>
-  <button data-cmd="copy" data-icon="copy" title="复制所选分支" aria-label="复制所选分支"></button>
-  <button data-cmd="delete" data-icon="trash" title="删除所选分支" aria-label="删除所选分支"></button>
-  <button data-cmd="cancel" data-icon="close" title="取消选择　Esc" aria-label="取消选择"></button>
- </div>
+ <div id="editorMount"></div>
  <section id="scene" aria-label="思维导图">
   <div id="map"></div>
   <div id="dock">
@@ -134,6 +116,7 @@ SOFTWARE.
    <button id="layout" aria-label="结构" data-icon="right"></button>
    <button id="theme" aria-label="配色" data-icon="palette"></button>
    <button id="reading" aria-label="阅读模式" title="阅读模式">普通</button>
+   <button id="readSettings">设置</button>
    <div id="zoomBox" class="fly" hidden>
     <button id="fit" data-icon="fit" aria-label="适应画布" title="适应画布"></button>
     <button id="less" data-icon="less" aria-label="缩小" title="缩小"></button>
@@ -169,7 +152,10 @@ SOFTWARE.
 <div id="toast" role="status" hidden></div>
 <script src="vendor/mind-elixir/MindElixir.iife.js"></script>
 <script src="src/core.js"></script>
+<script src="src/writing.js"></script>
+<script src="src/reading.js"></script>
 <script src="src/outline.js"></script>
+<script src="src/editor-controls.js"></script>
 <script src="src/controls.js"></script>
 <script src="src/branches.js"></script>
 <script src="src/editor.js"></script>

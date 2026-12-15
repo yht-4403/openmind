@@ -10,58 +10,71 @@
 </p>
 
 <p align="center">
-  <strong>アウトラインとマインドマップを相互に編集</strong><br>
-  HTML を開くだけ。オフラインで使えます。
+  <strong>AI と話すたびに、隣のマップに要点が増えていきます。</strong><br>
+  コーヒーの価格を比べて、選んだ理由をカードで確認しましょう。
 </p>
 
 <p align="center">
   <a href="https://github.com/yht-4403/open-mubu/releases/latest/download/open-mubu.html"><img src="../readme/download-ja.svg" alt="オフライン版をダウンロード" height="40"></a>
   &nbsp;
-  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.7.0/open-mubu.mp4"><img src="../readme/play.svg" alt="12 秒のデモを見る（60 fps、MP4）" title="12 秒のデモを見る（60 fps、MP4）" height="40"></a>
+  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu.mp4"><img src="../readme/play.svg" alt="画像、HTML クイズ、返金フローを紹介する30秒の動画" title="画像、HTML クイズ、返金フローを紹介する30秒の動画" height="40"></a>
 </p>
 
 <p align="center"><a href="../../GUIDE.md">ガイド（中）</a> · <a href="../../API.md">API（中）</a> · <a href="https://github.com/yht-4403/open-mubu/releases">リリース</a> · <a href="../../LICENSE">MIT</a></p>
 
 <p align="center">
-  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.7.0/open-mubu.mp4"><img src="https://github.com/yht-4403/open-mubu/releases/download/v0.7.0/open-mubu.webp" alt="旅行の撮影計画をマインドマップに変換し、枝を一つずつ表示するデモ" width="100%"></a>
+  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu.mp4"><img src="https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu.webp" alt="画像、HTML クイズ、返金フローを紹介する30秒の動画" width="100%"></a>
 </p>
 
-## 面接の準備をマップにする
+## [コーヒーの事例を試す](https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu-coffee.html)
 
-[オフライン版](https://github.com/yht-4403/open-mubu/releases/latest/download/open-mubu.html)を開きます。画面の表示は簡体字中国語です。**粘贴大纲**（アウトラインの貼り付け）を選び、下の例を貼り付けて <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>Enter</kbd> を押します。見出しが枝になり、字下げで階層が決まります。
+ファイルを開くと、コーヒーの画像を拡大して HTML のクイズに挑戦できます。例は中国語です。ローカルコマンドと分割表示を使えるデスクトップアプリでは、AI に `./zhitu coffee` の実行と右側での表示を依頼します。「発車まで残り6分なら？ 同じ図に追加して」と続けてみてください。[返金の流れを描いた6種類の図](../../DIAGRAMS.md)は draw.io でも編集できます。
+
+## 最初のマップを開く
+
+上の **open-mubu.html** をダウンロードし、パソコンの Chrome か Edge で開きます。画面は簡体字中国語です。初回は入門用の文書が開きます。**思维导图** でマップを表示し、**大纲笔记** で元のアウトラインに戻れます。
+
+日本語の例を使うには **粘贴大纲** を押し、下の例を貼り付けて **生成导图** を押します。
+
+<details>
+<summary>日本語の例をコピーする</summary>
 
 ```markdown
-# 面接の準備
-## 求人票を読む
-- 重要な条件を三つ選ぶ
-## 経験を振り返る
-- 条件に合う事例を一つ選ぶ
-  - 自分の役割
-  - 成果の確かめ方
-## 質問を用意する
-- 入社後の三か月で期待されること
+# 枝図の使い方
+## 表示を切り替える
+- 上部の「思维导图」を押すと、アウトラインがマップになります。
+## 階層を変える
+- Tab で字下げする
+  - 「出発前」の次の行に「天気を調べる」と書いて Tab を押すと、「出発前」の子項目になります。
+## 共有方法を選ぶ
+- 見るだけの場合
+  - 共有したい枝を開いてから PNG に書き出します。閉じた枝の中身は画像に入りません。
+- 編集もする場合
+  - HTML で渡すと、相手はブラウザで開いて続きを編集できます。
 ```
+
+</details>
 
 <p align="center">
   <picture>
     <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="../readme/map-ja-small-night.svg">
     <source media="(max-width: 560px)" srcset="../readme/map-ja-small-day.svg">
     <source media="(prefers-color-scheme: dark)" srcset="../readme/map-ja-night.svg">
-    <img src="../readme/map-ja-day.svg" width="100%" alt="面接の準備を、求人票、経験、質問の三つに分けたマインドマップ">
+    <img src="../readme/map-ja-day.svg" width="100%" alt="表示の切り替え、階層の変更、共有形式の選び方を示すマップ。">
   </picture>
 </p>
 
-- **構成を変える**　**大纲笔记**（アウトライン）で複数行をドラッグして選び、<kbd>Tab</kbd> でまとめて字下げします。**思维导图**（マインドマップ）に戻ると変更を確認できます。
-- **一つずつ練習する**　右側の **序号**（番号）をクリックします。<kbd>↓</kbd> で次の枝に進み、<kbd>Esc</kbd> で全体表示に戻ります。
-- **共有する**　画像なら PNG または SVG、相手にも編集してほしい場合は HTML で書き出します。HTML には折りたたんだ内容も含まれます。共有前にご確認ください。
+説明の末尾で Enter を押すと、同じ階層に項目が増えます。子項目が一つだけのときは番号が付きません。マップの **序号** を押し、↓ で順に読み進めます。Esc で全体に戻ります。
 
-## AI で面接のメモを整理する
+## AI で説明を加える
 
-ローカルファイルを読める AI クライアントに [Open Mubu Skill](../../skills/jc-mindmap-latest/SKILL.md) を設定して、次のように依頼します。
+**粘贴大纲 → 让 AI 帮我写大纲** を開きます。**直述讲解** は短い見出しの下に理由や結果を一、二文で書く形式です。復習には **精简提纲** を選べます。**复制 AI 指令** で指示をコピーし、資料と一緒に AI に渡してください。日本語での回答を指定し、結果を貼り付けます。編集画面からノートが自動送信されることはありません。
 
-> 面接メモを読んで、うまく答えられなかった質問を三つ選んでください。答えに足りなかった点と、次回どう答えるかを質問ごとにマインドマップにまとめてください。
+## Codex の右側でマップを更新する
 
-メモを整理するのは AI クライアントです。Open Mubu は手元の端末でマップを描画します。手動で編集する場合は AI は不要です。
+[パネルの導入と使い方（中国語）](../../PANEL.md) · macOS または Linux
+
+推奨の標準版には Node.js が同梱されています。OS と CPU に合うものを選んでください。軽量版 `open-mubu-panel.zip` には Node.js 20 以上が必要です。解凍したフォルダを Codex で開き、`./zhitu coffee` を実行して右側に表示するよう依頼します。⌘ K または Ctrl K で折りたたんだ項目を検索できます。「专注」で枝に集中できます。マップと閲覧位置は端末に保存されます。セッション切り替え前にバックアップし、トークンを含む URL は共有しないでください。
 
 ## ローカル環境の設定
 
@@ -77,10 +90,10 @@ npm start
 
 パソコンの Chrome または Edge で[ローカルエディター](http://127.0.0.1:4318/)を開き、**连接知识库**（フォルダを接続）を選びます。画像と編集用ファイルはノートと同じ階層の `assets/` に保存されます。挿入位置を選んで確定すると、本文に画像のリンクが入ります。
 
-上の例を `interview.md` として保存し、プロジェクトのディレクトリで別のターミナルを開いて実行します。
+上の例を `tutorial.md` として保存し、プロジェクトのディレクトリで別のターミナルを開いて実行します。
 
 ```sh
-node scripts/cli.cjs render interview.md interview.html --reading guided
+node scripts/cli.cjs render tutorial.md tutorial.html --reading guided
 ```
 
 [CLI、Node.js SDK、MCP の使用例（中国語）](../../API.md)

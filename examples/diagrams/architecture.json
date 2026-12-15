@@ -1,0 +1,81 @@
+{
+  "format": "zhitu/1",
+  "mapId": "refund-architecture",
+  "version": 1,
+  "diagram": {
+    "kind": "architecture",
+    "title": "退款系统与数据流",
+    "nodes": [
+      {
+        "id": "app",
+        "label": "买家端",
+        "shape": "terminal"
+      },
+      {
+        "id": "desk",
+        "label": "商家端",
+        "shape": "terminal"
+      },
+      {
+        "id": "service",
+        "label": "售后服务"
+      },
+      {
+        "id": "pay",
+        "label": "支付服务"
+      },
+      {
+        "id": "order",
+        "label": "订单服务"
+      },
+      {
+        "id": "record",
+        "label": "退款记录",
+        "shape": "database"
+      },
+      {
+        "id": "notice",
+        "label": "通知服务"
+      }
+    ],
+    "edges": [
+      {
+        "id": "apply",
+        "from": "app",
+        "to": "service",
+        "label": "提交申请"
+      },
+      {
+        "id": "review",
+        "from": "desk",
+        "to": "service",
+        "label": "审核结果"
+      },
+      {
+        "id": "refund",
+        "from": "service",
+        "to": "pay",
+        "label": "发起退款"
+      },
+      {
+        "id": "sync",
+        "from": "service",
+        "to": "order",
+        "label": "更新订单"
+      },
+      {
+        "id": "write",
+        "from": "pay",
+        "to": "record",
+        "label": "写入流水"
+      },
+      {
+        "id": "notify",
+        "from": "order",
+        "to": "notice",
+        "label": "状态变化",
+        "style": "dashed"
+      }
+    ]
+  }
+}

@@ -8,7 +8,8 @@ function run(args){
     'Open Mubu · 在本地渲染 Markdown 大纲或 JSON',
     'open-mubu render 输入.md 输出.png [--layout right|both|left] [--theme 暖纸] [--scale 3]',
     'open-mubu link 输入.md 原文.md [--update 原图.jcmap.json] [--after 唯一标题 | --end]',
-    '阅读模式 --reading plain|numbered|guided，静态图片保留全部分支。',
+    '阅读模式 --reading plain|numbered|guided，--number-depth 0 至 17，--guide branches|nodes|1 至 17。',
+    'open-mubu panel demo [--session demo]，其余面板命令见 panel --help',
     'open-mubu mcp',
     '输入文件用 - 可从标准输入读取。输出支持 PNG、SVG 和离线 HTML。',
     '配色可选 '+themes.join('、')
@@ -17,7 +18,7 @@ function run(args){
   const rest=args.slice(1),opts={},pos=[]
   const known=mode==='draw'?['note','out','layout','theme','scale','update','after','end']:
     mode==='link'?['layout','theme','update','after','end']:['layout','theme','scale']
-  known.push('reading')
+  known.push('reading','number-depth','guide')
   while(rest.length){
     const key=rest.shift()
     if(!key.startsWith('--')){pos.push(key);continue}
@@ -27,6 +28,8 @@ function run(args){
     if(!rest.length||!rest[0]||rest[0].startsWith('--'))throw Error('参数缺少值 '+key)
     opts[name]=rest.shift()
   }
+  if(opts['number-depth']!==undefined)opts.numberDepth=Number(opts['number-depth'])
+  if(/^\d+$/.test(opts.guide))opts.guide=Number(opts.guide)
   if(opts.scale)opts.scale=Number(opts.scale)
   if(mode==='draw'){
     opts.reading??='numbered'
@@ -45,6 +48,7 @@ function run(args){
 if(require.main===module){
   try{
     if(process.argv[2]==='mcp')require('./mcp.cjs').start()
+    else if(process.argv[2]==='panel')require('./panel.cjs').run(process.argv.slice(3))
     else console.log(run(process.argv.slice(2)))
   }catch(e){console.error(e.message);process.exitCode=1}
 }

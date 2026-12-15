@@ -1,0 +1,89 @@
+{
+  "format": "zhitu/1",
+  "mapId": "refund-flow",
+  "version": 1,
+  "diagram": {
+    "kind": "flow",
+    "title": "售后申请审核",
+    "nodes": [
+      {
+        "id": "request",
+        "label": "买家提交申请",
+        "shape": "terminal"
+      },
+      {
+        "id": "check",
+        "label": "凭证齐全吗",
+        "shape": "decision"
+      },
+      {
+        "id": "proof",
+        "label": "补充凭证"
+      },
+      {
+        "id": "review",
+        "label": "商家审核"
+      },
+      {
+        "id": "refund",
+        "label": "原路退款"
+      },
+      {
+        "id": "reject",
+        "label": "说明拒绝原因"
+      },
+      {
+        "id": "end",
+        "label": "通知买家",
+        "shape": "terminal"
+      }
+    ],
+    "edges": [
+      {
+        "id": "start",
+        "from": "request",
+        "to": "check"
+      },
+      {
+        "id": "lack",
+        "from": "check",
+        "to": "proof",
+        "label": "缺少"
+      },
+      {
+        "id": "retry",
+        "from": "proof",
+        "to": "check",
+        "label": "重新提交"
+      },
+      {
+        "id": "ready",
+        "from": "check",
+        "to": "review",
+        "label": "齐全"
+      },
+      {
+        "id": "approve",
+        "from": "review",
+        "to": "refund",
+        "label": "通过"
+      },
+      {
+        "id": "decline",
+        "from": "review",
+        "to": "reject",
+        "label": "拒绝"
+      },
+      {
+        "id": "success",
+        "from": "refund",
+        "to": "end"
+      },
+      {
+        "id": "fail",
+        "from": "reject",
+        "to": "end"
+      }
+    ]
+  }
+}

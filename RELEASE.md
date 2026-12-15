@@ -1,18 +1,43 @@
 # 公开发布前的检查
 
-- 核对版本号、MIT 许可与第三方声明。保留 package.json 的 private 字段以防误发布到 npm。GitHub Release 上传构建得到的 open-mubu.html。
+- 核对版本号、MIT 许可与第三方声明。保留 package.json 的 private 字段以防误发布到 npm。GitHub Release 上传构建得到的 open-mubu.html 和 open-mubu-coffee.html。
 - 核对第三方声明和依赖版本，复查引擎升级说明。检查 Git 作者和远程地址，避免把个人邮箱、私有笔记、访问令牌或本机路径带入仓库。
 - 在空目录解压源码包，运行 README 中的安装、构建、测试和命令行导图。断网打开单文件版并导入中文示例，核对 PNG 和 SVG。
 - 当前自动化覆盖 Chrome 桌面浏览器的四种视口。公开承诺移动端支持以前，用实际触屏设备复测输入法、缩放、拖动和文件下载。
 - 源码包不包含 node_modules、浏览器数据和测试截图。单文件版单独作为发布附件。确认公开范围后再推送和创建版本标签。
 
-## 生成源码包
+## 打包和验收 GitHub 附件
 
-运行 `node scripts/package.cjs dist/open-mubu-0.7.0` 将列明的公开文件复制到新目录，再压缩该目录。更新版本时同步检查清单中的示例和依赖声明。源码目录变动后相应更新脚本文件清单。
+在含有 zip 命令的 macOS 或 Linux 上执行。脚本只从白名单取文件，已有同名压缩包会保留，请先移动旧包或指定新文件名。
+
+```sh
+npm ci --ignore-scripts
+npm run build
+npm test
+npm run test:ui
+npm run pack:standard
+npm run pack:panel
+npm run pack:source
+```
+
+- 只需手动编辑的用户下载 `dist/open-mubu.html`。
+- 标准版按平台发布。`npm run pack:standard` 构建本机平台。交叉打包可运行 `node scripts/package.cjs --standard linux-arm64 --zip`。平台支持 darwin-arm64、darwin-x64、linux-arm64、linux-x64。默认从 Node.js 官方下载固定版本的发行包，可用 `--archives 目录` 指向预先下载好的 tar.gz 文件。只有通过固定摘要检查的二进制和许可证才进入压缩包。
+- 已安装 Node.js 20 或更新版本的用户可选轻量版 `dist/open-mubu-panel.zip`。在仓库外的空目录解压，按 PANEL.md 验证示例、增量更新、备份和恢复，全程不安装依赖。
+- 需要 MCP、PNG 或二次开发的用户下载 `dist/open-mubu-source.zip`。解压后在空环境重跑安装、构建与测试，检查协议工具和界面资源。只安装运行依赖时用 `npm ci --ignore-scripts --omit=dev`。
+
+发布前检查 Git 待提交文件，确认新版脚本和测试都被跟踪，备份、测试截图、原书和访问凭证未包含。核对附件的 SHA-256。GitHub 自动生成的源码存档来自提交，独立附件需要在发布时另外上传。具体参见 [GitHub Release 附件说明](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases)。
+
+### 标准版验收
+
+重新核对 Node.js 的签名校验清单，升级时同步更新 `scripts/runtime.cjs` 的版本、各平台 SHA-256 和许可。分别在对应系统解压，确认 `runtime/bin/node`、`runtime/LICENSE` 和 `runtime/release.json`，在系统找不到 node 时测试 `./zhitu demo --session smoke`、增量更新、备份和恢复。保留系统签名检查。压缩包不包含系统级安装器。跨平台构建成功不能代替目标机运行验证。
+
+## 生成源码目录
+
+运行 `node scripts/package.cjs dist/open-mubu-0.8.0` 将列明的公开文件复制到新目录，再压缩该目录。更新版本时同步检查清单中的示例和依赖声明。源码目录变动后相应更新脚本文件清单。
 
 ## README 演示
 
-安装 Chrome、FFmpeg 和 WebP 命令行工具后先执行 `npm run build`。运行 `node scripts/readme-motion.cjs` 检查各视口关键帧，再用 `node scripts/readme-motion.cjs --render` 输出 12 秒的循环 WebP 与 60 fps MP4。文件保存在 test-results/motion。只将成品放入版本附件。重新录制前使用空的帧目录。
+安装 Chrome、FFmpeg 和 WebP 命令行工具后先执行 `npm run build`。运行 `node scripts/readme-motion.cjs` 检查各视口关键帧，再用 `node scripts/readme-motion.cjs --render` 输出精简循环 WebP 与 30 秒的 1080p、30 fps MP4。脚本在临时会话中运行 coffee 和 gallery，合成配乐和指针。文件保存在 test-results/promo。只将成品放入版本附件。预览帧会在再次录制时重新生成。
 
 ## README 多语言与示例图
 
