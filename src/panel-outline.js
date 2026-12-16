@@ -66,7 +66,7 @@ function createPanelOutline({current,onEdit,update,position,onFold}){
         if(node.targetId&&!items.has(node.targetId))throw Error('请先移除指向该主题的链接。')
       }
       for(const node of Branches.index(base.tree).order){
-        if(!items.has(node.id)&&(node.imageKey||node.htmlKey))throw Error('请先在导图中处理配图或 HTML，已保留原分支。')
+        if(!items.has(node.id)&&(node.imageKey||node.htmlKey||node.diagramKey))throw Error('请先在导图中处理配图、HTML 或子图，已保留原分支。')
       }
     },
     change(root){

@@ -194,3 +194,14 @@ dialog label {font-weight:600}
 #cardBox::backdrop {background:#10111380}
 #cardBody:empty::before {display:block;content:"正在读取 HTML…";padding:24px 60px 24px 24px}
 #cardBody>p {padding:8px 60px 8px 24px}
+
+/* 子图入口固定在标题和其他附件之后。子图控件使用独立的样式范围。 */
+[data-graph] {position:absolute;height:28px;padding:0 10px;gap:6px;font-size:13px;font-weight:500;color:#34383a;background:#f5f6f6}
+[data-graph]:hover {background:#e7e9ea}
+[data-graph] svg {width:16px;height:16px;pointer-events:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+[data-graph]::after {content:'›';font:17px Arial;color:#777}
+[data-graph].outside,[data-graph].masked {visibility:hidden;pointer-events:none}
+#graphBox {padding:0;max-width:none;max-height:none;width:min(860px,100vw - 32px);height:min(760px,100dvh - 42px);border-radius:16px;overflow:hidden;box-shadow:0 14px 70px #0002,0 0 0 1px #1111}
+#graphBox::backdrop {background:#181a1d4a}
+#graphHost {width:100%;height:100%}
+@media(max-width:480px){#graphBox {width:calc(100vw - 12px);height:calc(100dvh - 18px)}}

@@ -27,6 +27,15 @@ async function main(){
   // 可直接双击的只读样例。仅打包公开示例，不读取本机会话。
   const coffee=standalone(require('../examples/coffee.cjs')())
   for(const name of ['openmind-coffee.html','open-mubu-coffee.html'])fs.writeFileSync(path.join(dist,name),coffee)
+  if(process.argv.includes('--refund')){
+    const {mapId,outline,diagrams}=require('../examples/refund.cjs')
+    const doc=require('../lib/live.cjs').update(null,{mapId,outline,diagrams,baseVersion:0,numberDepth:1})
+    fs.writeFileSync(path.join(dist,'openmind-refund.html'),standalone(doc))
+  }
+  if(process.argv.includes('--alipay')){
+    const complete=require('../examples/alipay-refund.cjs').complete()
+    fs.writeFileSync(path.join(dist,'openmind-alipay-refund.html'),standalone(complete))
+  }
   if(process.argv.includes('--bakery')){
     const browser=await require('playwright-core').chromium.launch({channel:'chrome',headless:true})
     try{

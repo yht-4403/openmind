@@ -2,7 +2,7 @@
 
 - 核对版本号、MIT 许可与第三方声明。保留 package.json 的 private 字段以防误发布到 npm。GitHub Release 上传构建得到的 open-mubu.html 和 open-mubu-coffee.html。
 - 核对第三方声明和依赖版本，复查引擎升级说明。检查 Git 作者和远程地址，避免把个人邮箱、私有笔记、访问令牌或本机路径带入仓库。
-- 在空目录解压源码包，运行 README 中的安装、构建、测试和命令行导图。断网打开单文件版并导入中文示例，核对 PNG 和 SVG。
+- 在空目录解压源码包，按下面的命令安装、构建并运行测试。断网打开单文件版并导入中文示例，核对 PNG 和 SVG。
 - 当前自动化覆盖 Chrome 桌面浏览器的四种视口。公开承诺移动端支持以前，用实际触屏设备复测输入法、缩放、拖动和文件下载。
 - 源码包不包含 node_modules、浏览器数据和测试截图。单文件版单独作为发布附件。确认公开范围后再推送和创建版本标签。
 
@@ -12,7 +12,7 @@
 
 ```sh
 npm ci --ignore-scripts
-node scripts/build.cjs --bakery
+node scripts/build.cjs --bakery --alipay
 npm test
 npm run test:ui
 npm run pack:standard
@@ -20,7 +20,7 @@ npm run pack:panel
 npm run pack:source
 ```
 
-- 发布时需要本机 Chrome。加上 `--bakery` 后会用无头浏览器生成面包店配图，输出可离线阅读的 `dist/openmind-bakery.html`。日常运行 `npm run build` 不需要 Chrome。
+- 发布时需要本机 Chrome。用 `--bakery` 构建面包店案例，用 `--alipay` 构建内含六张子图的支付宝退款案例。对应文件为 `dist/openmind-bakery.html` 和 `dist/openmind-alipay-refund.html`。日常运行 `npm run build` 不需要 Chrome。
 - 离线编辑器是 `dist/openmind.html`，咖啡案例是 `dist/openmind-coffee.html`。构建时同时生成内容相同的旧文件名，保留已有下载地址。
 - 标准版按平台发布。`npm run pack:standard` 构建本机平台。交叉打包可运行 `node scripts/package.cjs --standard linux-arm64 --zip`。平台支持 darwin-arm64、darwin-x64、linux-arm64、linux-x64。默认从 Node.js 官方下载固定版本的发行包，可用 `--archives 目录` 指向预先下载好的 tar.gz 文件。只有通过固定摘要检查的二进制和许可证才进入压缩包。
 - 已安装 Node.js 20 或更新版本的用户可选轻量版 `dist/open-mubu-panel.zip`。在仓库外的空目录解压，按 PANEL.md 验证示例、增量更新、备份和恢复，全程不安装依赖。
@@ -34,7 +34,7 @@ npm run pack:source
 
 ## 生成源码目录
 
-运行 `node scripts/package.cjs dist/open-mubu-0.9.0` 将列明的公开文件复制到新目录，再压缩该目录。更新版本时同步检查清单中的示例和依赖声明。源码目录变动后相应更新脚本文件清单。
+运行 `node scripts/package.cjs dist/open-mubu-0.10.0` 将列明的公开文件复制到新目录，再压缩该目录。更新版本时同步检查清单中的示例和依赖声明。源码目录变动后相应更新脚本文件清单。
 
 ## README 演示
 
@@ -45,10 +45,12 @@ npm run pack:source
   - 对话按面包店案例编写。窗口控件取自指定的 3024 × 1898 截图。聊天里的导图由本地 MCP Apps 测试宿主渲染。更换截图时要重新核对取景区域，避免录入会话地址、输入草稿或其他个人信息。
 - `node scripts/readme-motion.cjs --editor --render` 生成 27 秒的 `dist/walkthrough/picnic.mp4`。脚本在离线编辑器中粘贴大纲、改字、导出 HTML，再在新的浏览器环境里打开并编辑。
 
-仓库仅保留首页小封面。构建后运行 `node scripts/readme-examples.cjs --cover`，从离线咖啡案例生成封面。发布时只上传检查过的成片和动图，不上传原始录制目录和会话地址。
+- `node scripts/readme-motion.cjs --alipay --desktop "截图路径" --render` 生成支付宝分次退款演示。用无头浏览器在模拟订单里点击六张子图，再将第二次退款结果写入同一条时间轴。
+
+首页直接展示发布附件中的两张 WebP 动图。MP4 原片、截图和本机会话信息留在本机。不要把大文件提交到 Git。
 
 ## README 多语言与示例图
 
-根目录 README.md 使用简体中文。繁体中文、英文、日文和韩文分别在 docs/zh-TW、docs/en、docs/ja 和 docs/ko。涉及界面路径、安装和隐私的更改需同步到各语言版。外语版保留简体中文的实际按钮名。
+根目录 README.md 使用简体中文。繁体中文、英文、日文和韩文分别在 docs/zh-TW、docs/en、docs/ja 和 docs/ko。涉及界面路径、安装和隐私的更改需同步到各语言版。
 
-修改各版的第一段 Markdown 示例后，执行 `npm run build` 和 `node scripts/readme-examples.cjs`。脚本调用离线编辑器，分别导出桌面和手机宽度的浅色、深色 SVG。发布前运行 `npm test`，确认本地链接、示例和插图一致。更换演示时检查各版指向的 Release 附件。
+多语言入门大纲保存在 `examples/tutorials.json`。修改示例后执行 `npm run build` 和 `node scripts/readme-examples.cjs`，重新生成各版插图。发布前运行 `npm test`，确认本地链接、示例和插图一致。更换演示时检查各版指向的 Release 附件。

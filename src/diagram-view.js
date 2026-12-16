@@ -1,6 +1,7 @@
 // 右侧面板和聊天卡片共用。原生滚动容器负责边界，卡片保留普通滚轮阅读。
-window.createDiagramView=function({embedded=false,onHeight,onProgress,onEdit,onSwitch}={}){
-  const $=id=>document.getElementById(id),scene=$('scene'),canvas=$('canvas')
+window.createDiagramView=function({embedded=false,onHeight,onProgress,onEdit,onSwitch,root=document,onLink}={}){
+  const nested=root!==document
+  const $=id=>root.getElementById(id),scene=$('scene'),canvas=$('canvas')
   const edit=$('edit'),source=$('source'),input=$('label')
   let doc,model,svg,items,steps,focus='',scale=1,drag,draft,timer
   const status=s=>{$('status').textContent=s}
@@ -31,7 +32,7 @@ window.createDiagramView=function({embedded=false,onHeight,onProgress,onEdit,onS
   }
   function fit(start=false){
     const w=scene.clientWidth/model.width,h=scene.clientHeight/model.height
-    zoom(start?Math.max(.84,Math.min(1,w,embedded?1:h)):Math.min(1,w,h))
+    zoom(nested?Math.min(1.45,w,h):start?Math.max(.84,Math.min(1,w,embedded?1:h)):Math.min(1,w,h))
     scene.scrollTo(0,0)
   }
   function highlight(id){
@@ -78,7 +79,7 @@ window.createDiagramView=function({embedded=false,onHeight,onProgress,onEdit,onS
     if(rendered.localName!=='svg')throw Error('关系图绘制失败。')
     doc=next;model=nextModel;svg=rendered
     $('diagramTitle').textContent=$('diagramTitle').title=model.title
-    document.title=model.title+' · openmind'
+    if(!nested)document.title=model.title+' · openmind'
     $('kind').textContent=DiagramLayout.types[model.kind]
     if(first&&next.gallery&&onSwitch){
       $('kind').hidden=true
@@ -96,8 +97,21 @@ window.createDiagramView=function({embedded=false,onHeight,onProgress,onEdit,onS
       items.get(id).el=el
       el.addEventListener('mouseenter',()=>highlight(id))
       el.addEventListener('mouseleave',()=>highlight(focus))
-      el.addEventListener('click',()=>select(id,false))
-      if(onEdit)el.addEventListener('dblclick',()=>rename(id))
+      const target=onLink&&next.links?.get(id)
+      if(target){
+        const node=items.get(id)
+        const badge=document.createElementNS(svg.namespaceURI,'g')
+        badge.setAttribute('transform','translate('+(node.x+node.w/2-4)+','+(node.y-node.h/2+4)+')')
+        badge.innerHTML='<circle r="10" fill="#232629" stroke="white" stroke-width="1.5"/><path d="M-3 3L3 -3M-3 -3H3V3" fill="none" stroke="white" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>'
+        el.append(badge)
+        el.dataset.openGraph=target.to
+        el.querySelector('title').textContent='打开'+target.label
+        el.setAttribute('aria-label',node.label+'，打开'+target.label)
+        el.addEventListener('click',()=>onLink(target.to))
+      }else{
+        el.addEventListener('click',()=>select(id,false))
+        if(onEdit)el.addEventListener('dblclick',()=>rename(id))
+      }
     }
     steps=(model.kind==='sequence'&&model.edges.length?model.edges:model.nodes).map(n=>n.id)
     onHeight?.(model.height+107)
@@ -133,7 +147,7 @@ window.createDiagramView=function({embedded=false,onHeight,onProgress,onEdit,onS
     try{
       const result=await onEdit({...current,topic:input.value})
       if(current===draft)edit.close()
-      update(result)
+      if(result)update(result)
     }catch(err){
       if(current===draft)edit.querySelector('small').textContent=err.message+' 草稿已保留。'
     }finally{$('save').disabled=false}
@@ -182,11 +196,12 @@ window.createDiagramView=function({embedded=false,onHeight,onProgress,onEdit,onS
   }
   scene.onpointermove=e=>{if(drag)scene.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY)}
   scene.onlostpointercapture=()=>{drag=null;scene.classList.remove('moving')}
-  addEventListener('keydown',e=>{
+  ;(nested?$('sheet'):window).addEventListener('keydown',e=>{
     if(!doc||edit.open||source.open||$('formats').matches(':popover-open')||e.ctrlKey||e.metaKey)return
     const id=e.target.dataset?.node||e.target.dataset?.edge
     if(e.key==='ArrowDown'||e.key==='ArrowUp')step(e.key==='ArrowDown'?1:-1)
-    else if(e.key==='Escape')$('fit').click()
+    else if(e.key==='Escape'&&!nested)$('fit').click()
+    else if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.openGraph)onLink(e.target.dataset.openGraph)
     else if(e.key==='Enter'&&id)select(id)
     else if(e.key==='F2'&&onEdit)rename(id||focus)
     else return

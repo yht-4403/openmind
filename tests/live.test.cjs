@@ -162,3 +162,42 @@ test('独子无序号也不留空，新增同级才编号，临时聚焦仍保�
   const focused=layout(two.tree,{reading:true,theme:3,leaf:'second',leafParent:'j2'},s=>s.length*16)
   assert.deepEqual(focused.nodes.map(n=>n.number),[0,0,2])
 })
+
+test('六种子图按主题 ID 关联，补入一笔退款后旧图不变，备份可恢复',()=>{
+  const {mapId,outline,diagrams,receipt}=require('../examples/refund.cjs')
+  const doc=update(null,{mapId,baseVersion:0,outline,diagrams})
+  const final=update(doc,{mapId,baseVersion:1,ops:receipt})
+  const times=d=>d.tree.children[2].children[1].diagram.nodes
+  assert.equal(times(doc).length,3)
+  assert.equal(times(final).at(-1).time,'14:06')
+  assert.deepEqual(require('../lib/live.cjs').snapshot(JSON.parse(JSON.stringify(final))),final)
+  for(const bad of [
+    [{id:'j404',diagram:diagrams[0].diagram}],
+    [diagrams[0]],
+    [{id:'j1',diagram:{...diagrams[0].diagram,kind:'unknown'}}],
+    [{id:'j1',diagram:diagrams[0].diagram,links:[{from:'issue',to:'j1'}]}]
+  ])assert.throws(()=>update(null,{mapId,baseVersion:0,outline,diagrams:bad}))
+  assert.throws(()=>update(doc,{mapId,baseVersion:1,ops:[remove('j10')]}),{code:'CONFLICT'})
+  const link=links=>({op:'diagram',id:'j4',links})
+  const cycle=change(doc,link([{from:'split',to:'j3'}]))
+  assert.equal(cycle.tree.children[0].children[1].diagramLinks[0].to,'j3')
+  assert.deepEqual(require('../lib/live.cjs').snapshot(cycle),cycle)
+  assert.throws(()=>change(cycle,link([{from:'split',to:'j3'},{from:'split',to:'j6'}])),{code:'CONFLICT'})
+  assert(!change(cycle,link([])).tree.children[0].children[1].diagramLinks)
+})
+
+test('同一节点可放 HTML、配图和子图，保护图内手改并允许其他节点继续更新',()=>{
+  const {diagrams}=require('../examples/refund.cjs')
+  const diagram=diagrams[4].diagram
+  const value=require('../examples/coffee.cjs')().tree.children[0].image
+  const a=change(create(),{op:'diagram',id:'j1',diagram},{op:'html',id:'j1',html:'<p>详情</p>'},{op:'image',id:'j1',image:value},
+    {op:'add',id:'detail',parentId:'j4',topic:'明细',diagram})
+  assert(a.tree.image&&a.tree.html&&a.tree.diagram)
+  const edit=(id,label)=>({op:'diagram',id:'detail',ops:[{op:'set',id,changes:{label}}]})
+  const b=update(a,{mapId:'demo',baseVersion:2,ops:[edit('shop','我改的')]},{manual:true})
+  for(const op of [edit('shop','被覆盖'),{op:'diagram',id:'detail',diagram:null},{op:'diagram',id:'detail',diagram},remove('j4')])
+    assert.throws(()=>change(b,op),{code:'CONFLICT'})
+  const c=change(b,edit('bank','发卡行'))
+  assert.equal(c.tree.children[1].children[1].diagram.nodes[0].label,'我改的')
+  assert(!change(c,{op:'diagram',id:'j1',diagram:null}).tree.diagram)
+})

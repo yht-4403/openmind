@@ -4,16 +4,20 @@ const fs=require('node:fs'),path=require('node:path')
 const {parse}=require('../src/outline.js')
 const pages=['README.md',...['en','ja','ko','zh-TW'].map(lang=>'docs/'+lang+'/README.md')]
 
-for(const file of pages)test(file+' 的语言导航、链接和插图对应大纲',()=>{
+for(const [index,file] of pages.entries())test(file+' 的语言导航、链接和插图对应大纲',()=>{
   const md=fs.readFileSync(file,'utf8')
   const targets=[...md.matchAll(/(?:href|src|srcset)="([^"]+)"|\]\(([^)]+)\)/g)].map(m=>m[1]||m[2])
   const local=targets.filter(s=>!/^https?:/.test(s)).map(s=>path.join(path.dirname(file),s.split("#")[0]))
   for(const target of local)assert.ok(fs.statSync(target).isFile(),target)
   for(const page of pages)if(page!==file)assert.ok(local.includes(page),page)
-  for(const name of ['open-mubu.html','open-mubu-coffee.html','coffee-preview.webp','openmind-bakery.html','openmind-marketing-15.mp4','openmind-marketing-15.webp'])assert.ok(targets.some(t=>t.endsWith('/'+name)),name)
-  const maps=local.filter(s=>s.includes('readme/map-'))
-  assert.equal(new Set(maps).size,4)
-  const sample=md.match(/```markdown\n([\s\S]*?)\n```/)[1]
+  const assets='https://github.com/yht-4403/open-mubu/releases/download/v'+require('../package.json').version+'/'
+  for(const name of ['openmind-bakery.html','openmind-marketing-15.webp','openmind-alipay-refund.html','openmind-alipay-refund.webp'])assert.ok(targets.includes(assets+name),name)
+  assert.doesNotMatch(md,/\.mp4|\[!\[|<details/i)
+  assert.equal((md.match(/<img src="https:\/\/[^"]+\.webp"/g)||[]).length,2)
+  assert.match(md,/^> .*https:\/\/github\.com\/yht-4403\/open-mubu/m)
+  const lang=['zh','en','ja','ko','tw'][index]
+  const maps=['day','night','small-day','small-night'].map(mode=>'docs/readme/map-'+lang+'-'+mode+'.svg')
+  const sample=require('../examples/tutorials.json')[lang]
   if(file==='README.md')assert.equal(sample,require('../src/writing.js').tutorial)
   const outline=parse(sample)
   const labels=[]

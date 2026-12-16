@@ -1,11 +1,11 @@
-// 构建编辑器后执行。直接用各版 README 的第一份 Markdown 示例生成插图。
+// 构建编辑器后执行。使用五种语言的教程示例生成插图。
 const fs=require('node:fs')
 const path=require('node:path')
 const {pathToFileURL}=require('node:url')
 const {chromium}=require('playwright-core')
-const ids={zh:'README.md',tw:'docs/zh-TW/README.md',en:'docs/en/README.md',ja:'docs/ja/README.md',ko:'docs/ko/README.md'}
+const samples=require('../examples/tutorials.json')
 
-// 首页链接打开咖啡案例，封面也使用同一个离线文件的实际界面。
+// 咖啡案例封面使用离线文件的实际界面。
 async function coffeeCover(browser){
   const page=await browser.newPage({offline:true,viewport:{width:1280,height:720},deviceScaleFactor:2})
   const url=pathToFileURL(path.resolve('dist/open-mubu-coffee.html')).href
@@ -43,10 +43,8 @@ async function run(){
     for(const width of [1440,390]){
       const page=await browser.newPage({offline:true,viewport:{width,height:900},reducedMotion:'reduce'})
       await page.goto(pathToFileURL(path.resolve('dist/open-mubu.html')).href)
-      for(const [lang,file] of Object.entries(ids)){
-        const sample=fs.readFileSync(file,'utf8').match(/```markdown\n([\s\S]*?)\n```/)
-        if(!sample)throw Error(file+' 缺少大纲示例')
-        await page.evaluate(text=>create(text,'map','numbered'),sample[1])
+      for(const [lang,sample] of Object.entries(samples)){
+        await page.evaluate(text=>create(text,'map','numbered'),sample)
         for(const [theme,variant] of [[3,'day'],[7,'night']]){
           const svg=await page.evaluate(async theme=>{
             await document.fonts.ready

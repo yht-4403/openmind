@@ -41,6 +41,7 @@ window.createMindmapView=function({onEdit,asset,storageKey,onProgress,onChapter,
   },{allowScope:false})
   const nodes=new Map(),positions=new Map()
   const study=studyTools({world,nodes,editor,asset,edit:onEdit?edit:null})
+  const graphs=window.createSubdiagrams?.({world,nodes,asset,onEdit,current:()=>data,update})
   const reader=readingSurface?.((left,top)=>{x=left;y=top;study.hide()})
   const width=()=>scene.clientWidth
   const column=()=>template==='column'
@@ -138,8 +139,9 @@ window.createMindmapView=function({onEdit,asset,storageKey,onProgress,onChapter,
       return
     }
     const {left,right,w,h}=bounds||treeBounds()
+    const minInitial=layout.nodes.some(n=>n.graph) ? .55 : .78
     scale=reader&&initial?Math.max(.87,Math.min(1,(width()-36)/w)):
-      Math.max(initial ? .78 : .01,Math.min(1,(width()-36)/w,(height()-76)/h))
+      Math.max(initial ? minInitial : .01,Math.min(1,(width()-36)/w,(height()-76)/h))
     x=(width()-scale*w)/2-left*scale
     if(initial&&w*scale>width()-36&&template!=='both')
       x=template==='left'?width()-18-right*scale:18-left*scale
@@ -205,11 +207,11 @@ window.createMindmapView=function({onEdit,asset,storageKey,onProgress,onChapter,
     $('readStep').textContent=focus?(i+1)+' / '+list.length:'聚焦'
     $('readStep').title=focus?list[i].topic:'逐个聚焦分支'
     for(const id of ['readStep','readPrev','readNext'])$(id).disabled=!list.length
-    for(const el of world.querySelectorAll('[data-branch],[data-node],[data-picture],[data-card]')){
-      const id=el.dataset.node||el.dataset.fold||el.dataset.edge||el.dataset.picture||el.dataset.card
+    for(const el of world.querySelectorAll('[data-branch],[data-node],[data-picture],[data-card],[data-graph]')){
+      const id=el.dataset.node||el.dataset.fold||el.dataset.edge||el.dataset.picture||el.dataset.card||el.dataset.graph
       const outside=isolated&&(!keep(id)||(!!el.dataset.edge&&!keep(nodes.get(id)?.parent)))
       el.classList.toggle('outside',outside)
-      const masked=!!(quiz&&!shown&&(route.entries.get(id)?.path.includes(focus)||((el.dataset.picture||el.dataset.card)&&id===focus)))
+      const masked=!!(quiz&&!shown&&(route.entries.get(id)?.path.includes(focus)||((el.dataset.picture||el.dataset.card||el.dataset.graph)&&id===focus)))
       el.classList.toggle('masked',masked)
       if(el.tagName==='BUTTON')el.inert=outside||masked||!!(quiz&&el.dataset.fold)
       el.classList.toggle('dim',!isolated&&!!el.dataset.branch&&!route.lit(id,focus))
@@ -395,6 +397,7 @@ window.createMindmapView=function({onEdit,asset,storageKey,onProgress,onChapter,
       world.append(b)
       if(n.thumb)study.thumbnail(node,n,b.dataset.branch)
       if(n.card)study.card(node,n,b.dataset.branch)
+      if(n.graph)graphs?.button(node,n,b.dataset.branch)
       if(!n.depth||!node.children.length)continue
       const fold=document.createElement('button')
       const closed=foldedHere.has(n.id)
@@ -474,6 +477,7 @@ window.createMindmapView=function({onEdit,asset,storageKey,onProgress,onChapter,
       return 1+count
     }
     collect(data.tree)
+    graphs?.refresh(first)
     finder.refresh()
     outline?.refresh()
     const saved=first&&restore()
@@ -618,7 +622,12 @@ window.createMindmapView=function({onEdit,asset,storageKey,onProgress,onChapter,
   new ResizeObserver(()=>{
     if(data&&(lastW!==width()||lastH!==height())){
       if(focus){if(column()||Math.min(width(),lastW)<500)draw();paint(true)}
-      else if(reader||column()||Math.min(width(),lastW)<500){
+      else if(!reader&&!column()&&layout.nodes.some(n=>n.graph)&&
+        layout.nodes.every(n=>x+n.x*scale>=0&&x+(n.x+n.w)*scale<=lastW&&
+          y+(n.y-n.h/2)*scale>=47&&y+(n.y+n.h/2)*scale<=lastH)){
+        // 全图可见时，收窄面板也保留全部子图入口。手动放大的局部视图继续按锚点定位。
+        draw();fit(true)
+      }else if(reader||column()||Math.min(width(),lastW)<500){
         const before=anchor()
         draw();align(before)
       }else if(lastW&&lastH){x+=(width()-lastW)/2;y+=(height()-lastH)/2;transform()}

@@ -14,6 +14,7 @@ const usage=`用法  node scripts/panel.cjs <命令> [--session 名称]
   gallery              在同一面板中浏览六张示例图
   example 类型         打开 flow、architecture、network、sequence、timeline、swimlane 退款示例
   coffee               打开带配图和 HTML 问答的咖啡定价案例
+  refund [alipay]      打开退款核对案例，指定 alipay 查看用券订单分次退款示例
   tutorial             创建或打开 openmind 入门教程
   prompt [风格]        输出 AI 写作指令，默认 direct，可选 brief
   prompt html          输出节点 HTML 的内容和排版指令
@@ -94,10 +95,10 @@ async function main(args){
   const {positionals,values}=parseArgs({args,options:{session:{type:'string'},compact:{type:'boolean'},help:{type:'boolean'}},allowPositionals:true})
   if(values.help||!positionals.length){console.log(usage);return}
   const [command,arg,id]=positionals
-  const count={coffee:[1],tutorial:[1],prompt:[1,2],transform:[1],gallery:[1],example:[2],import:[2],export:[2,3],schema:[1],demo:[1],update:[1],get:[1,2],status:[1,2],focus:[2,3],save:[2,3],restore:[2],stop:[1],serve:[1]}
+  const count={refund:[1,2],coffee:[1],tutorial:[1],prompt:[1,2],transform:[1],gallery:[1],example:[2],import:[2],export:[2,3],schema:[1],demo:[1],update:[1],get:[1,2],status:[1,2],focus:[2,3],save:[2,3],restore:[2],stop:[1],serve:[1]}
   if(!Object.hasOwn(count,command)||!count[command].includes(positionals.length))throw Error(usage)
   const session=values.session??process.env.CODEX_THREAD_ID
-  const call=(method,body)=>connect(session,method,body,values.compact||command==='coffee')
+  const call=(method,body)=>connect(session,method,body,values.compact||command==='coffee'||command==='refund')
   if(command==='prompt'){
     const writing=require('../src/writing.js')
     console.log(arg==='html'?writing.htmlPrompt:writing.prompt(arg))
@@ -112,6 +113,18 @@ async function main(args){
   }
   if(command==='schema')return require('../lib/diagram.cjs').documentSchema
   if(command==='gallery')return call('gallery',{})
+  if(command==='refund'){
+    if(arg!==undefined&&arg!=='alipay')throw Error('可用示例为 refund 或 refund alipay。')
+    const {mapId,outline,diagrams,complete}=arg?require('../examples/alipay-refund.cjs'):require('../examples/refund.cjs')
+    try{
+      if(complete)return await call('restore',complete())
+      return await call('update',{mapId,outline,diagrams,baseVersion:0,numberDepth:1})
+    }
+    catch(e){
+      if(e.code!=='CONFLICT')throw e
+      return call('get',{mapId})
+    }
+  }
   if(command==='example'||command==='coffee'){
     if(command==='example'&&!require('../lib/diagram.cjs').types.includes(arg))throw Error('请选择支持的关系图类型。')
     const sample=command==='coffee'?require('../examples/coffee.cjs')():require('../examples/diagrams/'+arg+'.json')

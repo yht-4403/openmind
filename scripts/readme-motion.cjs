@@ -5,13 +5,16 @@ const {execFileSync,spawn,spawnSync}=require('node:child_process')
 const {session,cli}=require('../tests/panel-fixture.cjs')
 const {once}=require('node:events')
 const output=path.resolve('dist/walkthrough')
+const alipay=process.argv.includes('--alipay')
+const refund=alipay||process.argv.includes('--refund')
 const editor=process.argv.includes('--editor')
 const hostArg=process.argv.indexOf('--desktop')
 const desktop=hostArg<0?null:process.argv[hostArg+1]
 if(hostArg>=0&&(!desktop||editor||desktop.startsWith('--')))throw Error('--desktop 需要原始分屏窗口截图。')
-const movieName=editor?'picnic':desktop?'openmind-marketing-15':'openmind'
-const dir=path.resolve('test-results',editor?'editor-film':desktop?'openmind-film':'openmind-panel-film')
-const stage=editor?require('./editor-motion.cjs').stage:require('./promo-stage.js')
+if(refund&&editor)throw Error('请只指定一种演示。')
+const movieName=alipay?'openmind-alipay-refund':refund?'openmind-refund':editor?'picnic':desktop?'openmind-marketing-15':'openmind'
+const dir=path.resolve('test-results',alipay?'alipay-film':refund?'refund-film':editor?'editor-film':desktop?'openmind-film':'openmind-panel-film')
+const stage=refund?require('./refund-motion.cjs').stage:editor?require('./editor-motion.cjs').stage:require('./promo-stage.js')
 const fps=60,seconds=editor?27:29.75
 for(const folder of [output,dir])fs.mkdirSync(folder,{recursive:true})
 
@@ -192,7 +195,7 @@ async function encode(frame,clicks,keys,messages){
   const name=movieName+'.mp4'
   const movie=path.join(dir,name)
   const audio=['-f','s16le','-ar','48000','-ac','2','-i',pcm]
-  if(desktop){
+  if(desktop||refund){
     const target='loudnorm=I=-16:TP=-1.6:LRA=8'
     const measured=spawnSync('ffmpeg',['-hide_banner','-nostats',...audio,'-af',target+':print_format=json','-f','null','-'],{encoding:'utf8'})
     assert.equal(measured.status,0,measured.stderr)
@@ -222,7 +225,7 @@ function preview(){
   const folder=fs.mkdtempSync(path.join(dir,'preview-'))
   try{
     execFileSync('ffmpeg',['-loglevel','error','-i',path.join(output,movieName+'.mp4'),'-vf',
-      (desktop?'':'setpts=0.66*PTS,')+'fps=10,scale=960:-2:flags=lanczos','%04d.png'],{cwd:folder})
+      (desktop||refund?'':'setpts=0.66*PTS,')+'fps=10,scale=960:-2:flags=lanczos','%04d.png'],{cwd:folder})
     execFileSync('img2webp',['-loop','0','-lossy','-m','3','-q','84','-d','100',...fs.readdirSync(folder).sort(),'-o',path.join(output,movieName+'.webp')],{cwd:folder,stdio:'ignore'})
   }finally{fs.rmSync(folder,{recursive:true,force:true})}
 }
@@ -230,23 +233,27 @@ async function main(){
   if(process.argv.includes('--preview'))return preview()
   const browser=await chromium.launch({channel:'chrome',headless:true,args:['--force-device-scale-factor='+(editor?2:3)]})
   try{
-    if(editor){
+    if(refund){
+      const film=require('./refund-motion.cjs')
+      if(!process.argv.includes('--reuse'))await film.capture(browser,dir,desktop)
+      await film.captions(browser,dir)
+    }else if(editor){
       if(!process.argv.includes('--reuse'))await require('./editor-motion.cjs').capture(browser,dir)
     }else if(!process.argv.includes('--reuse')){
       const client=session()
       try{await capture(browser,client)}finally{client.stop()}
     }
-    if(!editor)await credits(browser)
+    if(!editor&&!refund)await credits(browser)
   }finally{await browser.close()}
   const {frame,clicks,keys,messages}=await stage(dir,desktop)
   if(process.argv.includes('--render')){
     await encode(frame,clicks,keys,messages)
-    if(!editor)preview()
+    if(!editor&&!process.argv.includes('--mp4-only'))preview()
   }else{
     const checks=editor?[0,1.5,3,5,7,8,9,11,13,15,17,19,21,22,23,25,26.8]:[0,2.5,3.5,4.5,6,6.5,7,8,9,9.4,9.8,10.5,11.8,13.6,14.5,15.9,17.5,18.3,19.8,21,22.5,23.5,24.9,25.8,26.6,27.6,28.6,29.7]
     if(!editor)checks.push(8.63,9.56,10.28,12.36,12.8,16.31,16.8,17.2,18.1,19.2,20.5,21.78,22.26,23.1)
     if(desktop)checks.push(2.38,2.77,3.8,4.63,5,5.25,5.45,5.74,6.25,6.83,7.17,7.8)
-    for(const t of checks){
+    for(const t of refund?[0,2.6,4.7,5.98,6.57,7.25,8.45,9.7,10.6,11.7,12.28,13.4,14.7,15.81,17.3,18.41,19.8,20.7,21.8,22.9,23.8,24.6,25.8,26.84,27.7,29.7]:checks){
       fs.writeFileSync(path.join(dir,'frame-'+t+'.png'),frame(t).toBuffer('image/png'))
     }
   }

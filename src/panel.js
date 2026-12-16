@@ -29,7 +29,8 @@
     }
     return pendingAssets.get(key)
   }
-  const view=window.createDiagramView?window.createDiagramView({onEdit:edit,onProgress:remember,onSwitch:chapter}):window.createMindmapView({asset,storageKey:'jc-panel:'+location.pathname,onEdit:edit,
+  const diagramPage=!!document.getElementById('canvas')
+  const view=diagramPage?window.createDiagramView({onEdit:edit,onProgress:remember,onSwitch:chapter}):window.createMindmapView({asset,storageKey:'jc-panel:'+location.pathname,onEdit:edit,
     onProgress:remember,onChapter:chapter,goBack:isChapter?()=>history.back():undefined})
   if(isChapter){
     const overview=document.getElementById('overview')
@@ -65,7 +66,7 @@
     try{
       const next=await request('chapter',{id})
       await flush(true)
-      if(window.createDiagramView)return location.replace(next.url)
+      if(diagramPage)return location.replace(next.url)
       history.pushState({chapter:true},'',next.url)
       location.reload()
     }catch(e){view.status(e.message);navigating=false}
@@ -95,7 +96,7 @@
   const outline=document.getElementById('outlineEditor')
   function report(){
     if(!version)return
-    const {clientWidth:width,clientHeight:height}=window.createDiagramView?document.body:scene
+    const {clientWidth:width,clientHeight:height}=diagramPage?document.body:scene
     const nodes=[...scene.querySelectorAll('[data-node]')].filter(el=>{
       const box=el.getBoundingClientRect()
       return !el.classList.contains('outside')&&box.right>0&&box.bottom>47&&box.left<width&&box.top<height-56
@@ -103,7 +104,7 @@
     const {focus,template}=scene.dataset
     const box=scene.querySelector('[aria-current=step]')?.getBoundingClientRect()
     const inView=!!box&&box.left>=0&&box.right<=width&&box.top>=49&&box.bottom<=height-54
-    request('display',{version:Number(scene.dataset.version),visible:!document.hidden,ui:window.createDiagramView?'diagram':'shared-editor',view:outline?.open?'outline':'map',
+    request('display',{version:Number(scene.dataset.version),visible:!document.hidden,ui:diagramPage?'diagram':'shared-editor',view:outline?.open?'outline':'map',
       nodes:outline?.open?0:nodes,width,height,focus,template,inView:!outline?.open&&inView,seen}).catch(()=>{})
   }
   const painted=()=>requestAnimationFrame(()=>requestAnimationFrame(report))

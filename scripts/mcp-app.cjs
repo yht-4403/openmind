@@ -19,9 +19,16 @@ const resource={
 }
 const tool={
   name:'show_mindmap',title:'显示交互思维导图',
-  description:require('../src/writing.js').guide+'从 Markdown 大纲生成独立的只读思维导图。支持 MCP Apps 的宿主可直接展开、缩放和聚焦分支。未显示图形时可读取返回的大纲。每次调用创建新快照。',
+  description:require('../src/writing.js').guide+'从 Markdown 大纲生成独立的只读思维导图。可用 diagrams 在主题下嵌入关系图。支持 MCP Apps 的宿主可直接展开、缩放和聚焦分支。未显示图形时可读取返回的大纲。每次调用创建新快照。',
   inputSchema:{type:'object',additionalProperties:false,required:['outline'],properties:{
     outline:{type:'string',minLength:1,maxLength:131072},
+    diagrams:{type:'array',maxItems:500,description:'按大纲从根主题 j1 起逐行编号。links 由子图节点 from 指向另一个主题 to 的子图。',items:{
+      type:'object',required:['id','diagram'],additionalProperties:false,properties:{
+        id:{type:'string'},diagram:require('../lib/diagram.cjs').schema,
+        links:{type:'array',maxItems:80,items:{type:'object',required:['from','to'],additionalProperties:false,
+          properties:{from:{type:'string'},to:{type:'string'}}}}
+      }
+    }},
     mapId:{type:'string',pattern:'^[-a-zA-Z0-9_]{1,80}$'},
     numberDepth:{type:'integer',minimum:0,maximum:17,default:3},
     guide:{oneOf:[{type:'string',enum:['branches','nodes']},{type:'integer',minimum:1,maximum:17}],default:'nodes'},

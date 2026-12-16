@@ -1,0 +1,7 @@
+{
+  "zh": "# openmind 入门\n## 切换到导图\n- 点击顶部的「思维导图」，这份大纲就会变成一张图。\n## 调整主题层级\n- 在大纲里按 Tab 缩进\n  - 在「出发前」下一行写「查天气」，按 Tab 后，「查天气」就成了「出发前」的子项。\n## 选择分享格式\n- 对方只需要看图\n  - 导出 PNG 前先展开想分享的分支，折叠的内容不会出现在图片里。\n- 对方还要继续编辑\n  - 导出 HTML，对方用浏览器打开文件就能接着改。",
+  "tw": "# openmind 入門\n## 切換檢視\n- 點上方的「思维导图」，大綱就會變成一張圖。\n## 調整層級\n- 在大綱裡按 Tab 縮排\n  - 在「出發前」的下一行寫「查天氣」，按 Tab 後，「查天氣」就成了「出發前」的子項。\n## 選擇分享格式\n- 對方只需要看圖\n  - 匯出 PNG 前先展開想分享的分支，收起的內容不會出現在圖片裡。\n- 對方還要編輯\n  - 匯出 HTML，對方用瀏覽器開啟檔案就能繼續編輯。",
+  "en": "# Getting started\n## Switch views\n- Click Mind map to see the outline as a tree.\n## Move a topic\n- Indent a line with Tab\n  - Type “Check the weather” below “Before leaving”. Press Tab to move it under that heading.\n## Share a map\n- For viewing\n  - Expand the branches you want to share before exporting a PNG. Hidden topics stay out of the picture.\n- For editing\n  - Export HTML. The recipient can open it in a browser and keep editing.",
+  "ja": "# 枝図の使い方\n## 表示を切り替える\n- 上部の「思维导图」を押すと、アウトラインがマップになります。\n## 階層を変える\n- Tab で字下げする\n  - 「出発前」の次の行に「天気を調べる」と書いて Tab を押すと、「出発前」の子項目になります。\n## 共有方法を選ぶ\n- 見るだけの場合\n  - 共有したい枝を開いてから PNG に書き出します。閉じた枝の中身は画像に入りません。\n- 編集もする場合\n  - HTML で渡すと、相手はブラウザで開いて続きを編集できます。",
+  "ko": "# 가지 지도 시작하기\n## 화면 전환하기\n- 위쪽의 ‘思维导图’를 누르면 개요가 마인드맵으로 바뀝니다.\n## 항목 옮기기\n- Tab으로 들여쓰기\n  - ‘출발 전’ 다음 줄에 ‘날씨 확인’을 쓰고 Tab을 누르면 ‘출발 전’의 하위 항목이 됩니다.\n## 공유 형식 선택하기\n- 보기만 할 때\n  - PNG로 내보내기 전에 공유할 가지를 펼치세요. 접힌 내용은 이미지에 나오지 않습니다.\n- 함께 편집할 때\n  - HTML로 보내면 상대방이 브라우저에서 파일을 열고 이어서 편집할 수 있습니다."
+}

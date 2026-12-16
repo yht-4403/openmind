@@ -1,6 +1,6 @@
 # 边聊边画，右边跟着更新
 
-用[咖啡定价案例](https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-coffee.html)试试配图和 HTML 问答。下载后双击即可离线阅读。想把自己的问题加进图里，请按下面的步骤打开面板。
+用[咖啡定价案例](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/open-mubu-coffee.html)试试配图和 HTML 问答。下载后双击即可离线阅读。想把自己的问题加进图里，请按下面的步骤打开面板。
 
 ## 选择安装包
 
@@ -8,9 +8,9 @@
 
 下载适合电脑的版本，解压到准备长期保留的目录。两个版本功能相同。安装包无需修改系统设置。
 
-- **Mac 标准版**　点苹果菜单里的「关于本机」。看到 Apple M 系列就选 [Apple 芯片](https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-panel-standard-darwin-arm64.zip)，看到 Intel 就选 [Intel 芯片](https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-panel-standard-darwin-x64.zip)。
-- **Linux 标准版**　按处理器选 [x64](https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-panel-standard-linux-x64.zip) 或 [ARM64](https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-panel-standard-linux-arm64.zip)。标准版自带独立 Node.js。
-- **[轻量版](https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-panel.zip)**　电脑上已有 Node.js 20 或更新版本时选它。缺少运行环境时会提示换用标准版。
+- **Mac 标准版**　点苹果菜单里的「关于本机」。看到 Apple M 系列就选 [Apple 芯片](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/open-mubu-panel-standard-darwin-arm64.zip)，看到 Intel 就选 [Intel 芯片](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/open-mubu-panel-standard-darwin-x64.zip)。
+- **Linux 标准版**　按处理器选 [x64](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/open-mubu-panel-standard-linux-x64.zip) 或 [ARM64](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/open-mubu-panel-standard-linux-arm64.zip)。标准版自带独立 Node.js。
+- **[轻量版](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/open-mubu-panel.zip)**　电脑上已有 Node.js 20 或更新版本时选它。缺少运行环境时会提示换用标准版。
 
 面板暂不支持原生 Windows。两个版本都无需安装 npm 包或配置 API Key。用 AI 聊天仍需你自己的客户端和账号。
 
@@ -25,7 +25,7 @@
 如果客户端没有提供对话 ID，请让 AI 为这次对话取一个单独的会话名，所有命令沿用同一个 `--session`。例如 `./zhitu coffee --session latte-01`。不要在不同对话中共用该名字。
 
 - **想自己编辑**　双击改字，拖空白处平移，滚轮缩放。运行 `./zhitu tutorial` 可以练习调整层级和选择分享格式。
-- **想看团队协作**　运行 `./zhitu gallery`，在左上角切换退款业务的六张关系图。见[关系图示例与 AI 读写](DIAGRAMS.md)。
+- **想看业务流程**　运行 `./zhitu refund alipay`，从「先退鼠标」下的「流程图」开始，点击带 ↗ 的节点打开下一张图。关闭子图就能回到原分支。[子图示例与 AI 读写](DIAGRAMS.md)
 - **想换种布局**　点「布局」选向右、两侧、向左或向下。向下布局支持滚轮阅读。把鼠标停在按钮上就能看到用途和快捷键。
 
 ## 在导图和大纲之间切换
@@ -47,7 +47,7 @@
 ## 看关联、配图和自测
 
 - **跨分支跳转**　同图引用的标题前有小箭头。把鼠标移上去或用 Tab 选中它，两端都在画面内时会看到虚线和目标描边。目标在屏幕外或已折叠时，会出现位置提示。移开鼠标或按 Esc 收起提示。点击才跳转，点「返回」回到原处。单独的章节图需点击进入。
-- **给节点加附件**　根主题、各级分支、末级节点、跨章链接和章节入口都能同时放一张图片和一段 HTML。双击普通主题，或在任意节点上按右键。键盘选中标题后按 F2 也能编辑。单击链接仍然跳转。
+- **给节点加附件**　根主题、各级分支、末级节点和链接都能同时放一张图片、一段 HTML 和一张子图。让 AI 按 [DIAGRAMS.md](DIAGRAMS.md) 添加子图。双击普通主题或右键点任意节点可以添加图片和 HTML。键盘选中标题后按 F2 也能编辑。单击链接仍然跳转。
 - **图片**　点「添加图片」，也可以粘贴图片或把图片拖到主题上。检查预览后点「保存」。单击缩略图放大，点击图外空白或按 Esc 收起。再次编辑可更换或移除。支持 16 MB 以内的 PNG、JPEG 和 WebP。浏览器在本机压缩成静态图，最长边不超过 1600 像素，含编码的图片占用最多 128 KB。
 - **HTML**　点主题下的「HTML」打开。点外侧空白、右上角的关闭按钮或按 Esc 返回导图。老版本中保存的问答可以继续打开。
 - **容量**　同一会话的所有图与附件合计最多 32 MB。编辑时可查看估算用量。图片接近视口才读取，HTML 在打开或编辑时才读取。相同内容会复用缓存，独立节点的附件在存档中分别占用空间。备份包括所有图片和 HTML 源码。请另存图片原件。添加和修改附件需要本机面板。

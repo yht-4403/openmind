@@ -1,6 +1,7 @@
 *{box-sizing:border-box}
-:root{font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#232629;--line:#e3e5e7;--shadow:0 4px 22px #1a24300d,0 0 0 1px #10131a1a}
-body{margin:0;height:100dvh;overflow:hidden;position:relative;background:#fff}
+:root,:host{font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#232629;--line:#e3e5e7;--shadow:0 4px 22px #1a24300d,0 0 0 1px #10131a1a}
+body,#sheet{margin:0;height:100dvh;overflow:hidden;position:relative;background:#fff}
+#sheet{height:100%}
 select,button,input,textarea{font:inherit;color:inherit}
 #gallery{font-weight:550;font-size:13px;border:none;background:#f1f3f4;padding:6px 5px;border-radius:7px;cursor:pointer}
 [hidden]{display:none!important}
@@ -42,3 +43,11 @@ footer{justify-content:flex-end;gap:6px;margin-top:10px}
 #save{background:#232629;color:white}
 @media(max-width:475px){#tools{gap:6px;padding:0 6px}#kind{display:none}button{padding:0 6px;font-size:13px}#viewTools{gap:2px}}
 @media(max-width:330px){button{padding:0 4px}#step{min-width:50px}}
+#sheet #tools {gap:9px;padding:0 10px}
+#sheet #kind {font-weight:500}
+#sheet #backGraph,#sheet #closeGraph {height:32px;width:32px;flex:none;padding:0}
+#sheet #closeGraph svg {width:21px;height:21px}
+#sheet #download {padding:0 10px}
+#sheet g[data-open-graph]:hover circle {fill:#555}
+@media(max-width:540px){#sheet #copy {display:none}#sheet #tools {gap:5px;padding:0 5px}}
+@media(max-width:400px){#sheet #download {font-size:0;padding:0;gap:0;width:30px}#sheet #kind {padding-right:5px}}

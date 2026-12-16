@@ -13,7 +13,7 @@ const start=2.1,open=4.75,settled=5.7,exit=7.16
 const messages=[2.43,3.03,4,open]
 const font='"PingFang SC","Helvetica Neue",sans-serif'
 
-async function prepare(file,dir){
+async function prepare(file,dir,story={}){
   const src=await loadImage(file)
   if(src.width!==3024||src.height!==1898)throw Error('需要原始 3024 × 1898 的分屏截图。')
   const inline=await loadImage(path.join(dir,'inline.png'))
@@ -36,7 +36,7 @@ async function prepare(file,dir){
     copy(0,0,458,101)
     copy(800,0,285,101,458)
     copy(743,0,837,101,743)
-    const end=470+text('面包店发券划算吗？',470,62,28,600)
+    const end=470+text(story.title||'面包店发券划算吗？',470,62,28,600)
     if(end>740)throw Error('对话标题超出顶栏')
   })
   const input=surface(1580,259,(p,copy,text)=>{
@@ -52,7 +52,7 @@ async function prepare(file,dir){
     copy(1990,0,235,101,410)
     copy(2772,0,252,101,1338)
     p.fillStyle='#f2f2f2';p.fillRect(79,19,331,62)
-    text('面包店发券 · openmind',82,61,27,500)
+    text(story.tab||'面包店发券 · openmind',82,61,27,500)
     copy(1580,101,389,107,0,101)
     for(let x=389;x<1221;x+=16)copy(1952,101,16,107,x,101)
     copy(2655,101,369,107,1221,101)
@@ -69,13 +69,13 @@ async function prepare(file,dir){
     p.drawImage(src,800,183,12,11,left+26,16,w-52,70)
     text(line,left+37,65,30,600,'#452410')
   })
-  const question=message('发了 4 元券，多卖了 50 盒，怎么反而少赚 100 元？')
-  const followup=message('用 openmind 画成思维导图，右侧也打开一份。')
+  const question=message(story.ask||'发了 4 元券，多卖了 50 盒，怎么反而少赚 100 元？')
+  const followup=message(story.draw||'用 openmind 画成思维导图，右侧也打开一份。')
   const answer=surface(1580,160,(p,copy,text)=>{
-    const x=58+text('多卖的 50 盒，赚了 ',58,50,33)
-    text('300 元。',x,50,33,600)
-    const y=58+text('原本能卖掉的 100 盒，却少赚了 ',58,114,33)
-    text('400 元。',y,114,33,600)
+    const x=58+text(story.first||'多卖的 50 盒，赚了 ',58,50,33)
+    text(story.result||'300 元。',x,50,33,600)
+    const y=58+text(story.second||'原本能卖掉的 100 盒，却少赚了 ',58,114,33)
+    text(story.end||'400 元。',y,114,33,600)
   })
   const embed=surface(1580,1080,(p,copy,text)=>{
     text('案例演示',58,52,30,500,'#86888a')

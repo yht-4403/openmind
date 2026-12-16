@@ -65,9 +65,9 @@ async function example(browser){
 }
 
 // 实际 MCP 工具返回的聊天卡片。只在本地宿主中完成握手并截取整个 iframe。
-async function inline(browser,dir){
+async function inline(browser,dir,example){
   const {uri,call,exchange}=require('../tests/mcp-app-fixture.cjs')
-  const [,read,show]=exchange([['resources/read',{uri}],call({mapId,outline})])
+  const [,read,show]=exchange([['resources/read',{uri}],call(example||{mapId,outline})])
   const page=await browser.newPage({viewport:{width:730,height:420},deviceScaleFactor:3})
   try{
     const local='http://127.0.0.1:43219/'
@@ -91,6 +91,11 @@ async function inline(browser,dir){
     },{html:read.result.contents[0].text,result:show.result})
     const app=page.frameLocator('iframe')
     await app.locator('[data-node=j8]').waitFor({timeout:4500})
+    if(example){
+      await app.locator('#fit').press('Enter')
+      await app.locator('#fit').blur()
+      await page.mouse.move(12,220)
+    }
     await page.waitForTimeout(150)
     await page.screenshot({path:path.join(dir,'inline.png')})
     for(const item of await app.locator('[data-node],#tools,#readStep').all()){

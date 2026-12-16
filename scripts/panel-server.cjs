@@ -80,8 +80,12 @@ async function serve(socketPath){
     if(map.snapshot.diagram)return map.snapshot
     if(map.small)return map.small
     const assets=new Map()
-    function compact({image,html,children,...node}){
-      for(const [name,value] of [['image',image],['html',html]]){
+    function compact({image,html,diagram,children,...node}){
+      if(diagram){
+        node.diagramKind=diagram.kind
+        node.diagramTitle=diagram.title
+      }
+      for(const [name,value] of [['image',image],['html',html],['diagram',JSON.stringify(diagram)]]){
         if(value===undefined)continue
         const key=createHash('sha256').update(name).update(value).digest('hex')
         node[name+'Key']=key
@@ -188,6 +192,14 @@ async function serve(socketPath){
         const next=update(map.snapshot,{mapId,baseVersion,ops:[{op:'set',id,changes:{label:topic}}]},{manual:true})
         commit(next)
         return reply(res,200,next)
+      }
+      if(data.diagramEdit!==undefined){
+        if(mapId!==map.snapshot.mapId||Object.keys(data).some(k=>!['mapId','baseVersion','id','diagramEdit'].includes(k)))
+          throw Error('只能修改当前子图的一项文字。')
+        const op={op:'set',id:data.diagramEdit.id,changes:{label:data.diagramEdit.topic}}
+        const next=update(map.snapshot,{mapId,baseVersion,ops:[{op:'diagram',id,ops:[op]}]},{manual:true})
+        commit(next)
+        return reply(res,200,{...summary(map),usage:usage()})
       }
       if(outlineOps!==undefined){
         if(mapId!==map.snapshot.mapId||Object.keys(data).some(k=>!['mapId','baseVersion','outlineOps'].includes(k)))

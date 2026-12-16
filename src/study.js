@@ -95,7 +95,7 @@ window.studyTools=function({world,nodes,editor,edit,asset}){
       full.alt=node.topic
       box.showModal()
     }
-    Object.assign(button.style,{left:n.x+(n.w-n.thumb)/2+'px',top:n.y+n.h/2-n.photoH-6-(n.card?36:0)+'px',
+    Object.assign(button.style,{left:n.x+(n.w-n.thumb)/2+'px',top:n.y+n.h/2-n.photoH-6-(n.card?36:0)-(n.graph?36:0)+'px',
       width:n.thumb+'px',height:n.photoH+'px'})
     world.append(button)
     visible.observe(button)
@@ -151,7 +151,7 @@ window.studyTools=function({world,nodes,editor,edit,asset}){
     button.textContent='HTML'
     button.dataset.hint='打开本条 HTML · 点空白处或按 Esc 关闭'
     button.setAttribute('aria-label','打开 HTML · '+node.topic)
-    Object.assign(button.style,{left:n.x+n.pad+'px',top:n.y+n.h/2-33+'px',width:n.card+'px'})
+    Object.assign(button.style,{left:n.x+n.pad+'px',top:n.y+n.h/2-33-(n.graph?36:0)+'px',width:n.card+'px'})
     button.onclick=()=>openCard(node.topic,read(node,'html'),n.id)
     world.append(button)
   }

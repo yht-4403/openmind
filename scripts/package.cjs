@@ -8,14 +8,14 @@ const {parseArgs}=require('node:util')
 const {includeRuntime,targetName}=require('./runtime.cjs')
 const root=path.join(__dirname,'..')
 const panelFiles=[
-  'examples/coffee.cjs','examples/coffee.webp','examples/bakery.html',
+  'examples/coffee.cjs','examples/coffee.webp','examples/bakery.html','examples/refund.cjs','examples/alipay-refund.cjs',
   'DIAGRAMS.md','lib/diagram.cjs','lib/diagram-page.cjs','src/diagram-layout.js','src/diagram-files.js','src/diagram-view.js','src/diagram.css',
   'vendor/dagre/dagre.min.js','vendor/dagre/dagre.min.js.LEGAL.txt','vendor/dagre/LICENSE','vendor/dagre/graphlib-LICENSE',
   ...['flow','architecture','network','sequence','timeline','swimlane'].map(name=>'examples/diagrams/'+name+'.json'),
   'scripts/diagram-app.cjs','scripts/mcp.cjs','scripts/mcp-app.cjs','src/mcp-app.js','src/notes.js','lib/index.cjs','package.json',
   'zhitu','LICENSE','PANEL.md','scripts/panel.cjs','scripts/panel-server.cjs',
   'lib/layout.cjs','lib/picture.cjs','lib/live.cjs','lib/session.cjs','lib/viewer.cjs',
-  'src/core.js','src/writing.js','src/reading.js','src/reading.css','src/branches.js','src/outline.js','src/finder.js','src/card.js','src/study.js','src/viewer.js','src/viewer.css','src/tips.js','src/editor-controls.js','src/editor.js','src/editor.css','src/panel-outline.js','src/panel-outline.css','src/panel.js'
+  'src/core.js','src/writing.js','src/reading.js','src/reading.css','src/branches.js','src/outline.js','src/finder.js','src/card.js','src/study.js','src/subdiagram.js','src/viewer.js','src/viewer.css','src/tips.js','src/editor-controls.js','src/editor.js','src/editor.css','src/panel-outline.js','src/panel-outline.css','src/panel.js'
 ]
 const sourceFiles=[
   ...panelFiles,'README.md','GUIDE.md','API.md','UI-GUIDE.md','RELEASE.md','THIRD_PARTY.md',
@@ -27,15 +27,15 @@ const sourceFiles=[
     'docs/readme/download-'+lang+'.svg',
     ...['day','night','small-day','small-night'].map(mode=>'docs/readme/map-'+lang+'-'+mode+'.svg')
   ]),
-  'lib/graphics.cjs','lib/files.cjs',
+  'lib/graphics.cjs','lib/files.cjs','examples/tutorials.json',
   'scripts/cli.cjs','scripts/build.cjs','scripts/package.cjs','scripts/runtime.cjs',
-  'scripts/render.cjs','scripts/link.cjs','scripts/serve.cjs','scripts/readme-examples.cjs','scripts/readme-motion.cjs','scripts/editor-motion.cjs','scripts/promo-stage.js','scripts/promo-chat.cjs','scripts/promo-bakery.cjs','scripts/promo-audio.cjs',
+  'scripts/render.cjs','scripts/link.cjs','scripts/serve.cjs','scripts/readme-examples.cjs','scripts/readme-motion.cjs','scripts/editor-motion.cjs','scripts/promo-stage.js','scripts/promo-chat.cjs','scripts/promo-bakery.cjs','scripts/promo-audio.cjs','scripts/refund-motion.cjs',
   'src/app.js','src/sidebar.js','src/scroll.js','src/folder.js','src/controls.js',
   'src/style.css','examples/preview.svg','examples/旅行摄影.md','examples/导图用法.md',
   'vendor/mind-elixir/LICENSE','vendor/mind-elixir/MindElixir.css','vendor/mind-elixir/MindElixir.iife.js',
   ...['diagram','diagram.test','api.test','branches.test','notes.test','outline.test','readme.test','live.test','release.test',
     'browser','rail','precision','editor','reading','vault','mcp-app','mcp-app-fixture','mcp-app.test',
-    'finder','cards','study','lecture','panel-outline','reading-panel','panel','panel-fixture','panel.test'].map(name=>'tests/'+name+'.cjs')
+    'finder','cards','subdiagram','study','lecture','panel-outline','reading-panel','panel','panel-fixture','panel.test'].map(name=>'tests/'+name+'.cjs')
 ]
 function copy(dest,panel,target,local){
   if(target)targetName(target)
