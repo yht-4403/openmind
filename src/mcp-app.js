@@ -254,10 +254,10 @@
       focus=list[((i<0&&d<0?0:i)+list.length+d)%list.length].id
       draw()
     }
-    const zoom=factor=>{
+    const zoom=(factor,cx=scene.clientWidth/2,cy=scene.clientHeight/2)=>{
       const z=Math.min(3,Math.max(.01,scale*factor))
-      x=scene.clientWidth/2+(x-scene.clientWidth/2)*z/scale
-      y=scene.clientHeight/2+(y-scene.clientHeight/2)*z/scale
+      x=cx+(x-cx)*z/scale
+      y=cy+(y-cy)*z/scale
       scale=z;move()
     }
     $('zoomIn').onclick=()=>zoom(1.2);$('zoomOut').onclick=()=>zoom(1/1.2)
@@ -271,10 +271,11 @@
     }
     scene.onpointermove=e=>{if(drag){x=e.clientX-drag[0];y=e.clientY-drag[1];move()}}
     scene.onlostpointercapture=()=>{drag=null}
+    const wheelZoom=MapCore.wheelZoom(zoom)
     scene.onwheel=e=>{
       if(!e.ctrlKey&&!e.metaKey)return
       e.preventDefault()
-      zoom(Math.exp(-Math.max(-150,Math.min(e.deltaY,150))*.002))
+      wheelZoom(e)
     }
     addEventListener('keydown',e=>{
       if(e.key==='ArrowDown'||e.key==='ArrowUp')step(e.key==='ArrowDown'?1:-1)

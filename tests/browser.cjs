@@ -43,6 +43,21 @@ async function run(){
    await p.click('#toggle')
    await p.locator('me-root me-tpc').waitFor()
    assert.deepEqual(await p.locator('#map [data-seq]').evaluateAll(nodes=>nodes.map(n=>n.dataset.seq)),['1','2','3','1','2'])
+   if(width===1440){
+    const scales=await p.evaluate(()=>{
+      const original=engine.scaleVal
+      engine.scale(1)
+      const tick=opts=>{
+        engine.container.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,clientX:710,clientY:320,...opts}))
+        return engine.scaleVal
+      }
+      const values=[tick({deltaY:-3,deltaMode:1,metaKey:true}),tick({deltaY:100,ctrlKey:true}),
+        tick({deltaY:30}),tick({deltaY:-30})]
+      engine.scale(original)
+      return values
+    })
+    assert.deepEqual(scales,[1.2,1,1,1])
+   }
    await snap('')
    await check()
    await p.hover('#theme')

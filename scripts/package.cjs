@@ -33,7 +33,7 @@ const sourceFiles=[
   'src/app.js','src/sidebar.js','src/scroll.js','src/folder.js','src/controls.js',
   'src/style.css','examples/preview.svg','examples/旅行摄影.md','examples/导图用法.md',
   'vendor/mind-elixir/LICENSE','vendor/mind-elixir/MindElixir.css','vendor/mind-elixir/MindElixir.iife.js',
-  ...['diagram','diagram.test','api.test','branches.test','notes.test','outline.test','readme.test','live.test','release.test',
+  ...['wheel.test','diagram','diagram.test','api.test','branches.test','notes.test','outline.test','readme.test','live.test','release.test',
     'browser','rail','precision','editor','reading','vault','mcp-app','mcp-app-fixture','mcp-app.test',
     'finder','cards','subdiagram','study','lecture','panel-outline','reading-panel','panel','panel-fixture','panel.test'].map(name=>'tests/'+name+'.cjs')
 ]

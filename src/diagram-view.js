@@ -181,11 +181,14 @@ window.createDiagramView=function({embedded=false,onHeight,onProgress,onEdit,onS
   $('minus').onclick=()=>doc&&zoom(scale/1.2)
   $('plus').onclick=()=>doc&&zoom(scale*1.2)
   $('zoom').onclick=()=>doc&&zoom(1)
+  const wheelZoom=MapCore.wheelZoom((factor,x,y)=>{
+    const box=scene.getBoundingClientRect()
+    zoom(scale*factor,x-box.x,y-box.y)
+  })
   scene.addEventListener('wheel',e=>{
     if(!doc||embedded&&!e.metaKey&&!e.ctrlKey)return
     e.preventDefault()
-    const box=scene.getBoundingClientRect()
-    zoom(scale*Math.exp(-Math.max(-160,Math.min(160,e.deltaY))*.002),e.clientX-box.x,e.clientY-box.y)
+    wheelZoom(e)
   },{passive:false})
   scene.addEventListener('scroll',report)
   scene.onpointerdown=e=>{

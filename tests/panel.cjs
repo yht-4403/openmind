@@ -42,6 +42,21 @@ const {session,initial}=require('./panel-fixture.cjs')
     await snap('initial')
     // 侧栏的树形画布保留滚轮缩放，聊天卡片才使用原生阅读滚动。
     assert.equal(await panel.locator('#readingPort').count(),0)
+    await panel.click('#percent')
+    const center=async()=>{
+      const r=await node('j2').boundingBox()
+      return {clientX:r.x+r.width/2,clientY:r.y+r.height/2}
+    }
+    const point=await center()
+    const tick=deltaY=>scene.evaluate((s,opts)=>s.dispatchEvent(new WheelEvent('wheel',opts)),
+      {...point,deltaY,metaKey:true,cancelable:true,bubbles:true})
+    assert.equal(await tick(-3),false)
+    await panel.waitForFunction(()=>Number(document.querySelector('#scene').dataset.scale)===1.2)
+    const after=await center()
+    assert(Math.hypot(after.clientX-point.clientX,after.clientY-point.clientY)<1.5,'指针下的节点应固定')
+    await tick(100)
+    assert(Math.abs(Number(await scene.getAttribute('data-scale'))-1)<1e-9)
+    await panel.click('#fit')
     const panelScale=Number(await scene.getAttribute('data-scale'))
     await panel.mouse.move(230,165)
     await panel.mouse.wheel(0,-110)

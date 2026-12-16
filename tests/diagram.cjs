@@ -28,6 +28,14 @@ const example=kind=>require('../examples/diagrams/'+kind+'.json')
       })
       assert.equal(await page.locator('[data-node]').count(),diagram.nodes.length)
       assert.equal(await page.locator('[data-edge]').count(),diagram.edges.length)
+      const scales=await page.locator('#scene').evaluate(s=>{
+        const tick=deltaY=>{
+          s.dispatchEvent(new WheelEvent('wheel',{deltaY,metaKey:true,clientX:200,clientY:150,cancelable:true}))
+          return Number(s.dataset.scale)
+        }
+        return [Number(s.dataset.scale),tick(-100),tick(100)]
+      })
+      assert(Math.abs(scales[1]-scales[0]*1.2)<1e-9&&Math.abs(scales[2]-scales[0])<1e-9)
       await page.screenshot({path:path.join(out,'diagram-'+kind+'.png')})
       await page.locator('#next').click()
       assert.equal(await page.locator('[aria-current=step]').count(),1)

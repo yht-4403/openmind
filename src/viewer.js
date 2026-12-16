@@ -569,6 +569,7 @@ window.createMindmapView=function({onEdit,asset,storageKey,onProgress,onChapter,
     }
   }
   world.ondblclick=e=>{if(e.target.dataset.node)edit(e.target.dataset.node)}
+  const wheelZoom=MapCore.wheelZoom((factor,x,y)=>zoom(scale*factor,x,y))
   scene.addEventListener('wheel',e=>{
     if(reader&&!e.ctrlKey&&!e.metaKey)return
     e.preventDefault()
@@ -578,7 +579,7 @@ window.createMindmapView=function({onEdit,asset,storageKey,onProgress,onChapter,
       transform()
       return
     }
-    zoom(scale*Math.exp(-Math.max(-150,Math.min(e.deltaY,150))*.002),e.clientX,e.clientY)
+    wheelZoom(e)
   },{passive:false})
   scene.onpointerdown=e=>{
     if(e.button!==0||e.target.closest('button')||drag||(reader&&(e.pointerType==='touch'||e.target.id==='readingPort')))return

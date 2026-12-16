@@ -312,8 +312,17 @@ function render(){
   engine?.destroy()
   $('selection').hidden=true
   $('map').classList.toggle('numbered',!!current().reading)
+  const wheelZoom=MapCore.wheelZoom((factor,x,y)=>{
+    if(engine===owner)owner.scale(Math.max(owner.scaleMin,Math.min(owner.scaleMax,owner.scaleVal*factor)),{x,y})
+  })
   engine=new Engine({el:'#map',direction:layouts[current().layout][2],alignment:'nodes',
     theme:theme(),contextMenu:false,toolBar:false,allowUndo:true,newTopicName:'新主题',
+    handleWheel(e){
+      e.stopPropagation();e.preventDefault()
+      if(e.ctrlKey||e.metaKey)return wheelZoom(e)
+      if(e.shiftKey)engine.move(-e.deltaY,0)
+      else engine.move(-e.deltaX,-e.deltaY)
+    },
     scaleMin:.01,scaleMax:2,generateMainBranch:primary,generateSubBranch:secondary,mouseSelectionButton:2})
   engine.init({nodeData:O.normalize(tree)})
   dirty=false

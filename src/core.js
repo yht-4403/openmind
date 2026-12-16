@@ -40,5 +40,54 @@ function badgeColors(bg){
   const light=parseInt(bg.slice(1,3),16)*.299+parseInt(bg.slice(3,5),16)*.587+parseInt(bg.slice(5),16)*.114>145
   return light?['#3a3a3a','#ffffff']:['#e0e0e1','#202022']
 }
-return {themes,colors,orthogonal,scaleFor,siblingNumber,badgeColors,badgeSize,label}
+// 每个画布单独记录最近的输入。物理滚轮按档，触控板和无级滚轮按距离。
+// WheelEvent 不提供设备类型。参考 VS Code 的近期事件加权和 MapLibre 的首帧等待。
+function wheelZoom(apply){
+  const history=[],wait=32,tick=Math.log(1.2)
+  let last=-Infinity,modifier,pending
+  function step(e,continuous){
+    // 浏览器通常用 Ctrl + 细小的滚动量表示捏合。单次事件最多缩放一档。
+    const rate=e.ctrlKey&&!e.metaKey ? .01 : .003
+    const distance=continuous?Math.min(tick,Math.abs(e.deltaY)*rate):tick
+    apply(Math.exp(-Math.sign(e.deltaY)*distance),e.clientX,e.clientY)
+  }
+  function flush(continuous){
+    if(!pending)return
+    clearTimeout(pending.timer)
+    const e=pending.event
+    pending=null
+    step(e,continuous)
+  }
+  return e=>{
+    const mode=e.deltaMode,dy=Math.abs(e.deltaY)
+    if(!dy||!Number.isFinite(dy))return
+    const key=e.metaKey?'cmd':e.ctrlKey?'ctrl':'plain'
+    const gap=key===modifier?e.timeStamp-last:Infinity
+    modifier=key
+    last=e.timeStamp
+    if(gap>180||gap<0)history.length=0
+    // 行、页和 macOS 常见的固定滚轮增量可直接按档处理。
+    const wheel=mode===1||mode===2||dy%4.000244140625===0
+    const fine=!wheel&&(!!e.deltaX||!Number.isInteger(dy))
+    const fast=gap>=0&&gap<wait
+    const small=dy<40
+    // 正值偏向连续输入，负值偏向有刻度的滚轮。减速时仍参考前几帧。
+    let sample=-1
+    if(!wheel){
+      if(fine||fast&&small)sample=1
+      else if(small)sample=-.25
+      else if(fast&&dy<100)sample=-.5
+    }
+    if(history.length===5)history.shift()
+    history.push(sample)
+    const score=history.reduce((sum,value)=>sum*.65+value,0)
+    const continuous=!wheel&&(fine||score>0)
+    flush(fast&&continuous)
+    // 较小的整数可能是慢滚一格，也可能是触控板的第一帧。
+    if(!wheel&&!continuous&&small&&!fast){
+      pending={event:e,timer:setTimeout(()=>flush(false),wait)}
+    }else step(e,continuous)
+  }
+}
+return {themes,colors,orthogonal,scaleFor,siblingNumber,badgeColors,badgeSize,label,wheelZoom}
 })())

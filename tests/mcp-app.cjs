@@ -113,7 +113,7 @@ const {uri,sample,call,exchange}=require('./mcp-app-fixture.cjs')
         const old=await scale()
         const prevented=await port.evaluate((p,k)=>!p.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,[k]:true,deltaY:-75,clientX:210,clientY:190})),key)
         assert(prevented)
-        assert(Number(await scale())>Number(old))
+        assert(Math.abs(Number(await scale())/Number(old)-1.2)<1e-9)
       }
     }
     async function checkSize(){
