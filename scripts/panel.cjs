@@ -14,8 +14,9 @@ const usage=`用法  node scripts/panel.cjs <命令> [--session 名称]
   gallery              在同一面板中浏览六张示例图
   example 类型         打开 flow、architecture、network、sequence、timeline、swimlane 退款示例
   coffee               打开带配图和 HTML 问答的咖啡定价案例
-  tutorial             创建或打开枝图入门教程
+  tutorial             创建或打开 openmind 入门教程
   prompt [风格]        输出 AI 写作指令，默认 direct，可选 brief
+  prompt html          输出节点 HTML 的内容和排版指令
   schema               输出关系图 JSON Schema
   transform            从标准输入读取 document、baseVersion 和 ops，离线输出新版本
   import 文件          导入 JSON 原稿，不覆盖同名图
@@ -52,7 +53,7 @@ function request(socketPath,command,body,compact){
       }catch(e){reject(e)}
     })
     req.on('error',reject)
-    req.setTimeout(5000,()=>req.destroy(Error('本地枝图未响应。')))
+    req.setTimeout(5000,()=>req.destroy(Error('本地 openmind 服务未响应。')))
     req.end(JSON.stringify(body))
   })
 }
@@ -62,7 +63,7 @@ function start(session){
       env:{...process.env,CODEX_THREAD_ID:session},detached:true,stdio:['ignore','ignore','ignore','ipc']
     })
     child.once('error',reject)
-    child.once('exit',()=>reject(Error('本地枝图未能启动。')))
+    child.once('exit',()=>reject(Error('本地 openmind 服务未能启动。')))
     child.once('message',message=>{
       child.disconnect()
       child.unref()
@@ -83,7 +84,7 @@ async function connect(session,command,body,compact){
     if(command==='stop')return {stopped:false}
     const saved=repository(socket).exists()
     if(!saved&&command!=='restore'&&command!=='gallery'&&(command!=='update'||body.baseVersion!==0))
-      throw Object.assign(Error('本会话没有运行中的枝图，请先发送初始大纲。'),{code:'NO_SESSION'})
+      throw Object.assign(Error('本会话没有运行中的 openmind 服务，请先发送初始大纲。'),{code:'NO_SESSION'})
     if(!saved&&command==='update')require('../lib/live.cjs').update(null,body) // 避免无效请求留下空进程
     await start(session)
     return request(socket,command,body,compact)
@@ -97,7 +98,11 @@ async function main(args){
   if(!Object.hasOwn(count,command)||!count[command].includes(positionals.length))throw Error(usage)
   const session=values.session??process.env.CODEX_THREAD_ID
   const call=(method,body)=>connect(session,method,body,values.compact||command==='coffee')
-  if(command==='prompt'){console.log(require('../src/writing.js').prompt(arg));return}
+  if(command==='prompt'){
+    const writing=require('../src/writing.js')
+    console.log(arg==='html'?writing.htmlPrompt:writing.prompt(arg))
+    return
+  }
   if(command==='transform'){
     const request=await read(process.stdin,2*1024*1024)
     const {document,...patch}=request
@@ -129,7 +134,7 @@ async function main(args){
   if(command==='serve'){
     await serve(endpoint(session))
     if(process.send)process.send({ready:true})
-    else console.log('枝图服务已启动，按 Ctrl+C 停止。')
+    else console.log('openmind 服务已启动，按 Ctrl+C 停止。')
     return
   }
   if(command==='demo'||command==='tutorial'){

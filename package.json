@@ -1,8 +1,8 @@
 {
   "name": "open-mubu",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
-  "description": "本地中文思维导图编辑器、命令行、Node.js SDK 和 MCP 服务",
+  "description": "openmind - 思维导图，本地中文编辑器、命令行、Node.js SDK 和 MCP 服务",
   "scripts": {
     "start": "node scripts/serve.cjs",
     "build": "node scripts/build.cjs",
@@ -28,6 +28,7 @@
   },
   "main": "lib/index.cjs",
   "bin": {
+    "openmind": "scripts/cli.cjs",
     "open-mubu": "scripts/cli.cjs",
     "jc-mindmap": "scripts/cli.cjs"
   },

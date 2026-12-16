@@ -173,16 +173,24 @@ dialog label {font-weight:600}
 [data-card]::before {content:"";width:12px;height:9px;border:1.3px solid currentColor;border-radius:2px;box-shadow:inset 0 2px white,inset 0 3px #484949}
 [data-card]::after {content:"›";font:17px Arial;color:#67686a}
 [data-card].masked {visibility:hidden}
-#cardArea {padding:10px 0;border-top:1px solid var(--line)}
-#cardArea summary {font-size:14px;cursor:pointer;font-weight:550}
-#cardArea button {margin-right:5px;background:var(--soft);font-size:13px}
-#cardSource {display:block;resize:vertical;width:100%;height:122px;border:1px solid #ccc;border-radius:6px;padding:9px;margin:10px 0;color:inherit;font:13px/1.5 ui-monospace,monospace}
+#cardArea {padding:4px 0 10px}
+#cardArea .htmlHeading {display:flex;align-items:center;justify-content:space-between}
+#cardArea #copyHTMLPrompt {background:transparent;color:var(--muted);padding:6px 8px}
+#cardArea #copyHTMLPrompt:hover {background:var(--soft);color:var(--ink)}
+#cardArea .htmlActions {display:flex;flex-wrap:wrap;gap:6px}
+#cardArea button {background:var(--soft);font-size:13px;padding:7px 11px}
+#cardArea button:enabled:hover {background:var(--line)}
+#cardArea #previewCard:enabled {color:white;background:var(--ink)}
+#cardArea textarea {display:block;resize:vertical;width:100%;height:122px;border:1px solid #ccc;border-radius:6px;padding:9px;margin:10px 0;color:inherit;font:13px/1.5 ui-monospace,monospace}
 #cardArea small,#usage {display:block;color:var(--muted);font-size:12px;margin-top:9px}
 #usage {margin:2px 0 12px;font-variant-numeric:tabular-nums}
-#cardBox {padding:0;width:min(530px,92vw);overflow:hidden}
-#cardBox header {display:flex;align-items:center;padding:12px 14px 6px 23px;gap:10px}
-#cardTitle {font-weight:500;color:var(--muted);text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
-#closeCard {margin-left:auto;font-size:21px;width:30px;height:30px;flex:none}
-#cardBox iframe {display:block;border:0;width:100%;height:min(410px,65dvh)}
+#cardBox {padding:0;width:min(530px,100vw - 32px);max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow:hidden;border-radius:16px;isolation:isolate}
+#cardBox header {position:absolute;top:9px;right:9px;z-index:1}
+#closeCard {width:44px;height:44px;border-radius:50%;font:400 24px/1 Arial,sans-serif;color:var(--muted);background:#fffffff2}
+#closeCard:hover {background:var(--soft);color:var(--ink)}
+#cardBox iframe {display:block;border:0;width:100%;height:min(calc(var(--page-height) + var(--wrap-extra,0px)),100dvh - 32px)}
+@media (max-width:507px){#cardBox {--wrap-extra:34px}}
+@media (max-width:360px){#cardBox {--wrap-extra:54px}}
 #cardBox::backdrop {background:#10111380}
-#cardBody:empty::before {display:block;content:"正在读取卡片…";padding:20px}
+#cardBody:empty::before {display:block;content:"正在读取 HTML…";padding:24px 60px 24px 24px}
+#cardBody>p {padding:8px 60px 8px 24px}

@@ -10,7 +10,7 @@ for(const file of pages)test(file+' 的语言导航、链接和插图对应大�
   const local=targets.filter(s=>!/^https?:/.test(s)).map(s=>path.join(path.dirname(file),s.split("#")[0]))
   for(const target of local)assert.ok(fs.statSync(target).isFile(),target)
   for(const page of pages)if(page!==file)assert.ok(local.includes(page),page)
-  for(const name of ['open-mubu.html','open-mubu-coffee.html','open-mubu.mp4','open-mubu.webp'])assert.ok(targets.some(t=>t.endsWith('/'+name)),name)
+  for(const name of ['open-mubu.html','open-mubu-coffee.html','coffee-preview.webp','openmind-bakery.html','openmind-marketing-15.mp4','openmind-marketing-15.webp'])assert.ok(targets.some(t=>t.endsWith('/'+name)),name)
   const maps=local.filter(s=>s.includes('readme/map-'))
   assert.equal(new Set(maps).size,4)
   const sample=md.match(/```markdown\n([\s\S]*?)\n```/)[1]
@@ -32,5 +32,20 @@ for(const file of pages)test(file+' 的语言导航、链接和插图对应大�
     assert.equal((svg.match(/<circle /g)||[]).length,badges)
     const visible=compact(svg.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'))
     for(const label of labels)assert.ok(visible.includes(compact(label)),map+' 缺少 '+label)
+  }
+})
+
+test('首页封面是小尺寸 WebP，字标和按钮使用黑白灰',()=>{
+  const folder='docs/readme/'
+  const poster=fs.readFileSync(folder+'coffee-preview.webp')
+  assert.equal(poster.toString('ascii',8,12),'WEBP')
+  assert(poster.length<64*1024)
+  for(const logo of fs.readdirSync(folder).filter(s=>/^(brand-|download-|play)/.test(s))){
+    const svg=fs.readFileSync(folder+logo,'utf8')
+    assert.doesNotMatch(svg,/<linearGradient|<script|<foreignObject/i)
+    for(const [,hex] of svg.matchAll(/#([a-f0-9]{6})/ig)){
+      const rgb=hex.match(/../g).map(c=>parseInt(c,16))
+      assert(Math.max(...rgb)-Math.min(...rgb)<=6,logo)
+    }
   }
 })

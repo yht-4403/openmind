@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面包店发券后，当天赚了多少？</title>
+<style>
+  :root{--ink:#222824;--muted:#595c58;--clay:#a44520;--gap:clamp(2px,1vw,6px);--pad:clamp(20px,6vw,32px)}
+  body{box-sizing:border-box;max-width:530px;padding:26px var(--pad);margin:0 auto;font:400 1rem/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+  h2{font-size:clamp(1.125rem,5.4vw,1.625rem);line-height:1.33;font-weight:600;letter-spacing:-.025em;margin:0 26px 0 0;text-wrap:balance}
+  p{margin:0;text-wrap:balance}
+  h2+p{margin-top:8px;color:var(--muted);font-size:.9375rem}
+  h2 b,p b{font-weight:600;display:inline-block;max-width:100%}
+  h2 span,p span{display:inline-block;max-width:100%}
+  section{display:flex;align-items:flex-start;gap:calc(2.6 * var(--gap));margin:32px 0 26px}
+  section div{flex:1 1 0;min-width:0}
+  section div:first-child{flex:2 1 var(--gap);color:var(--clay)}
+  section span{display:flex;gap:var(--gap)}
+  section i{display:block;flex:1;aspect-ratio:1;position:relative;overflow:hidden;color:inherit}
+  section i:before,section i:after{content:"";position:absolute;background:currentColor;clip-path:polygon(9% 51%,4% 46%,0% 37%,0% 27%,4% 19%,12% 12%,25% 7%,40% 4%,60% 4%,75% 7%,88% 12%,96% 19%,100% 27%,100% 37%,96% 46%,91% 51%,91% 88%,88% 94%,81% 96%,19% 96%,12% 94%,9% 88%)}
+  section i:before{inset:0}
+  section i:after{inset:7% 7% 9%;background:color-mix(in srgb, currentColor 11%, white)}
+  section i em{position:absolute;inset:30% 46% 43%;z-index:1;background:currentColor;border-radius:100px}
+  section i em:before,section i em:after{content:"";position:absolute;inset:13% 0 3%;background:currentColor;border-radius:inherit}
+  section i em:before{transform:translateX(-210%) rotate(-8deg)}
+  section i em:after{transform:translateX(210%) rotate(8deg)}
+  section small{display:block;font-size:.875rem;line-height:1.4;text-align:center;margin-top:9px;color:inherit;font-weight:500}
+  .explain{font-size:1.0625rem}
+  .explain p+p{margin-top:9px}
+  .explain p:first-child b{color:var(--clay)}
+  @media(max-width:420px){
+    h2{margin-right:23px}
+    section{margin:25px 0 24px}
+    section small{font-size:.8125rem}
+    .explain{font-size:1rem}
+  }
+  @media(max-height:295px){body{padding-block:18px}section{margin-block:21px}}
+  @media(forced-colors:active){section i:before{background:CanvasText}section i:after{background:Canvas}}
+</style>
+</head>
+<body>
+<article data-height="304">
+  <h2><span>多卖了 50 盒，</span><b>却少赚 100 元</b></h2>
+  <p><span>每盒原价 20 元，</span><span>券后 16 元，成本 10 元。</span></p>
+  <section aria-label="每个面包代表 10 盒">
+    <div>
+      <span aria-hidden="true"><i><em></em></i><i><em></em></i><i><em></em></i><i><em></em></i><i><em></em></i><i><em></em></i><i><em></em></i><i><em></em></i><i><em></em></i><i><em></em></i></span>
+      <small>原本能卖出的 100 盒</small>
+    </div>
+    <div>
+      <span aria-hidden="true"><i><em></em></i><i><em></em></i><i><em></em></i><i><em></em></i><i><em></em></i></span>
+      <small>多卖的 50 盒</small>
+    </div>
+  </section>
+  <div class="explain">
+    <p>原本就能卖掉的 100 盒，<span>每盒少收 4 元，<b>少赚 400 元</b>。</span></p>
+    <p>发券后多卖的 50 盒，<span>每盒赚 6 元，<b>只补回 300 元</b>。</span></p>
+  </div>
+</article>
+</body>
+</html>

@@ -111,12 +111,27 @@ const {session}=require('./panel-fixture.cjs')
     const point=await pos()
     await page.locator('[data-node=ref]').click()
     await ready('pricing')
-    assert.equal(await page.title(),'定价案例 · 枝图')
+    assert.equal(await page.title(),'定价案例 · openmind')
     await snap('chapter')
     await click('returnLink')
     await ready('main')
     await focus('j7')
     assert.deepEqual(await pos(),point)
+    // 小图的分支本来都能放下，换步时不要把其他分支平移到视口之外。
+    const small=client.update({mapId:'short',baseVersion:0,guide:'branches',
+      outline:'# 活动复盘\n## 发券当天\n- 原价销售\n  - 每盒十元\n- 打折销售\n  - 每盒六元\n## 后续复购\n- 只计新增订单'})
+    await page.setViewportSize({width:795,height:768})
+    await page.goto(small.url)
+    await ready('short')
+    const worldTransform=()=>page.locator('#world').evaluate(el=>el.style.transform)
+    const initial=await worldTransform()
+    for(const id of ['j2','j3','j5','j7']){
+      await click(id==='j2'?'readStep':'readNext')
+      await focus(id)
+      assert.equal(await worldTransform(),initial)
+    }
+    await click('readExit')
+    await focus('')
     assert.deepEqual(errors,[])
     console.log('编号深度、引导范围、收起回退、自动存档与重启后续读、章节往返通过。')
   }finally{await browser.close();client.stop()}

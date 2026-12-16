@@ -5,12 +5,12 @@ const {themes}=require('../lib/index.cjs')
 function run(args){
   let mode=args[0]
   if(mode==='--help'||mode==='help'||!mode)return [
-    'Open Mubu · 在本地渲染 Markdown 大纲或 JSON',
-    'open-mubu render 输入.md 输出.png [--layout right|both|left] [--theme 暖纸] [--scale 3]',
-    'open-mubu link 输入.md 原文.md [--update 原图.jcmap.json] [--after 唯一标题 | --end]',
+    'openmind · 在本地渲染 Markdown 大纲或 JSON',
+    'openmind render 输入.md 输出.png [--layout right|both|left] [--theme 暖纸] [--scale 3]',
+    'openmind link 输入.md 原文.md [--update 原图.jcmap.json] [--after 唯一标题 | --end]',
     '阅读模式 --reading plain|numbered|guided，--number-depth 0 至 17，--guide branches|nodes|1 至 17。',
-    'open-mubu panel demo [--session demo]，其余面板命令见 panel --help',
-    'open-mubu mcp',
+    'openmind panel demo [--session demo]，其余面板命令见 panel --help',
+    'openmind mcp',
     '输入文件用 - 可从标准输入读取。输出支持 PNG、SVG 和离线 HTML。',
     '配色可选 '+themes.join('、')
   ].join('\n')

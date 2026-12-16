@@ -102,11 +102,12 @@ window.studyTools=function({world,nodes,editor,edit,asset}){
   }
   box.onclick=e=>{if(e.target!==$('fullPicture'))box.close()}
   box.onclose=()=>$('fullPicture').removeAttribute('src')
-  let serial=0
-  async function openCard(topic,source){
+  let serial=0,returnTo
+  async function openCard(topic,source,id){
     const run=++serial
     hide()
-    $('cardTitle').textContent=topic
+    returnTo=id
+    cardBox.setAttribute('aria-label','查看 HTML · '+topic)
     body.replaceChildren()
     cardBox.showModal()
     try{
@@ -116,12 +117,13 @@ window.studyTools=function({world,nodes,editor,edit,asset}){
       frame.setAttribute('sandbox','')
       frame.title=topic
       frame.referrerPolicy='no-referrer'
-      frame.srcdoc=cardDocument(value)
+      const {srcdoc,height}=nodeHTML(value)
+      frame.style.setProperty('--page-height',height+'px')
+      frame.srcdoc=srcdoc
       body.replaceChildren(frame)
     }catch(e){
       if(run!==serial)return
       const msg=document.createElement('p')
-      msg.style.padding='0 22px 12px'
       msg.textContent=e.message
       body.replaceChildren(msg)
     }
@@ -131,15 +133,26 @@ window.studyTools=function({world,nodes,editor,edit,asset}){
     const r=cardBox.getBoundingClientRect()
     if(e.target===cardBox&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))cardBox.close()
   }
-  cardBox.onclose=()=>{serial++;body.replaceChildren()}
+  cardBox.onclose=()=>{
+    if(cardBox.open)return
+    const id=returnTo
+    serial++
+    body.replaceChildren()
+    // 窗口改变大小时，导图可能重建了触发按钮。
+    if(id)requestAnimationFrame(()=>{
+      if(!cardBox.open&&(document.activeElement===document.body||cardBox.contains(document.activeElement)))
+        world.querySelector('[data-card="'+CSS.escape(id)+'"]')?.focus({preventScroll:true})
+    })
+  }
   function card(node,n,branch){
     const button=document.createElement('button')
     button.dataset.card=n.id
     if(n.depth)button.dataset.branch=branch
-    button.textContent='看卡片'
-    button.setAttribute('aria-label','查看卡片 · '+node.topic)
+    button.textContent='HTML'
+    button.dataset.hint='打开本条 HTML · 点空白处或按 Esc 关闭'
+    button.setAttribute('aria-label','打开 HTML · '+node.topic)
     Object.assign(button.style,{left:n.x+n.pad+'px',top:n.y+n.h/2-33+'px',width:n.card+'px'})
-    button.onclick=()=>openCard(node.topic,read(node,'html'))
+    button.onclick=()=>openCard(node.topic,read(node,'html'),n.id)
     world.append(button)
   }
   const picker=$('pictureFile'),clear=$('clearPicture'),add=$('addPicture'),draft=$('pictureDraft')
@@ -151,13 +164,13 @@ window.studyTools=function({world,nodes,editor,edit,asset}){
     const old=(original?.length||0)+bytes(JSON.stringify(initial))
     const estimate=(usage?.bytes||0)+total-old
     const mib=n=>(Math.max(0,n)/1048576).toFixed(2)
-    $('usage').textContent=[current?'配图 '+Math.ceil(current.length/1024)+' KB':'',size?'卡片 '+Math.ceil(size/1024)+' KB':'',
+    $('usage').textContent=[current?'配图 '+Math.ceil(current.length/1024)+' KB':'',size?'HTML '+Math.ceil(size/1024)+' KB':'',
       usage?'本会话约 '+mib(estimate)+' / '+(usage.limit/1048576)+' MB':''].filter(Boolean).join(' · ')
     $('clearCard').hidden=!field.value
     $('previewCard').disabled=!field.value.trim()
   }
   function busy(flag){
-    for(const b of [picker,clear,add,$('saveEdit'),field,$('addCard'),$('clearCard'),$('previewCard'),$('cardFile')])b.disabled=flag
+    for(const b of [picker,clear,add,$('saveEdit'),field,$('showHTML'),$('addCard'),$('clearCard'),$('previewCard'),$('cardFile')])b.disabled=flag
     if(!flag)cost()
   }
   function setImage(src){
@@ -168,12 +181,18 @@ window.studyTools=function({world,nodes,editor,edit,asset}){
     else draft.removeAttribute('src')
     cost()
   }
+  function showHTML(visible){
+    area.hidden=!visible
+    $('showHTML').hidden=visible
+  }
+  $('showHTML').onclick=()=>{showHTML(true);field.focus()}
   async function reset(node,stats){
     const run=++ticket
     sourceNode=node
     usage=stats
     original=null;initial=field.value=''
-    area.open=false
+    showHTML(false)
+    $('htmlPrompt').hidden=$('htmlPromptStatus').hidden=true
     setImage(null)
     picker.value=''
     if(!node){busy(false);return false}
@@ -183,7 +202,7 @@ window.studyTools=function({world,nodes,editor,edit,asset}){
       if(ticket!==run||!editor.open)return false
       original=image
       initial=field.value=html||''
-      area.open=!!initial
+      showHTML(!!initial)
       setImage(image)
       busy(false)
       return true
@@ -193,6 +212,21 @@ window.studyTools=function({world,nodes,editor,edit,asset}){
     }
   }
   field.oninput=cost
+  $('copyHTMLPrompt').onclick=async()=>{
+    const prompt=$('htmlPrompt'),status=$('htmlPromptStatus'),run=ticket
+    try{
+      await navigator.clipboard.writeText(prompt.value)
+      if(run!==ticket)return
+      prompt.hidden=true
+      status.textContent='已复制。把指令和材料发给 AI，将返回的 HTML 粘贴到上方。'
+    }catch{
+      if(run!==ticket)return
+      prompt.hidden=false
+      prompt.select()
+      status.textContent='请按 ⌘ C 或 Ctrl C 复制选中的指令。'
+    }
+    status.hidden=false
+  }
   $('previewCard').onclick=()=>openCard($('editTopic').value,field.value)
   $('clearCard').onclick=()=>{field.value='';cost();$('editError').textContent=''}
   $('addCard').onclick=()=>$('cardFile').click()
@@ -205,12 +239,12 @@ window.studyTools=function({world,nodes,editor,edit,asset}){
     $('editError').textContent=''
     try{
       if(file.type==='text/html'||/\.html?$/i.test(file.name)){
-        if(file.size>32768)throw Error('HTML 卡片最多 32 KB，请只保留需要的正文。')
+        if(file.size>32768)throw Error('HTML 最多 32 KB，请精简后再试。')
         const html=await file.text()
         if(token!==ticket)return
-        cardDocument(html)
+        nodeHTML(html)
         field.value=html
-        area.open=true
+        showHTML(true)
         return
       }
       if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error('请选择 PNG、JPEG、WebP 或 HTML 文件。')
@@ -274,8 +308,7 @@ window.studyTools=function({world,nodes,editor,edit,asset}){
   function htmlChange(){
     if(field.value===initial)return undefined
     if(!field.value.trim())return null
-    if(bytes(field.value)>32768)throw Error('HTML 卡片超过 32 KB，请精简后保存。')
-    cardDocument(field.value)
+    nodeHTML(field.value)
     return field.value
   }
   function conflict(node){

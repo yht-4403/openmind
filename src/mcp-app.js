@@ -89,18 +89,18 @@
     switch(msg.method){
       case 'ui/notifications/tool-result': {
         const data=msg.params?.structuredContent
-        if(msg.params?.isError||(!data?.tree&&!(data?.diagram&&window.createDiagramView)))return status('无法显示枝图，请检查大纲。')
+        if(msg.params?.isError||(!data?.tree&&!(data?.diagram&&window.createDiagramView)))return status('无法显示思维导图，请检查大纲。')
         status('')
         try{
           mount(data)
           if(data.diagram&&msg.params._meta?.focusId)view.follow({focusId:msg.params._meta.focusId})
         }catch{
-          status('当前界面无法绘制。请在右侧枝图面板继续阅读。')
+          status('当前界面无法绘制。请在右侧面板继续阅读。')
         }
         break
       }
       case 'ui/notifications/tool-cancelled':
-        status('已取消生成枝图。')
+        status('已取消生成思维导图。')
         break
       case 'ui/notifications/host-context-changed':
         size(msg.params)

@@ -125,23 +125,26 @@ window.createMindmapView=function({onEdit,asset,storageKey,onProgress,onChapter,
     else if(point)return fit(true)
     transform()
   }
-  function fit(initial=false){
+  function treeBounds(){
+    const left=Math.min(...layout.nodes.map(n=>n.x-(n.x<0&&nodes.get(n.id).count?26:0)))
+    const right=Math.max(...layout.nodes.map(n=>n.x+n.w+(n.x>0&&nodes.get(n.id).count?26:0)))
+    return {left,right,w:right-left,h:layout.height-112}
+  }
+  function fit(initial=false,bounds){
     if(!layout)return
     if(layout.column){
       scale=1;x=15;y=4
       transform()
       return
     }
-    const left=Math.min(...layout.nodes.map(n=>n.x-(n.x<0&&nodes.get(n.id).count?26:0)))
-    const right=Math.max(...layout.nodes.map(n=>n.x+n.w+(n.x>0&&nodes.get(n.id).count?26:0)))
-    const w=right-left,h=layout.height-112
+    const {left,right,w,h}=bounds||treeBounds()
     scale=reader&&initial?Math.max(.87,Math.min(1,(width()-36)/w)):
       Math.max(initial ? .78 : .01,Math.min(1,(width()-36)/w,(height()-76)/h))
     x=(width()-scale*w)/2-left*scale
     if(initial&&w*scale>width()-36&&template!=='both')
       x=template==='left'?width()-18-right*scale:18-left*scale
     y=Math.max(58,26+(height()-scale*h)/2)-56*scale
-    transform()
+    transform(true,!!bounds)
   }
   function zoom(next,cx=width()/2,cy=height()/2){
     const z=Math.max(.01,Math.min(next,3))
@@ -238,6 +241,12 @@ window.createMindmapView=function({onEdit,asset,storageKey,onProgress,onChapter,
     if(parent&&(!clean||!head.kids.length||column())&&fits([parent,...group]))group.unshift(parent)
     const box=bounds(group)
     scale=Math.max(.01,Math.min(Math.max(1,scale),available/box.w,high/box.h))
+    // 聚焦小图时保持分支位置稳定，避免平移切掉根标题或旁支。
+    // 大图、手动放大的图和专注视图仍跟随当前分支。
+    if(!column()&&!reader&&!clean&&scale<=1){
+      const all=treeBounds()
+      if(Math.min(available/all.w,high/all.h)>=.9)return fit(false,all)
+    }
     if(column()){
       x=Math.max(12,Math.min(15,width()-16-(head.x+head.w)*scale))
       if((head.x+head.w)*scale+x>width()-12)x=width()/2-(head.x+head.w/2)*scale
@@ -371,7 +380,7 @@ window.createMindmapView=function({onEdit,asset,storageKey,onProgress,onChapter,
         b.dataset.target=node.targetId
         b.setAttribute('aria-label',n.rows.join('')+'，跳到'+nodes.get(node.targetId).node.topic)
       }
-      if(onEdit&&(node.targetId||node.chapterId))b.setAttribute('aria-description','右键或按 F2 编辑图片和 HTML 卡片')
+      if(onEdit&&(node.targetId||node.chapterId))b.setAttribute('aria-description','右键或按 F2 编辑图片和 HTML')
       if(n.depth)b.dataset.branch=tree.children[n.branch].id
       else b.className='root'
       if(n.number){
@@ -471,7 +480,7 @@ window.createMindmapView=function({onEdit,asset,storageKey,onProgress,onChapter,
     if(!first&&focus&&!nodes.has(focus))focus=route.entries.get(focus)?.path.slice().reverse().find(id=>nodes.has(id))||''
     for(let p=nodes.get(focus)?.parent;p;p=nodes.get(p)?.parent)if(folded.has(p))focus=p
     for(const id of folded)if(!nodes.get(id)?.count)folded.delete(id)
-    document.title=data.tree.topic+' · 枝图'
+    document.title=data.tree.topic+' · openmind'
     scene.dataset.mapId=data.mapId
     scene.dataset.version=data.version
     draw()

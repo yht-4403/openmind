@@ -12,7 +12,7 @@
 
 ```sh
 npm ci --ignore-scripts
-npm run build
+node scripts/build.cjs --bakery
 npm test
 npm run test:ui
 npm run pack:standard
@@ -20,7 +20,8 @@ npm run pack:panel
 npm run pack:source
 ```
 
-- 只需手动编辑的用户下载 `dist/open-mubu.html`。
+- 发布时需要本机 Chrome。加上 `--bakery` 后会用无头浏览器生成面包店配图，输出可离线阅读的 `dist/openmind-bakery.html`。日常运行 `npm run build` 不需要 Chrome。
+- 离线编辑器是 `dist/openmind.html`，咖啡案例是 `dist/openmind-coffee.html`。构建时同时生成内容相同的旧文件名，保留已有下载地址。
 - 标准版按平台发布。`npm run pack:standard` 构建本机平台。交叉打包可运行 `node scripts/package.cjs --standard linux-arm64 --zip`。平台支持 darwin-arm64、darwin-x64、linux-arm64、linux-x64。默认从 Node.js 官方下载固定版本的发行包，可用 `--archives 目录` 指向预先下载好的 tar.gz 文件。只有通过固定摘要检查的二进制和许可证才进入压缩包。
 - 已安装 Node.js 20 或更新版本的用户可选轻量版 `dist/open-mubu-panel.zip`。在仓库外的空目录解压，按 PANEL.md 验证示例、增量更新、备份和恢复，全程不安装依赖。
 - 需要 MCP、PNG 或二次开发的用户下载 `dist/open-mubu-source.zip`。解压后在空环境重跑安装、构建与测试，检查协议工具和界面资源。只安装运行依赖时用 `npm ci --ignore-scripts --omit=dev`。
@@ -33,11 +34,18 @@ npm run pack:source
 
 ## 生成源码目录
 
-运行 `node scripts/package.cjs dist/open-mubu-0.8.0` 将列明的公开文件复制到新目录，再压缩该目录。更新版本时同步检查清单中的示例和依赖声明。源码目录变动后相应更新脚本文件清单。
+运行 `node scripts/package.cjs dist/open-mubu-0.9.0` 将列明的公开文件复制到新目录，再压缩该目录。更新版本时同步检查清单中的示例和依赖声明。源码目录变动后相应更新脚本文件清单。
 
 ## README 演示
 
-安装 Chrome、FFmpeg 和 WebP 命令行工具后先执行 `npm run build`。运行 `node scripts/readme-motion.cjs` 检查各视口关键帧，再用 `node scripts/readme-motion.cjs --render` 输出精简循环 WebP 与 30 秒的 1080p、30 fps MP4。脚本在临时会话中运行 coffee 和 gallery，合成配乐和指针。文件保存在 test-results/promo。只将成品放入版本附件。预览帧会在再次录制时重新生成。
+安装 Chrome、FFmpeg 和 WebP 命令行工具，先执行 `npm run build`。两个脚本选项都用无头 Chrome 采集界面，再按每秒 60 帧生成 1920 × 1080 的视频。省略 `--render` 可以先看关键帧。
+
+- `node scripts/readme-motion.cjs --render` 生成 29.75 秒的 `dist/walkthrough/openmind.mp4` 和静音预览 `openmind.webp`。面包店发券是为[《市场营销原理（全球版·第15版）》第 2 章](https://www.tup.tsinghua.edu.cn/bookscenter/book_07208501.html)设计的模拟练习。脚本打开配图和 [HTML 示例](examples/bakery.html)，补充复购数据，点「聚焦」逐步阅读五个分支，再点「看全图」并修改大纲。镜头、指针和声音在后期合成。
+  - 加上 `--desktop "截图路径"` 可以生成 `openmind-marketing-15.mp4`。封面后先播放一轮问答，接着展示聊天里的导图和右侧面板，镜头跟着鼠标移到右侧的配图。
+  - 对话按面包店案例编写。窗口控件取自指定的 3024 × 1898 截图。聊天里的导图由本地 MCP Apps 测试宿主渲染。更换截图时要重新核对取景区域，避免录入会话地址、输入草稿或其他个人信息。
+- `node scripts/readme-motion.cjs --editor --render` 生成 27 秒的 `dist/walkthrough/picnic.mp4`。脚本在离线编辑器中粘贴大纲、改字、导出 HTML，再在新的浏览器环境里打开并编辑。
+
+仓库仅保留首页小封面。构建后运行 `node scripts/readme-examples.cjs --cover`，从离线咖啡案例生成封面。发布时只上传检查过的成片和动图，不上传原始录制目录和会话地址。
 
 ## README 多语言与示例图
 

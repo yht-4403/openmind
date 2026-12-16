@@ -76,3 +76,9 @@ test('MCP 提供两种文案指令，保留请求中的原文',()=>{
   assert.equal(error.error.code,-32602)
   assert.equal(doc.result.structuredContent.tree.children[0].children[0].topic,'查天气')
 })
+
+test('MCP 单独提供 HTML 排版指令，不改变大纲输出格式',()=>{
+  const [,list,html]=exchange([['prompts/list'],['prompts/get',{name:'write_html'}]])
+  assert.ok(list.result.prompts.some(p=>p.name==='write_html'))
+  assert.equal(html.result.messages[0].content.text,require('../src/writing.js').htmlPrompt)
+})

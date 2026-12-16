@@ -1,4 +1,4 @@
-# 在枝图中制作和交换关系图
+# 在 openmind 中制作和交换关系图
 
 ## 从六个例子开始
 
@@ -32,7 +32,7 @@
 - **Mermaid 和 Markdown**分别导出 `.mmd` 代码和带 Mermaid 代码块的 `.md`。时序图和时间轴使用对应语法。其余四种使用流程图语法，泳道转成分组。目标平台负责重新排版，支持的语法取决于版本。可参考 [GitHub 图表说明](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)。
 - **SVG**保留当前图形的完整排版，可用于插图。导出会去掉操作栏、选中状态和临时缩放。
 
-枝图当前只从 JSON 原稿往返导入。其他格式用于展示或在目标平台编辑。转换不会把文件传到网络。
+openmind 当前只从 JSON 原稿往返导入。其他格式用于展示或在目标平台编辑。转换不会把文件传到网络。
 
 ## 让 AI 按 ID 修改
 

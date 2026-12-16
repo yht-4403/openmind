@@ -20,3 +20,5 @@ test-results/
 *.m4a
 # 随面板提供的小型教学插图
 !examples/coffee.webp
+# 主页只保留小尺寸封面，成片和动图留在 dist/
+!docs/readme/coffee-preview.webp

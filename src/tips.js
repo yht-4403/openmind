@@ -17,9 +17,10 @@ function installViewTips(){
     append:'在末尾添加一级主题',
     numbersOff:'隐藏所有序号',numbersAll:'所有层级都显示序号',readReset:'恢复前三级序号和逐条阅读',
     guideNodes:'逐条阅读，包含最末级的内容',guideBranches:'跳过分支末尾的细节',guideLevels:'选择最多读到第几级',
-    closeFind:'关闭查找 · Esc',closePicture:'关闭大图 · Esc',closeCard:'关闭卡片 · Esc',
+    closeFind:'关闭查找 · Esc',closePicture:'关闭大图 · Esc',closeCard:'关闭 HTML · Esc',
     addPicture:'选择本机的 PNG、JPG 或 WebP 图片',clearPicture:'保存后移除当前配图',
-    addCard:'从本机选择 HTML 文件',previewCard:'预览可显示的卡片内容',clearCard:'保存后移除当前卡片',
+    addCard:'从本机选择 HTML 文件',previewCard:'预览 HTML 和样式',clearCard:'保存后移除这段 HTML',
+    showHTML:'粘贴 HTML 或导入本机文件',copyHTMLPrompt:'只复制排版指令，和你的材料一起发给 AI',
     cancelEdit:'放弃本次修改',saveEdit:'保存标题和附件'
   }
   const layouts={right:'从左往右展开',both:'从中间向两边展开',left:'从右往左展开',column:'按大纲顺序从上往下读'}

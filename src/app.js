@@ -80,7 +80,7 @@ function save(){
 }
 function title(){
   $('title').textContent=tree.topic
-  document.title=tree.topic+' · 开源版幕布'
+  document.title=tree.topic+' · openmind'
   $('count').textContent=stats(tree)
 }
 function changed(root,redraw=true){

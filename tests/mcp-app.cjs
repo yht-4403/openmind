@@ -48,7 +48,7 @@ const {uri,sample,call,exchange}=require('./mcp-app-fixture.cjs')
     assert.equal(ready.method,'ui/notifications/initialized')
     assert.equal(resize.method,'ui/notifications/size-changed')
     assert.equal(resize.params.height,420)
-    assert.equal(await app.locator('title').textContent(),'旅行摄影 · 枝图')
+    assert.equal(await app.locator('title').textContent(),'旅行摄影 · openmind')
     assert.deepEqual(await app.locator('[data-seq]').allTextContents(),['出发前','到现场'])
     await page.locator('iframe').screenshot({path:path.join(out,'mcp-app.png')})
     // 用有滚动空间的宿主页验证滚动交接，原生 wheel 跨过 iframe 边界。

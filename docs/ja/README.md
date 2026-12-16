@@ -5,30 +5,40 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../readme/brand-night.svg">
-    <img src="../readme/brand-day.svg" width="100%" alt="Open Mubu">
+    <img src="../readme/brand-day.svg" width="100%" alt="openmind">
   </picture>
 </p>
 
 <p align="center">
   <strong>AI と話すたびに、隣のマップに要点が増えていきます。</strong><br>
-  コーヒーの価格を比べて、選んだ理由をカードで確認しましょう。
+  クーポンでパンが 50 箱多く売れたのに、利益は 100 元減りました。AI と話しながら、再購入まで含めて図で確かめましょう。
 </p>
 
 <p align="center">
   <a href="https://github.com/yht-4403/open-mubu/releases/latest/download/open-mubu.html"><img src="../readme/download-ja.svg" alt="オフライン版をダウンロード" height="40"></a>
-  &nbsp;
-  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu.mp4"><img src="../readme/play.svg" alt="画像、HTML クイズ、返金フローを紹介する30秒の動画" title="画像、HTML クイズ、返金フローを紹介する30秒の動画" height="40"></a>
+  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/openmind-marketing-15.mp4"><img src="../readme/play.svg" alt="30 秒の動画をダウンロード" height="40"></a>
 </p>
 
 <p align="center"><a href="../../GUIDE.md">ガイド（中）</a> · <a href="../../API.md">API（中）</a> · <a href="https://github.com/yht-4403/open-mubu/releases">リリース</a> · <a href="../../LICENSE">MIT</a></p>
 
 <p align="center">
-  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu.mp4"><img src="https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu.webp" alt="画像、HTML クイズ、返金フローを紹介する30秒の動画" width="100%"></a>
+  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/openmind-marketing-15.mp4"><img src="https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/openmind-marketing-15.webp" width="100%" alt="30 秒の動画をダウンロード"></a>
 </p>
 
-## [コーヒーの事例を試す](https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu-coffee.html)
+<p align="center"><a href="https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/openmind-marketing-15.mp4">30 秒の動画をダウンロード</a> · <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/openmind-bakery.html">動画のパン屋の事例を試す</a></p>
+
+## [コーヒーの事例を試す](https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-coffee.html)
 
 ファイルを開くと、コーヒーの画像を拡大して HTML のクイズに挑戦できます。例は中国語です。ローカルコマンドと分割表示を使えるデスクトップアプリでは、AI に `./zhitu coffee` の実行と右側での表示を依頼します。「発車まで残り6分なら？ 同じ図に追加して」と続けてみてください。[返金の流れを描いた6種類の図](../../DIAGRAMS.md)は draw.io でも編集できます。
+
+<details>
+<summary>コーヒーの事例をプレビュー</summary>
+
+<p align="center">
+  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-coffee.html"><img src="../readme/coffee-preview.webp" alt="コーヒーの例を開き、画像を拡大して HTML クイズに挑戦" width="100%"></a>
+</p>
+
+</details>
 
 ## 最初のマップを開く
 
@@ -76,6 +86,10 @@
 
 推奨の標準版には Node.js が同梱されています。OS と CPU に合うものを選んでください。軽量版 `open-mubu-panel.zip` には Node.js 20 以上が必要です。解凍したフォルダを Codex で開き、`./zhitu coffee` を実行して右側に表示するよう依頼します。⌘ K または Ctrl K で折りたたんだ項目を検索できます。「专注」で枝に集中できます。マップと閲覧位置は端末に保存されます。セッション切り替え前にバックアップし、トークンを含む URL は共有しないでください。
 
+## ノードごとに HTML をデザインする
+
+ローカルパネルで項目を右クリックし、「添加 HTML」を選びます。コードを貼り付けるか、[bakery.html](../../examples/bakery.html) をドラッグし、「预览」で確認してから「保存」を押します。「复制 AI 指令」でレイアウト用の指示をコピーできます。色や配置の指定も可能です。各項目は埋め込み CSS を含めて最大 32 KB です。スクリプトの実行や外部リソースの読み込みはできません。
+
 ## ローカル環境の設定
 
 <details>
@@ -106,4 +120,4 @@ Skill を使うには、`skills/jc-mindmap-latest` をクライアントの Skil
 
 [不具合の報告](https://github.com/yht-4403/open-mubu/issues) · [サードパーティー製ソフトウェア](../../THIRD_PARTY.md) · [MIT ライセンス](../../LICENSE)
 
-Open Mubu は幕布の操作性を参考にした独立のオープンソースプロジェクトです。幕布の公式製品ではありません。
+openmind は幕布の操作性を参考にした独立のオープンソースプロジェクトです。幕布の公式製品ではありません。

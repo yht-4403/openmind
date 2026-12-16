@@ -1,140 +1,214 @@
-// 浏览器内离线合成。坐标为 1440 × 810，操作位置由实拍按钮的边界提供。
-window.buildStage=async function({shots,targets}){
-  const style=document.createElement('style')
-  style.textContent=[
-    '*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#f7f7fd;color:#1b1c37;font:600 30px -apple-system,"PingFang SC",sans-serif}',
-    'div,img,svg{position:absolute} div{white-space:pre} .scene{inset:0;overflow:hidden;background:radial-gradient(ellipse at 83% 104%,#dcdbff,transparent 60%),#f7f7fd}',
-    '.dark{background:radial-gradient(ellipse at 100% 2%,#373375,transparent 64%),#19182f;color:white}',
-    '.mark{left:66px;top:48px;font:700 32px/46px Arial;letter-spacing:-1px;padding-left:60px}',
-    '.mark svg{left:0;top:0}.tag{font-size:23px;color:#574bd2}.dark .tag{color:#a7f1de}',
-    '.head{font-size:60px;letter-spacing:-2px;line-height:1.21;font-weight:750}.body{font-weight:450;font-size:28px;line-height:1.6;color:#555574}.dark .body{color:#d4d1f4}',
-    '.screen{border-radius:19px;overflow:hidden;background:white;box-shadow:0 22px 60px #22215326,0 0 0 1px #1d176b1a}.screen img{width:100%;height:100%;inset:0}',
-    '.quote{font-size:33px;line-height:1.45;font-weight:550;padding:20px 26px;background:#e5e2ff;color:#25224c;border-radius:24px 24px 24px 5px}',
-    '.point{width:40px;height:40px;border-radius:50%;border:3px solid #6350ff}.mouse{filter:drop-shadow(1px 2px 2px #0004)}',
-    '.foot{font:600 23px Arial;letter-spacing:1px;color:#68698a}.dark .foot{color:#beb9ec}'
-  ].join('')
-  document.head.append(style)
-  const tl=gsap.timeline({paused:true}),decodes=[]
-  function el(parent,cls,left,top,label=''){
-    const v=document.createElement('div')
-    v.className=cls
-    Object.assign(v.style,{left:left+'px',top:top+'px'})
-    v.textContent=label
-    parent.append(v)
-    return v
+'use strict'
+const fs=require('node:fs')
+const path=require('node:path')
+const {gsap}=require('gsap')
+const {createCanvas,loadImage,Path2D}=require('@napi-rs/canvas')
+
+// 同一条时间线决定鼠标落点、界面响应和点击音。所有交互都在实拍面板的坐标系里。
+module.exports=async function stage(dir,desktop){
+  const target=JSON.parse(fs.readFileSync(path.join(dir,'targets.json')))
+  if(!target.html||!target.afterZoom||!target.views?.decision)throw Error('需要重新采集聚焦分支的镜头，请去掉 --reuse 后再运行。')
+  const clicks=[],keys=[],cut=[[0,'map']]
+  const images={}
+  const chat=require('./promo-chat.cjs')
+  const host=desktop?await chat.prepare(desktop,dir):null
+  const screen=createCanvas(1920,1080),c=screen.getContext('2d')
+  const paper='#f3f3f0'
+  const full={x:1325,y:540,s:1.28}
+  const cam={...full},pointer={x:553,y:515,opacity:0}
+  const tl=gsap.timeline({paused:true,defaults:{ease:'power2.inOut'}})
+  const camera=(t,duration,x=full.x,y=full.y,s=full.s)=>tl.to(cam,{duration,x,y,s},t)
+  const move=(t,duration,xy)=>tl.to(pointer,{duration,x:xy[0],y:xy[1],ease:'power1.inOut'},t)
+  function tap(at,duration,next){
+    const prev=cut.at(-1)[1]
+    move(at-duration-.14,duration,target[prev])
+    clicks.push(at)
+    cut.push([at,next])
   }
-  const enter=(node,start,dx=0,dy=22,duration=.45)=>tl.from(node,{x:dx,y:dy,opacity:0,duration,ease:'power3.out'},start)
-  function scene(t,dark=false){
-    const s=el(document.body,'scene'+(dark?' dark':''),0,0)
-    if(t)tl.from(s,{opacity:0,duration:.18,ease:'power1.out'},t)
-    const brand=el(s,'mark',66,48,'枝图   /   Open Mubu')
-    brand.insertAdjacentHTML('afterbegin','<svg width="46" height="46" viewBox="0 0 74 74"><rect width="74" height="74" rx="20" fill="#6258df"/><path d="M22 37h31M36 37V19h16M36 37v18h16" stroke="white" fill="none" stroke-width="4.3"/><rect x="11" y="29" width="17" height="16" rx="5" fill="white"/><rect x="46" y="13" width="17" height="12" rx="4" fill="#a0f1d8"/><rect x="46" y="31" width="17" height="12" rx="4" fill="white"/><rect x="46" y="49" width="17" height="12" rx="4" fill="#ffcc9d"/></svg>')
-    return s
+  const show=(t,opacity)=>tl.to(pointer,{opacity,duration:.24,ease:'sine.inOut'},t)
+
+  if(host){
+    pointer.x=-188;pointer.y=400
+    const {x,y,s}=chat.splitView
+    camera(5.1,.5,x,y,s)
+    show(5.7,1)
+    camera(6.33,.8,960,567,2.46)
+    tap(7.2,1.33,'pic')
+    camera(7.2,.38,960,540,2.1)
+    // 放大后沿画面下沿移向关闭键，手势结束时关闭键已经在镜头内。
+    move(7.23,.61,[526,604])
+    camera(7.85,.76,960,540,1.29)
+    tap(8.73,.76,'back')
+    camera(8.75,.76,960,503,2.2)
+    tap(9.62,.73,'html')
+  }else{
+    show(2.08,1)
+    camera(2.81,.94,960,567,2.22)
+    tap(3.96,1.46,'pic')
+    camera(3.96,.4,960,540,2.1)
+    move(4.12,.57,[480,604])
+    camera(5.11,.82,960,540,1.29)
+    tap(6.12,.87,'back')
+    camera(6.13,.68)
+    move(6.34,.94,[541,375])
+    camera(8.8,.68,960,503,2.2)
+    tap(9.62,1.12,'html')
   }
-  function screen(s,t,x,y,w,keys){
-    const h=w*650/580
-    const box=el(s,'screen',x,y)
-    Object.assign(box.style,{width:w+'px',height:h+'px'})
-    if(t)enter(box,t,50,0,.48)
-    for(const [id,at] of keys){
-      const img=new Image()
-      img.src=shots[id]
-      box.append(img)
-      decodes.push(img.decode())
-      if(at)tl.from(img,{opacity:0,duration:.12},at)
+  camera(9.62,.46,960,540,2.84)
+  move(9.63,.48,[460,416])
+  move(10.11,.78,[551,447])
+  move(10.89,.7,[548,493])
+  tap(12.48,.75,'before')
+
+  // 追问后补充复购，按真实的底栏入口逐步讲到两笔账，最后返回全图。
+  camera(12.5,.82)
+  move(12.65,1.06,target.wheel)
+  cut.push([13.85,'room'],[14.72,'added'])
+  camera(15.54,.6,1038,66,2.38)
+  tap(16.47,1.06,'price')
+  camera(16.39,.49,960,540,1.32)
+  camera(17.43,.99,960,423,1.61)
+  tap(17.65,.38,'accounts')
+  tap(18.73,.22,'today')
+  tap(19.97,.22,'focus')
+  tap(21.24,.22,'decision')
+  tap(22.14,.41,'after')
+  camera(22.16,.73,960,627,1.55)
+  tap(23.08,.78,'edit')
+  camera(23.1,.77,1325,270,2.68)
+  move(23.09,.76,target.edit)
+  clicks.push(24.08)
+  cut.push([24.19,'selection'])
+  for(const [i,t] of [24.47,24.76,25.03,25.33].entries()){
+    cut.push([t,'word'+i])
+    keys.push(t)
+  }
+  move(24.24,.34,[268,506])
+  cut.push([25.45,'save'])
+  camera(25.58,.76,960,627,1.55)
+  tap(26.6,.85,'result')
+  camera(26.69,.72,960,552,1.89)
+  move(26.73,.98,[target.result[0]+35,target.result[1]+32])
+  show(27.95,0)
+  camera(27.95,1.1,960,514,2.05)
+  // 导出前逐帧检查可见指针，镜头平移、缩放也不能把点击移出屏幕。
+  for(let i=0;i<Math.ceil(tl.duration()*60);i++){
+    tl.time(i/60)
+    const x=cam.x+(pointer.x-397.5)*cam.s,y=cam.y+(pointer.y-384)*cam.s
+    if(pointer.opacity&&(x<6||x>1872||y<6||y>1026))throw Error('鼠标超出画面，帧 '+i+'，位置 '+[x,y])
+  }
+  tl.time(0)
+  for(const [,name] of cut){
+    const img=await loadImage(path.join(dir,name+'.png'))
+    if(img.width!==795*3||img.height!==768*3)throw Error('录制尺寸不符 '+name)
+    images[name]=img
+  }
+  for(const name of ['brand','q1','q2','a1','a2'])images[name]=await loadImage(path.join(dir,name+'.png'))
+  const shadow=createCanvas(1275,1248),sh=shadow.getContext('2d')
+  sh.shadowColor='#13160922';sh.shadowOffsetY=17;sh.shadowBlur=48;sh.fillStyle='white'
+  sh.beginPath();sh.roundRect(240,240,795,768,14);sh.fill()
+
+  function panel(t){
+    const i=cut.findLastIndex(([start])=>t>=start)
+    const [start,name]=cut[i],dt=t-start
+    c.drawImage(images[name],0,0,795,768)
+    // 把实测的浏览器平移和缩放同步到鼠标点击，固定工具栏不随导图滑动。
+    const wheel=name==='room',duration=wheel ? .45 : .34
+    if(dt>=duration||(!wheel&&(!target.views[name]||name==='added')))return
+    const prev=cut[i-1][1]
+    const from=wheel?target.beforeZoom:target.views[prev]
+    const to=wheel?target.afterZoom:target.views[name]
+    const q=smooth(dt/duration)
+    c.save()
+    c.beginPath();c.rect(0,48,795,650);c.clip()
+    c.fillStyle='#fff';c.fillRect(0,48,795,650)
+    function layer(key,base){
+      const scale=(from.s+(to.s-from.s)*q)/base.s
+      c.save()
+      c.translate(from.x+(to.x-from.x)*q-base.x*scale,from.y+(to.y-from.y)*q-base.y*scale)
+      c.scale(scale,scale)
+      c.drawImage(images[key],0,144,2385,1950,0,48,795,650)
+      c.restore()
     }
-    return (id,at)=>{
-      const [tx,ty]=targets[id].map(v=>v*w/580)
-      const pointer=el(s,'mouse',x+tx,y+ty)
-      pointer.innerHTML='<svg width="36" height="42" viewBox="0 0 36 42"><path d="M2 2 L30 20 L17 22 L25 36 L18 40 L10 25 L2 33Z" stroke="white" stroke-linejoin="round" stroke-width="2" fill="#272442"/></svg>'
-      const wave=el(s,'point',x+tx-20,y+ty-20)
-      tl.from(pointer,{x:-84,y:98,opacity:0,duration:.52,ease:'power2.inOut'},at-.63)
-        .from(wave,{scale:.22,opacity:0,duration:.12},at-.12)
-        .to(wave,{scale:2,opacity:0,duration:.4},at)
-        .to(pointer,{opacity:0,duration:.14},at+.14)
+    if(!wheel){
+      layer(prev,from)
+      c.globalAlpha=smooth(dt/.17)
     }
+    layer(name,to)
+    c.restore()
   }
-  function branches(s,start,labels){
-    const wrap=el(s,'',814,230)
-    wrap.innerHTML='<svg width="562" height="361" viewBox="0 0 562 361"><path d="M38 174H180V48H298M180 174H298M180 174V300H298" stroke="#a69eff" stroke-width="6" stroke-linejoin="round" fill="none"/><rect x="0" y="137" rx="21" width="108" height="74" fill="#7064ef"/></svg>'
-    const line=wrap.querySelector('path')
-    line.setAttribute('stroke-dasharray','900 900')
-    tl.from(line,{attr:{'stroke-dasharray':'0 900'},duration:.9,ease:'power2.inOut'},start+.08)
-    labels.forEach((label,i)=>{
-      const node=el(wrap,'',285,4+i*126,label)
-      Object.assign(node.style,{background:['#a7f1de','#fff','#ffd3ae'][i],color:'#23213c',padding:'20px 32px',fontSize:'35px',borderRadius:'18px'})
-      enter(node,start+.25+i*.17,-22,0)
-    })
-  }
-  // 左侧是演示提问和字幕，右侧来自真实面板。保持画面坐标，便于跟踪同一分支。
-  function caption(s,t,tag,line1,line2,detail){
-    const group=el(s,'',0,0)
-    el(group,'tag',68,181,tag)
-    const title=el(group,'head',64,250,line1+'\n'+line2)
-    title.style.fontSize='64px'
-    const text=el(group,'body',68,478,detail)
-    text.style.fontSize='31px'
-    if(t){
-      enter(group,t,0,23,.35)
-      enter(text,t+.12,0,14,.26)
+  function frame(t){
+    tl.time(t)
+    c.fillStyle=paper
+    c.fillRect(0,0,1920,1080)
+    c.imageSmoothingEnabled=true
+    c.imageSmoothingQuality='high'
+    const chatting=host&&t>=chat.start&&t<chat.exit
+    if(chatting&&t>=chat.start+.38){
+      host(c,t,cam,images.map)
+      if(t<chat.settled)return screen
+      drawPointer(c,t,pointer,cam.x+(pointer.x-397.5)*cam.s,cam.y+(pointer.y-384)*cam.s,cam.s,clicks)
+      return screen
     }
-    return group
+    if((t<5||t>=12.48||!host)&&t<19&&cam.x>1090){
+      const alpha=1-smooth((1325-cam.x)/235)
+      function caption(name,a=1,dy=0){
+        if(a*alpha<=0)return
+        c.globalAlpha=a*alpha
+        c.drawImage(images[name],0,dy,760,1080)
+        c.globalAlpha=1
+      }
+      caption('brand')
+      if(t<12.48){
+        caption('q1')
+        caption('a1')
+      }else{
+        const q=smooth((t-12.72)/.52)
+        caption('q2',q,16*(1-q))
+        const a=smooth((t-14.19)/.39)
+        caption('a2',a,14*(1-a))
+      }
+    }
+    c.save()
+    c.translate(cam.x-397.5*cam.s,cam.y-384*cam.s)
+    c.scale(cam.s,cam.s)
+    c.drawImage(shadow,-240,-240)
+    c.beginPath();c.roundRect(0,0,795,768,14)
+    c.strokeStyle='#0000001b';c.lineWidth=1.6;c.stroke()
+    c.clip()
+    panel(t)
+    c.restore()
+    if(chatting)host(c,t,cam,images.map)
+    const px=cam.x+(pointer.x-397.5)*cam.s,py=cam.y+(pointer.y-384)*cam.s
+    drawPointer(c,t,pointer,px,py,cam.s,clicks)
+    return screen
   }
-  const exit=(node,t)=>tl.to(node,{duration:.2,opacity:0,y:-22},t)
-  let s=scene(0,true)
-  const click=screen(s,0,762,41,648,[['coffee'],['price',5.67],['quiz',8.76],['card',10.07],['answer',11.67],['coffee',13.78],['added',15.62],['focus',16.89]])
-  const opening=el(s,'head',65,223,'聊了半小时，\n重点还得自己整理？')
-  opening.style.fontSize='68px'
-  const hook=el(s,'head',65,473,'左边聊，右边画。')
-  hook.style.color='#a7f1de'
-  enter(hook,.56)
-  const host=el(s,'body',68,593,'在 ChatGPT 桌面端右侧打开枝图。')
-  const qualifier=el(s,'foot',68,715,'需安装本机面板，客户端需支持本机命令和分屏')
-  enter(host,.68)
-  exit(qualifier,3.53);exit(opening,3.53);exit(hook,3.53);exit(host,3.53)
-  const note=caption(s,3.75,'用 AI 学市场营销','同一杯拿铁，','为什么贵了 4 元？','配图就在对应的知识点旁边。\n点一下就能放大。')
-  click('coffee',5.65)
-  exit(note,8.52)
-  const test=caption(s,8.75,'把 HTML 问答放进导图','还有 20 分钟发车，','你会选哪杯？','自己先想一遍，\n再点开卡片看理由。')
-  click('quiz',10.05)
-  click('card',11.65)
-  exit(test,13.52)
-  const follow=el(s,'',0,0)
-  el(follow,'tag',68,164,'再问一句')
-  const q=el(follow,'quote',68,233,'换成只剩 6 分钟呢？\n把两种情况放在一起。')
-  q.style.fontSize='37px'
-  enter(follow,13.75);enter(q,13.92)
-  enter(el(s,'head',65,470,'原图多了一条。'),15.62)
-  enter(el(s,'body',68,587,'讲到哪里，右边就跟到哪里。'),16.89)
-  s=scene(18.75)
-  enter(el(s,'tag',68,174,'客服、产品、开发一起看'),18.8)
-  enter(el(s,'head',65,249,'退款卡在哪一步？'),18.9)
-  const examples=[['flow','凭证没交齐，下一步找谁？','看审批流程'],['sequence','钱退了，买家收到通知了吗？','看消息顺序'],['architecture','该查订单系统，还是支付系统？','看系统之间的调用']]
-  examples.forEach(([,label,kind],i)=>{
-    const g=el(s,'',66,375)
-    el(g,'body',0,0,label)
-    const k=el(g,'head',0,79,kind)
-    k.style.cssText='color:#584cc9;font-size:48px;left:0;top:79px'
-    const at=19+i*1.56
-    enter(g,at,0,18,.28)
-    if(i<2)exit(g,at+1.36)
-  })
-  el(s,'foot',68,708,'流程图  /  时序图  /  架构图  /  泳道图  /  关系网络  /  时间轴')
-  screen(s,18.75,762,41,648,examples.map(([id],i)=>[id,i?19+i*1.56:0]))
-  s=scene(23.75,true)
-  caption(s,23.75,'分享给团队','同事要改图？','发过去就能接着改。','发一份 draw.io 文件，\n或把 JSON 交给另一个 AI。')
-  const download=screen(s,23.75,762,41,648,[['architecture'],['download',24.77]])
-  download('architecture',24.75)
-  download('download',26.92)
-  s=scene(27.5)
-  enter(el(s,'tag',68,191,'枝图  /  开源免费'),27.56)
-  const final=el(s,'head',65,257,'下次聊完，\n手里就有一张图。')
-  final.style.fontSize='72px'
-  enter(final,27.6)
-  enter(el(s,'body',68,514,'先试咖啡案例，双击就能看。'),27.76)
-  el(s,'foot',68,710,'github.com/yht-4403/open-mubu')
-  branches(s,27.5,['学一本书','讲清方案','梳理流程'])
-  await Promise.all(decodes)
-  await document.fonts.ready
-  window.frame=time=>{tl.time(time)}
+  return {frame,clicks,keys,messages:host?chat.messages:[]}
 }
+
+const arrow=new Path2D('M0 0L2 31L9.1 24.4L14.1 35.2Q15 37 17 36L20.4 34.5Q22 33.7 21.1 32L16 21.2L26.6 20.6Z')
+const clamp=n=>Math.max(0,Math.min(1,n))
+const smooth=x=>{const a=clamp(x);return a*a*(3-2*a)}
+
+function drawPointer(c,t,pointer,px,py,scale,clicks){
+  if(pointer.opacity){
+    c.save();c.translate(px,py)
+    const since=t-clicks.findLast(start=>start<=t)
+    if(since>=0&&since<.4){
+      const phase=since/.4
+      c.beginPath();c.arc(0,0,9+34*(1-(1-phase)**2),0,Math.PI*2)
+      c.globalAlpha=.45*(1-phase)
+      c.strokeStyle='white';c.lineWidth=5;c.stroke()
+      c.strokeStyle='#181918';c.lineWidth=2.5;c.stroke()
+    }
+    const distance=Math.min(...clicks.map(k=>Math.abs(t-k)))
+    const size=(.94+scale*.08)*(1-.16*(1-smooth(distance/.13)))
+    c.scale(size,size);c.rotate(-.105)
+    c.globalAlpha=pointer.opacity
+    c.lineJoin='round';c.lineWidth=4
+    c.shadowColor='#00000042';c.shadowBlur=6;c.shadowOffsetY=3
+    c.strokeStyle='white';c.stroke(arrow)
+    c.shadowColor='transparent';c.fillStyle='#171817';c.fill(arrow);c.restore()
+  }
+}
+module.exports.drawPointer=drawPointer

@@ -168,7 +168,7 @@ dialog::backdrop{background:#17171f36}
 #rail .icon{width:16px;height:16px;stroke-width:1.55}
 #rail .railTop,#rail .railSearch,#rail .railGroup,#rail .docRow,#railBottom,.finder,.searchTop{display:flex;align-items:center}
 #rail .railTop{height:3.43rem;flex:none;padding:0 var(--rail-pad);justify-content:space-between}
-#rail .avatar{width:19px;height:19px;flex:none;border-radius:50%}
+#rail .avatar{width:19px;height:19px;flex:none}
 #rail #spaceName{gap:6px}
 #spaceName span[data-icon],.finder span{display:flex}
 #rail #spaceName .icon{width:12px;height:12px}

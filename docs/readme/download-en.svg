@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="170" height="40" viewBox="0 0 170 40" role="img" aria-label="Download HTML">
-  <rect x=".5" y=".5" width="169" height="39" rx="9" fill="#5850cf" stroke="#867ff4"/>
+  <rect x=".5" y=".5" width="169" height="39" rx="20" fill="#20211f" stroke="#737471"/>
   <path d="M26 11v12m-5-5 5 5 5-5m-13 6v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <text x="97.5" y="25.5" font-family="Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="white">Download HTML</text>
 </svg>

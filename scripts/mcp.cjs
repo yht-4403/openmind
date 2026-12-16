@@ -43,14 +43,15 @@ function start({interactiveOnly=false}={}){
       state='waiting'
       uiAdvertised=app.advertised(params.capabilities)
       return ok({protocolVersion:supported.includes(params.protocolVersion)?params.protocolVersion:supported[0],
-        capabilities:{tools:{listChanged:false},prompts:{listChanged:false},resources:{listChanged:false,subscribe:false}},serverInfo:{name:'open-mubu',version}})
+        capabilities:{tools:{listChanged:false},prompts:{listChanged:false},resources:{listChanged:false,subscribe:false}},serverInfo:{name:'open-mubu',title:'openmind - 思维导图',version}})
     }
     if(state!=='ready')return fail(id,-32002,'尚未初始化。')
     if(method==='prompts/list')return ok({prompts:[{
-      name:'write_outline',description:'把材料写成枝图能直接读取的 Markdown 大纲，默认直述讲解。',
+      name:'write_outline',description:'把材料写成 openmind 能直接读取的 Markdown 大纲，默认直述讲解。',
       arguments:[{name:'style',description:'direct 直述讲解或 brief 精简提纲',required:false}]
-    }]})
+    },{name:'write_html',description:'为本机面板的一个节点生成可粘贴的 HTML 和独立样式。'}]})
     if(method==='prompts/get'){
+      if(params?.name==='write_html')return ok({messages:[{role:'user',content:{type:'text',text:writing.htmlPrompt}}]})
       if(params?.name!=='write_outline')return fail(id,-32602,'未知写作指令。')
       try{return ok({messages:[{role:'user',content:{type:'text',text:writing.prompt(params.arguments?.style)}}]})}
       catch(e){return fail(id,-32602,e.message)}

@@ -78,7 +78,7 @@ window.createDiagramView=function({embedded=false,onHeight,onProgress,onEdit,onS
     if(rendered.localName!=='svg')throw Error('关系图绘制失败。')
     doc=next;model=nextModel;svg=rendered
     $('diagramTitle').textContent=$('diagramTitle').title=model.title
-    document.title=model.title+' · 枝图'
+    document.title=model.title+' · openmind'
     $('kind').textContent=DiagramLayout.types[model.kind]
     if(first&&next.gallery&&onSwitch){
       $('kind').hidden=true

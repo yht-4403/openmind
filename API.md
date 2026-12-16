@@ -1,8 +1,8 @@
-# Open Mubu 0.8 接入说明
+# openmind 0.9 接入说明
 
 ## 选择入口
 
-- AI 对话使用 [jc-mindmap-latest](skills/jc-mindmap-latest/SKILL.md)。AI 先读正文，再将精简的大纲交给 Open Mubu。网页与命令行都不会自行调用模型。
+- AI 对话使用 [jc-mindmap-latest](skills/jc-mindmap-latest/SKILL.md)。AI 先读正文，再将精简的大纲交给 openmind。网页与命令行都不会自行调用模型。
 - 自动化脚本用 CLI，输入 Markdown 或 JSON，输出 PNG、SVG 或可编辑的 HTML。
 - Node.js 项目直接调用 SDK。连续出图可以复用同一个进程。
 - 支持本地 stdio 的 AI 客户端可以选用 MCP。可返回静态图或带交互界面的只读快照，不开放笔记路径和文件写入。
@@ -33,7 +33,7 @@ node skills/jc-mindmap-latest/scripts/draw.cjs < examples/旅行摄影.md
 ## 让 AI 生成大纲
 
 - 在离线编辑器中使用「粘贴大纲 → 让 AI 帮我写大纲」。面板目录里可用 `./zhitu prompt` 查看直述讲解指令，`./zhitu prompt brief` 查看精简提纲指令。
-- MCP 通过 `prompts/list` 提供 `write_outline`。向 `prompts/get` 传入 `{"name":"write_outline","arguments":{"style":"direct"}}`，可选 `direct` 和 `brief`。这些指令只供 AI 参考，渲染器按原文绘制。
+- MCP 通过 `prompts/list` 提供大纲指令 `write_outline` 和节点排版指令 `write_html`。后者无需参数，与 `./zhitu prompt html` 返回同一份指令，适用于本机面板。向 `prompts/get` 传入 `{"name":"write_outline","arguments":{"style":"direct"}}`，可选 `direct` 和 `brief`。这些指令只供 AI 参考，渲染器按原文绘制。
 - 默认先写主题，再写条件或区别。最末一级用一两句话解释操作结果或举例。已有文本和用户手改内容保留原样。
 
 ## CLI
@@ -46,7 +46,7 @@ node scripts/cli.cjs render examples/旅行摄影.md 逐步阅读.html --reading
 
 序号深度 `--number-depth` 取 0 到 17，0 关闭编号，默认在前三级为有多个同级项的节点编号。每组单项省略序号和占位。聚焦单个节点时保留它在原图里的序号。引导范围 `--guide` 支持 `branches`（一级主题和有子项的分支）、`nodes`（默认，每个节点）或 1 到 17（前几级）。SDK、交互 MCP 工具和面板建图使用 `numberDepth` 和 `guide`，静态 MCP 工具只用 `numberDepth`。已有面板在「阅读」中更改个人设置，内容更新时保留选择。
 
-从项目目录运行。使用本地 npm 安装包的项目可以通过 node_modules/.bin/open-mubu 调用同一入口。
+从项目目录运行。使用本地 npm 安装包的项目可以通过 `node_modules/.bin/openmind` 调用，原来的 `open-mubu` 命令仍可用。
 
 ```sh
 node scripts/cli.cjs render examples/旅行摄影.md 旅行.png --scale 2
@@ -134,7 +134,7 @@ codex mcp get open-mubu
 
 服务通过 stdio 支持 [MCP 工具调用](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)和界面资源读取。PNG 作为图像返回，SVG 作为文字返回。倍率支持 1、2、3，默认 2。大纲上限 131072 个字符，消息上限约 1 MB，原始输出上限 8 MB。不给客户端提供文件系统工具。无需打开网页或监听网络端口。
 
-### 聊天消息中的只读枝图
+### 聊天消息中的只读思维导图
 
 用同一个 stdio 服务调用 `show_mindmap`。参数是 `outline`、可选的 `mapId` 和 `reading`。每次调用返回一份独立的第 1 版快照，缺省生成图 ID。即使两次指定同一图 ID，旧消息也不会跟着更新。
 
@@ -146,7 +146,7 @@ codex mcp get open-mubu
 
 ## 本机会话面板
 
-首次使用可按[面板入门](PANEL.md)运行 `./zhitu coffee` 看配图和问答，命令默认只返回附件摘要。图 ID 为 `coffee`。另有 `./zhitu tutorial` 和 `./zhitu demo`，分别打开枝图入门和旅行摄影。标准版、轻量版和源码都可以从根目录运行 `./zhitu`。标准版使用包内独立的 Node.js，另两个版本复用本机 Node.js 20 或更新版本。源码中 `node scripts/cli.cjs panel` 也支持相同子命令。普通终端需要显式传入会话名，下面的例子假设 Codex 已设置对话环境变量。
+首次使用可按[面板入门](PANEL.md)运行 `./zhitu coffee` 看配图和问答，命令默认只返回附件摘要。图 ID 为 `coffee`。另有 `./zhitu tutorial` 和 `./zhitu demo`，分别打开 openmind 入门和旅行摄影。标准版、轻量版和源码都可以从根目录运行 `./zhitu`。标准版使用包内独立的 Node.js，另两个版本复用本机 Node.js 20 或更新版本。源码中 `node scripts/cli.cjs panel` 也支持相同子命令。普通终端需要显式传入会话名，下面的例子假设 Codex 已设置对话环境变量。
 
 在项目根目录执行。Codex 本机命令默认使用 `CODEX_HOME` 和 `CODEX_THREAD_ID` 区分账号和对话。普通终端可给每条命令加相同的 `--session demo`。示例在空会话内创建一张图并更新两次。
 
@@ -177,12 +177,13 @@ JSON
 - 通过 `status` 查看 `display.focus`、`display.inView`、`display.visible`、`display.template` 和绘制时间。新版面板的 `display.view` 为 `map` 或 `outline`，大纲编辑期间 `inView` 为假。面板未连接或回执过期时无法确认用户可见。讲解时先等对应版本和焦点进入视口。
 - 新图默认使用黑白配色和向右逻辑树。点击「布局」选择向右、向左、两侧或向下。黑白或暖纸配色与布局偏好随本图的阅读位置一起保存在本机。
 
-### 在任意节点添加图片与 HTML 卡片
+### 在任意节点添加图片与 HTML
 
-- 根主题、分支、末级主题、图内链接和跨图入口均可同时放一张图片和一张卡片。为已有节点提交 `{op: "image", id, image}`，或在 `add` 操作中提供 `image`。值为内嵌图片数据 URL，例如在本机用 `"data:image/png;base64," + fs.readFileSync(file, "base64")` 生成。仅限 PNG、JPEG 和静态 WebP，最长边 2048 像素，每张编码前最多 768 KB。每批请求最多 2 MB，同一会话的全部图合计最多 32 MB。外部地址和本机路径不能直接作为值。
+- 根主题、分支、末级主题、图内链接和跨图入口均可同时放一张图片和一段 HTML。为已有节点提交 `{op: "image", id, image}`，或在 `add` 操作中提供 `image`。值为内嵌图片数据 URL，例如在本机用 `"data:image/png;base64," + fs.readFileSync(file, "base64")` 生成。仅限 PNG、JPEG 和静态 WebP，最长边 2048 像素，每张编码前最多 768 KB。每批请求最多 2 MB，同一会话的全部图合计最多 32 MB。外部地址和本机路径不能直接作为值。
 - 传 `{op: "image", id, image: null}` 移除。用户通过面板保存或移除配图后会标记 `manualImage: true`。自动更新仍能修改未锁定的文字，不能替换该配图或移除所在分支。
-- 为已有主题提交 `{op: "html", id, html}`，或在 `add` 中提供 `html`。使用不超过 32 KB 的 UTF-8 源码，传 `null` 移除。用户编辑或清除卡片后有 `manualHtml: true` 保护。仅显示受支持的正文标签。原始 HTML 存在本机自动存档、备份和完整响应中。详见[操作示例](PANEL.md#看关联配图和自测)。
-- 面板在接收新版本时读取附件摘要，按需获取图片和卡片。终端命令 `get`、`demo`、`update` 和 `restore` 可加 `--compact`，响应中的 `imageKey` 和 `htmlKey` 替代大附件。该选项不改变存档。请用 `save` 备份完整数据。
+- 为已有主题提交 `{op: "html", id, html}`，或在 `add` 中提供 `html`。使用不超过 32 KB 的 UTF-8 源码，传 `null` 移除。用户编辑或清除 HTML 后有 `manualHtml: true` 保护。原始 HTML 存在本机自动存档、备份和完整响应中。
+- 支持正文片段和完整 HTML 文档中的正文、内嵌 `<style>`、行内样式、类名和 ID。独立沙箱只显示允许的标签，不执行脚本或加载外部资源。首个正文元素的 `data-height` 可建议高度，范围 160 至 720 像素，默认 410，按视口调整。详见[操作示例](PANEL.md#自定义节点-html)。
+- 面板在接收新版本时读取附件摘要，按需获取图片和 HTML。终端命令 `get`、`demo`、`update` 和 `restore` 可加 `--compact`，响应中的 `imageKey` 和 `htmlKey` 替代大附件。该选项不改变存档。请用 `save` 备份完整数据。
 - `status` 的 `usage.bytes` 和 `usage.limit` 分别为会话内容的已用字节与上限。编辑器使用二进制单位估算占用。上传图压缩到含编码不超过 128 KB，命令行传图需自行控制体积。
 
 ### 跨分支链接与备份

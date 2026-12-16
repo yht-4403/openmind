@@ -14,12 +14,25 @@ function bundle(text,style={}){
   return html
 }
 module.exports=bundle
-if(require.main===module){
+function standalone(doc){
+  const example=JSON.stringify(doc).replace(/</g,'\\u003c')
+  const script="document.body.classList.remove('embedded');window.createMindmapView().update("+example+")"
+  return require('../lib/viewer.cjs').html({embedded:true,script})
+}
+async function main(){
   const dist=path.join(__dirname,'../dist')
   fs.mkdirSync(dist,{recursive:true})
-  fs.writeFileSync(path.join(dist,'open-mubu.html'),bundle())
+  const editor=bundle()
+  for(const name of ['openmind.html','open-mubu.html'])fs.writeFileSync(path.join(dist,name),editor)
   // 可直接双击的只读样例。仅打包公开示例，不读取本机会话。
-  const example=JSON.stringify(require('../examples/coffee.cjs')()).replace(/</g,'\\u003c')
-  const script="document.body.classList.remove('embedded');window.createMindmapView().update("+example+")"
-  fs.writeFileSync(path.join(dist,'open-mubu-coffee.html'),require('../lib/viewer.cjs').html({embedded:true,script}))
+  const coffee=standalone(require('../examples/coffee.cjs')())
+  for(const name of ['openmind-coffee.html','open-mubu-coffee.html'])fs.writeFileSync(path.join(dist,name),coffee)
+  if(process.argv.includes('--bakery')){
+    const browser=await require('playwright-core').chromium.launch({channel:'chrome',headless:true})
+    try{
+      const bakery=await require('./promo-bakery.cjs').example(browser)
+      fs.writeFileSync(path.join(dist,'openmind-bakery.html'),standalone(bakery))
+    }finally{await browser.close()}
+  }
 }
+if(require.main===module)main().catch(err=>{console.error(err);process.exitCode=1})

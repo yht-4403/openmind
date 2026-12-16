@@ -99,14 +99,14 @@ async function run(){
    assert.equal(await copy.innerText('#topic'),'更名后')
    await copy.close()
    await p.click('#library')
-   await p.locator('#modal').getByRole('button',{name:'枝图入门',exact:true}).click()
+   await p.locator('#modal').getByRole('button',{name:'openmind 入门',exact:true}).click()
    for(const ext of ['png','svg','md','json']){
      await p.click('#export');await p.locator('#menu').waitFor()
      const [dl]=await Promise.all([p.waitForEvent('download'),p.locator('#menu button').nth(['png','svg','md','json'].indexOf(ext)).click()])
      console.log('已导出',ext);await dl.saveAs(path.join(out,'demo.'+ext))
    }
    await p.setInputFiles('#file',path.join(out,'demo.json'))
-   await p.waitForFunction(()=>document.title.startsWith('枝图入门'))
+   await p.waitForFunction(()=>document.title.startsWith('openmind 入门'))
    await p.click('#toggle')
    await p.click('#paste')
    await p.fill('#outline','# 错误\n# 第二个标题')

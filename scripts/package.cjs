@@ -8,7 +8,7 @@ const {parseArgs}=require('node:util')
 const {includeRuntime,targetName}=require('./runtime.cjs')
 const root=path.join(__dirname,'..')
 const panelFiles=[
-  'examples/coffee.cjs','examples/coffee.webp',
+  'examples/coffee.cjs','examples/coffee.webp','examples/bakery.html',
   'DIAGRAMS.md','lib/diagram.cjs','lib/diagram-page.cjs','src/diagram-layout.js','src/diagram-files.js','src/diagram-view.js','src/diagram.css',
   'vendor/dagre/dagre.min.js','vendor/dagre/dagre.min.js.LEGAL.txt','vendor/dagre/LICENSE','vendor/dagre/graphlib-LICENSE',
   ...['flow','architecture','network','sequence','timeline','swimlane'].map(name=>'examples/diagrams/'+name+'.json'),
@@ -22,14 +22,14 @@ const sourceFiles=[
   '.gitignore','package-lock.json','index.html',
   'skills/jc-mindmap-latest/SKILL.md','skills/jc-mindmap-latest/agents/openai.yaml','skills/jc-mindmap-latest/scripts/draw.cjs',
   ...['zh-TW','en','ja','ko'].map(lang=>'docs/'+lang+'/README.md'),
-  'docs/readme/brand-day.svg','docs/readme/brand-night.svg','docs/readme/play.svg',
+  'docs/readme/coffee-preview.webp','docs/readme/brand-day.svg','docs/readme/brand-night.svg','docs/readme/play.svg',
   ...['zh','tw','en','ja','ko'].flatMap(lang=>[
     'docs/readme/download-'+lang+'.svg',
     ...['day','night','small-day','small-night'].map(mode=>'docs/readme/map-'+lang+'-'+mode+'.svg')
   ]),
   'lib/graphics.cjs','lib/files.cjs',
   'scripts/cli.cjs','scripts/build.cjs','scripts/package.cjs','scripts/runtime.cjs',
-  'scripts/render.cjs','scripts/link.cjs','scripts/serve.cjs','scripts/readme-examples.cjs','scripts/readme-motion.cjs','scripts/promo-stage.js','scripts/promo-audio.cjs',
+  'scripts/render.cjs','scripts/link.cjs','scripts/serve.cjs','scripts/readme-examples.cjs','scripts/readme-motion.cjs','scripts/editor-motion.cjs','scripts/promo-stage.js','scripts/promo-chat.cjs','scripts/promo-bakery.cjs','scripts/promo-audio.cjs',
   'src/app.js','src/sidebar.js','src/scroll.js','src/folder.js','src/controls.js',
   'src/style.css','examples/preview.svg','examples/旅行摄影.md','examples/导图用法.md',
   'vendor/mind-elixir/LICENSE','vendor/mind-elixir/MindElixir.css','vendor/mind-elixir/MindElixir.iife.js',

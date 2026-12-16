@@ -5,30 +5,40 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../readme/brand-night.svg">
-    <img src="../readme/brand-day.svg" width="100%" alt="Open Mubu">
+    <img src="../readme/brand-day.svg" width="100%" alt="openmind">
   </picture>
 </p>
 
 <p align="center">
   <strong>AI와 대화하는 동안 옆에서 마인드맵이 완성됩니다.</strong><br>
-  커피 두 잔의 가격을 비교하고 카드에서 선택의 이유를 확인하세요.
+  빵집에서 쿠폰을 발행한 뒤 50상자를 더 팔았는데 이익은 100위안 줄었어요. AI와 대화하며 재구매까지 따져 보세요.
 </p>
 
 <p align="center">
   <a href="https://github.com/yht-4403/open-mubu/releases/latest/download/open-mubu.html"><img src="../readme/download-ko.svg" alt="오프라인 편집기 다운로드" height="40"></a>
-  &nbsp;
-  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu.mp4"><img src="../readme/play.svg" alt="사진과 HTML 퀴즈, 환불 흐름을 보여 주는 30초 영상" title="사진과 HTML 퀴즈, 환불 흐름을 보여 주는 30초 영상" height="40"></a>
+  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/openmind-marketing-15.mp4"><img src="../readme/play.svg" alt="30초 데모 영상 다운로드" height="40"></a>
 </p>
 
 <p align="center"><a href="../../GUIDE.md">사용법(중국어)</a> · <a href="../../API.md">API(중국어)</a> · <a href="https://github.com/yht-4403/open-mubu/releases">릴리스</a> · <a href="../../LICENSE">MIT</a></p>
 
 <p align="center">
-  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu.mp4"><img src="https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu.webp" alt="사진과 HTML 퀴즈, 환불 흐름을 보여 주는 30초 영상" width="100%"></a>
+  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/openmind-marketing-15.mp4"><img src="https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/openmind-marketing-15.webp" width="100%" alt="30초 데모 영상 다운로드"></a>
 </p>
 
-## [커피 가격 사례 체험하기](https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu-coffee.html)
+<p align="center"><a href="https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/openmind-marketing-15.mp4">30초 데모 영상 다운로드</a> · <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/openmind-bakery.html">영상 속 빵집 사례 체험하기</a></p>
 
-파일을 열고 커피 사진을 눌러 확대해 보세요. HTML 카드에서 답을 펼칠 수 있습니다. 예시는 중국어입니다. 로컬 명령과 분할 화면을 지원하는 데스크톱 앱에서는 AI에게 `./zhitu coffee`를 실행해 오른쪽에 열어 달라고 하세요. “출발까지 6분밖에 없다면? 같은 지도에 추가해 줘”라고 이어서 질문하세요. [환불 사례를 다룬 여섯 가지 도표](../../DIAGRAMS.md)는 draw.io에서도 편집할 수 있습니다.
+## [커피 가격 사례 체험하기](https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-coffee.html)
+
+파일을 열고 커피 사진을 눌러 확대해 보세요. HTML 퀴즈에서 답을 펼칠 수 있습니다. 예시는 중국어입니다. 로컬 명령과 분할 화면을 지원하는 데스크톱 앱에서는 AI에게 `./zhitu coffee`를 실행해 오른쪽에 열어 달라고 하세요. “출발까지 6분밖에 없다면? 같은 지도에 추가해 줘”라고 이어서 질문하세요. [환불 사례를 다룬 여섯 가지 도표](../../DIAGRAMS.md)는 draw.io에서도 편집할 수 있습니다.
+
+<details>
+<summary>커피 사례 미리 보기</summary>
+
+<p align="center">
+  <a href="https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-coffee.html"><img src="../readme/coffee-preview.webp" alt="커피 예제에서 이미지를 확대하고 HTML 퀴즈 풀기" width="100%"></a>
+</p>
+
+</details>
 
 ## 첫 마인드맵 열기
 
@@ -76,6 +86,10 @@
 
 권장 표준판에는 Node.js가 포함되어 있습니다. 운영 체제와 CPU에 맞는 파일을 선택하세요. 경량판 `open-mubu-panel.zip`에는 Node.js 20 이상이 필요합니다. 압축을 푼 폴더를 Codex에서 열고 `./zhitu coffee`를 실행하여 오른쪽에 표시해 달라고 요청하세요. ⌘ K 또는 Ctrl K로 접힌 주제도 검색할 수 있습니다. 专注를 눌러 한 가지에 집중하세요. 지도와 읽던 위치는 기기에 저장됩니다. 세션을 바꾸기 전에 백업하고 접근 토큰이 포함된 URL은 공유하지 마세요.
 
+## 주제마다 HTML 꾸미기
+
+로컬 패널에서 주제를 우클릭하고 ‘添加 HTML’을 선택하세요. 소스를 붙여 넣거나 [bakery.html](../../examples/bakery.html)을 끌어 놓고 ‘预览’으로 확인한 다음 ‘保存’을 누르세요. ‘复制 AI 指令’을 누르면 AI에 보낼 디자인 지침을 복사할 수 있습니다. 원하는 색과 배치를 따로 지정해도 됩니다. 주제당 인라인 CSS를 포함해 최대 32 KB까지 지원합니다. 스크립트와 외부 리소스는 차단됩니다.
+
 ## 로컬 환경 설정
 
 <details>
@@ -106,4 +120,4 @@ Skill을 설치하려면 `skills/jc-mindmap-latest` 폴더를 클라이언트의
 
 [문제 신고](https://github.com/yht-4403/open-mubu/issues) · [타사 소프트웨어](../../THIRD_PARTY.md) · [MIT 라이선스](../../LICENSE)
 
-Open Mubu는 幕布의 사용 방식에서 아이디어를 얻은 독립 오픈 소스 프로젝트입니다. 幕布의 공식 제품은 아닙니다.
+openmind는 幕布의 사용 방식에서 아이디어를 얻은 독립 오픈 소스 프로젝트입니다. 幕布의 공식 제품은 아닙니다.

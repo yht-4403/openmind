@@ -14,12 +14,12 @@ const uri='ui://jc-mindmap/view-'+digest+'.html'
 const mimeType='text/html;profile=mcp-app'
 const modes=['plain','numbered','guided']
 const resource={
-  name:'jc-mindmap',title:'枝图',uri,mimeType,
+  name:'jc-mindmap',title:'openmind - 思维导图',uri,mimeType,
   _meta:{ui:{csp:{connectDomains:[],resourceDomains:[]},prefersBorder:true}}
 }
 const tool={
-  name:'show_mindmap',title:'显示交互枝图',
-  description:require('../src/writing.js').guide+'从 Markdown 大纲生成独立的只读枝图。支持 MCP Apps 的宿主可直接展开、缩放和聚焦分支。未显示图形时可读取返回的大纲。每次调用创建新快照。',
+  name:'show_mindmap',title:'显示交互思维导图',
+  description:require('../src/writing.js').guide+'从 Markdown 大纲生成独立的只读思维导图。支持 MCP Apps 的宿主可直接展开、缩放和聚焦分支。未显示图形时可读取返回的大纲。每次调用创建新快照。',
   inputSchema:{type:'object',additionalProperties:false,required:['outline'],properties:{
     outline:{type:'string',minLength:1,maxLength:131072},
     mapId:{type:'string',pattern:'^[-a-zA-Z0-9_]{1,80}$'},

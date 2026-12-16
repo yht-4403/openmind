@@ -85,7 +85,7 @@
     })
     if(response.status===204)return null
     if(response.status===403||response.status===404)
-      throw Object.assign(Error('面板地址已失效，请从当前对话重新打开枝图。'),{expired:true})
+      throw Object.assign(Error('面板地址已失效，请从当前对话重新打开 openmind。'),{expired:true})
     const data=await response.json()
     if(!response.ok)throw Object.assign(Error(data.error),{code:data.code})
     return data
@@ -156,5 +156,5 @@
     }
   }
   if(/^[a-f0-9]{64}$/.test(token))watch()
-  else view.status('缺少访问凭证，请从当前对话重新打开枝图。')
+  else view.status('缺少访问凭证，请从当前对话重新打开 openmind。')
 })()

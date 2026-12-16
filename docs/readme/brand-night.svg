@@ -1,32 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="128" viewBox="0 0 880 128" role="img" aria-label="Open Mubu">
-  <defs>
-    <linearGradient id="iris" x2="0.88" y2="1"><stop stop-color="#8879ff"/><stop offset="1" stop-color="#4741c3"/></linearGradient>
-  </defs>
-  <g transform="translate(0 0)">
-    <path d="M0 64h38m16 0h145M104 64V30h64m-64 34v34h37M47 64V44H27m20 20v26H16" fill="none" stroke="#414468" stroke-width="2.5" stroke-linejoin="round"/>
-    <rect x="34" y="57" width="26" height="14" rx="5" fill="#414468"/>
-    <rect x="151" y="23" width="39" height="14" rx="5" fill="#7771d2"/>
-    <rect x="194" y="57" width="25" height="14" rx="5" fill="#5bd6b3"/>
-    <rect x="135" y="91" width="27" height="14" rx="5" fill="#414468"/>
-    <circle cx="25" cy="44" r="5" fill="#f9aa7a"/>
-    <circle cx="15" cy="90" r="4" fill="#414468"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="116" viewBox="0 0 880 116" role="img" aria-label="openmind">
+  <g transform="translate(285 26)" fill="#f4f4f2">
+    <path d="M2 27h11C27 27 24 5 43 5h17v10H44C33 15 35 27 26 32c9 5 7 17 18 17h16v10H43C24 59 27 37 13 37H2Z"/>
+    <rect x="38" y="27" width="22" height="10" rx="1"/>
+    <text x="79" y="49" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="51" font-weight="700" letter-spacing="-2.45">openmind</text>
   </g>
-  <g transform="translate(880 0) scale(-1 1)">
-    <path d="M0 64h38m16 0h145M104 64V30h64m-64 34v34h37M47 64V44H27m20 20v26H16" fill="none" stroke="#414468" stroke-width="2.5" stroke-linejoin="round"/>
-    <rect x="34" y="57" width="26" height="14" rx="5" fill="#414468"/>
-    <rect x="151" y="23" width="39" height="14" rx="5" fill="#5bd6b3"/>
-    <rect x="194" y="57" width="25" height="14" rx="5" fill="#7771d2"/>
-    <rect x="135" y="91" width="27" height="14" rx="5" fill="#f9aa7a"/>
-    <circle cx="25" cy="44" r="5" fill="#414468"/>
-    <circle cx="15" cy="90" r="4" fill="#7771d2"/>
-  </g>
-  <g transform="translate(260 27)">
-    <rect width="74" height="74" rx="20" fill="url(#iris)"/>
-    <path d="M22 37h31M36 37V19h16M36 37v18h16" stroke="white" fill="none" stroke-width="4.3" stroke-linejoin="round"/>
-    <rect x="11" y="29" width="17" height="16" rx="5" fill="white"/>
-    <rect x="46" y="13" width="17" height="12" rx="4" fill="#a0f1d8"/>
-    <rect x="46" y="31" width="17" height="12" rx="4" fill="white"/>
-    <rect x="46" y="49" width="17" height="12" rx="4" fill="#ffcc9d"/>
-  </g>
-  <text x="352" y="82" font-family="Inter,Arial,Helvetica,sans-serif" font-size="52" font-weight="750" letter-spacing="-2.3" fill="#f1f4ff">Open <tspan fill="#aca7ff">Mubu</tspan></text>
 </svg>

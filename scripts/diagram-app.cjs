@@ -6,7 +6,7 @@ const page=require('../lib/diagram-page.cjs').html(true)
 const digest=createHash('sha256').update(page).digest('hex').slice(0,16)
 const uri='ui://jc-mindmap/diagram-'+digest+'.html'
 const resource={
-  name:'zhitu-diagram',title:'枝图 · 关系图',uri,mimeType:'text/html;profile=mcp-app',
+  name:'zhitu-diagram',title:'openmind · 关系图',uri,mimeType:'text/html;profile=mcp-app',
   _meta:{ui:{csp:{connectDomains:[],resourceDomains:[]},prefersBorder:true}}
 }
 const tool={

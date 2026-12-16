@@ -1,6 +1,6 @@
 # 边聊边画，右边跟着更新
 
-用[咖啡定价案例](https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu-coffee.html)试试配图和 HTML 问答。下载后双击即可离线阅读。想把自己的问题加进图里，请按下面的步骤打开面板。
+用[咖啡定价案例](https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-coffee.html)试试配图和 HTML 问答。下载后双击即可离线阅读。想把自己的问题加进图里，请按下面的步骤打开面板。
 
 ## 选择安装包
 
@@ -8,9 +8,9 @@
 
 下载适合电脑的版本，解压到准备长期保留的目录。两个版本功能相同。安装包无需修改系统设置。
 
-- **Mac 标准版**　点苹果菜单里的「关于本机」。看到 Apple M 系列就选 [Apple 芯片](https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu-panel-standard-darwin-arm64.zip)，看到 Intel 就选 [Intel 芯片](https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu-panel-standard-darwin-x64.zip)。
-- **Linux 标准版**　按处理器选 [x64](https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu-panel-standard-linux-x64.zip) 或 [ARM64](https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu-panel-standard-linux-arm64.zip)。标准版自带独立 Node.js。
-- **[轻量版](https://github.com/yht-4403/open-mubu/releases/download/v0.8.0/open-mubu-panel.zip)**　电脑上已有 Node.js 20 或更新版本时选它。缺少运行环境时会提示换用标准版。
+- **Mac 标准版**　点苹果菜单里的「关于本机」。看到 Apple M 系列就选 [Apple 芯片](https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-panel-standard-darwin-arm64.zip)，看到 Intel 就选 [Intel 芯片](https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-panel-standard-darwin-x64.zip)。
+- **Linux 标准版**　按处理器选 [x64](https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-panel-standard-linux-x64.zip) 或 [ARM64](https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-panel-standard-linux-arm64.zip)。标准版自带独立 Node.js。
+- **[轻量版](https://github.com/yht-4403/open-mubu/releases/download/v0.9.0/open-mubu-panel.zip)**　电脑上已有 Node.js 20 或更新版本时选它。缺少运行环境时会提示换用标准版。
 
 面板暂不支持原生 Windows。两个版本都无需安装 npm 包或配置 API Key。用 AI 聊天仍需你自己的客户端和账号。
 
@@ -20,7 +20,7 @@
 
 > 读 PANEL.md，运行 `./zhitu coffee`，用返回的 url 在当前对话右侧打开。用这杯拿铁讲讲顾客为什么多付钱。保留我的修改。
 
-点咖啡配图放大，再点空白处收起。点「看卡片」，展开自己的选择。接着问「只剩 6 分钟就要发车，又该怎么选？把两种情况画在一起」。你会看到同一张图增加一条分支。面板地址只供自己使用。
+点咖啡配图放大，再点空白处收起。点「你会多付 4 元吗？」下面的按钮，展开自己的选择。接着问「只剩 6 分钟就要发车，又该怎么选？把两种情况画在一起」。你会看到同一张图增加一条分支。面板地址只供自己使用。
 
 如果客户端没有提供对话 ID，请让 AI 为这次对话取一个单独的会话名，所有命令沿用同一个 `--session`。例如 `./zhitu coffee --session latte-01`。不要在不同对话中共用该名字。
 
@@ -47,15 +47,26 @@
 ## 看关联、配图和自测
 
 - **跨分支跳转**　同图引用的标题前有小箭头。把鼠标移上去或用 Tab 选中它，两端都在画面内时会看到虚线和目标描边。目标在屏幕外或已折叠时，会出现位置提示。移开鼠标或按 Esc 收起提示。点击才跳转，点「返回」回到原处。单独的章节图需点击进入。
-- **给节点加附件**　根主题、各级分支、末级节点、跨章链接和章节入口都能同时放一张图片和一张 HTML 卡片。双击普通主题，或在任意节点上按右键。键盘选中标题后按 F2 也能编辑。单击链接仍然跳转。
+- **给节点加附件**　根主题、各级分支、末级节点、跨章链接和章节入口都能同时放一张图片和一段 HTML。双击普通主题，或在任意节点上按右键。键盘选中标题后按 F2 也能编辑。单击链接仍然跳转。
 - **图片**　点「添加图片」，也可以粘贴图片或把图片拖到主题上。检查预览后点「保存」。单击缩略图放大，点击图外空白或按 Esc 收起。再次编辑可更换或移除。支持 16 MB 以内的 PNG、JPEG 和 WebP。浏览器在本机压缩成静态图，最长边不超过 1600 像素，含编码的图片占用最多 128 KB。
-- **HTML 卡片**　展开「HTML 卡片」，可粘贴 HTML 正文、选择或拖入 UTF-8 的 .html 文件。先预览，再保存。点击主题下的「看卡片」，可展开问答。点卡片外的空白关闭。每张源文件最多 32 KB。显示标题、段落、列表、强调、代码、进度条和折叠问答。预览会过滤脚本、外链、图片和自定义样式。完整源码随导图保存，分享备份前请检查源码里的隐藏信息。
-- **容量**　同一会话的所有图与附件合计最多 32 MB。编辑时可查看估算用量。图片接近视口才读取，卡片在打开或编辑时才读取。相同内容会复用缓存，独立节点的附件在存档中分别占用空间。备份包括所有图片和 HTML 源码。请另存图片原件。添加和修改附件需要本机面板。
+- **HTML**　点主题下的「HTML」打开。点外侧空白、右上角的关闭按钮或按 Esc 返回导图。老版本中保存的问答可以继续打开。
+- **容量**　同一会话的所有图与附件合计最多 32 MB。编辑时可查看估算用量。图片接近视口才读取，HTML 在打开或编辑时才读取。相同内容会复用缓存，独立节点的附件在存档中分别占用空间。备份包括所有图片和 HTML 源码。请另存图片原件。添加和修改附件需要本机面板。
 
-可以把下面的问答粘贴到「HTML 卡片」中试用。
+## 自定义节点 HTML
+
+标准版和轻量版都支持自定义 HTML。
+
+- 右键点主题，选「添加 HTML」。已有内容时，源码会直接出现。粘贴源码、点「选择文件」或把 UTF-8 文件拖到主题上都可以。试试示例目录里的 [bakery.html](examples/bakery.html)。
+- 点「复制 AI 指令」，把复制的内容和材料发给 AI，粘贴它返回的 HTML。指令只包含排版要求。你可以指定颜色、布局、字体和要保留的原文。
+- 点「预览」后，关闭预览，点「保存」。想删除时点「移除」再保存。手动修改或移除后，自动更新会保留你的选择。
+- 每个节点可存 32 KB 源码。可以使用正文标签、`<style>`、行内样式、CSS 布局与动画。默认窗口宽 530 像素，窄屏会缩小。右上角给关闭按钮留出空间。可以在第一个正文元素上用 `data-height="304"` 建议高度，单位是像素。较长的内容在窗口里滚动。
+- 脚本、外链、嵌套页面、SVG 和图片标签不会在这里运行或加载。需要配图时用节点的「添加图片」。备份保留原始源码，分享前请检查注释和未显示的内容。
+
+下面这段练习可以直接粘贴。需要自测时才把答案收起来。
 
 ```html
-<h2>这次有多少人加价？</h2>
+<style>progress { accent-color: #245b48; }</style>
+<h2 data-height="260">这次有多少人加价？</h2>
 <progress value="3" max="100"></progress>
 <details>
   <summary>展开答案</summary>
@@ -120,7 +131,7 @@ JSON
 ./zhitu restore travel.omubu.json --session review
 ```
 
-备份包含全部节点、折叠分支里的文字、配图、卡片源码、手改标记、跨分支链接、能从这张图进入的章节图和版本。临时访问凭证、当前缩放和浏览位置不进备份。恢复会得到新地址。文件已存在时请换个文件名。同一会话已经有同名图时请换个会话。备份是明文，请妥善保管。
+备份包含全部节点、折叠分支里的文字、配图、HTML 源码、手改标记、跨分支链接、能从这张图进入的章节图和版本。临时访问凭证、当前缩放和浏览位置不进备份。恢复会得到新地址。文件已存在时请换个文件名。同一会话已经有同名图时请换个会话。备份是明文，请妥善保管。
 
 确认图都已保存后，运行 `./zhitu stop --session demo` 停掉示例会话。用同样方法停止 `review`。停止服务后本机存档仍保留。存档为明文，默认位于用户主目录下的 `.open-mubu/sessions/`，按账号目录和会话隔离。用 `status` 查看本会话的 `storage` 路径。卸载时先备份、停止服务，再移除解压目录。只在确认不再需要该会话的数据时移除对应的存档目录。
 
@@ -130,7 +141,8 @@ JSON
 - 优先通过标准输入传 JSON。新图使用 `{"mapId":"study","baseVersion":0,"outline":"# 阅读计划\n## 第一章\n- 案例"}`。已有图先 `./zhitu get study --compact`，确认版本、ID 和手改标记。
 - 如有 `open_in_codex`，首次用返回的完整 url 在当前对话右侧打开一次。若返回 queued，等当前对话显示。后续用 `status study` 核对版本、等待连接数和最近的绘制回执。回执可能过期，不要据此推断用户正在阅读。没有面板工具时给用户本机地址。
 - 更新带原图 ID 和最新 `baseVersion`。用 `ops` 数组提交 `rename`、`add`、`image`、`html`、`move` 或 `remove`。改字需要 id 和 topic，新增需要 parentId 和 topic，可指定 id、index 和 expanded。移动需要 id、parentId 和可选的 index，删除需要 id。index 从 0 开始，省略时追加。每批成功后版本加一。冲突时重新读取，禁止整篇覆盖。
-- 配图操作传 `op: "image"`、节点 `id` 和 `image`。图片使用内嵌的 PNG、JPEG 或静态 WebP 数据 URL，每张最多 768 KB、最长边 2048 像素。传 `null` 移除。卡片传 `op: "html"`、节点 `id` 和 `html`，内容为 HTML 字符串，传 `null` 移除。保留标有 `manualImage` 和 `manualHtml` 的手动修改。`get` 和 `update` 可加 `--compact` 只返回附件摘要。请勿将图片数据或含凭证的地址粘贴到聊天中。
+- 为节点生成 HTML 前，运行 `./zhitu prompt html` 读取排版建议。按用户指定的内容和样式写，默认先给结论，用图形和直接标注解释。普通说明直接展开，避免重复标题、分割线和逐条折叠。按本节的更新格式写入 HTML，不把源码放进主题文字。
+- 配图操作传 `op: "image"`、节点 `id` 和 `image`。图片使用内嵌的 PNG、JPEG 或静态 WebP 数据 URL，每张最多 768 KB、最长边 2048 像素。传 `null` 移除。节点 HTML 传 `op: "html"`、节点 `id` 和 `html`，内容为 HTML 字符串，传 `null` 移除。保留标有 `manualImage` 和 `manualHtml` 的手动修改。`get` 和 `update` 可加 `--compact` 只返回附件摘要。请勿将图片数据或含凭证的地址粘贴到聊天中。
 - 讲解已有节点时运行 `./zhitu focus 节点ID 图ID`。边画边讲时，在 `update` 的最外层传 `focusId`，可同时传 `scopeId` 限定章节。每次只聚焦一处。用 `status` 核对 `display` 中的版本、焦点以及 `visible` 和 `inView`，等焦点进入视口后继续。不要连续推送未讲到的节点。
 - 新增章节可设 `expanded: false`，新增跳转叶子可设 `targetId` 指向图内已有主题。目标和链接允许在同一批创建。单图最多 500 个节点、18 层，每项 240 个字符。大型课程可另建章节图。
 - 停止前先确认需要的备份已经保存。保存示例为 `./zhitu save study-v3.omubu.json study`。将示例版本换成实际版本。面板备份不包含聊天记录、原书或课程进度。

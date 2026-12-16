@@ -47,9 +47,11 @@ test('轻量包无需安装依赖，可启动、复用、保存和恢复，保�
     assert.equal(same.url,coffee.url)
     assert.equal(same.tree.children[1].children[0].topic,'我的选择')
     const intro=call('tutorial')
-    assert.equal(intro.tree.topic,'枝图入门')
+    assert.equal(intro.tree.topic,'openmind 入门')
     assert.equal(call('tutorial').url,intro.url)
     assert.match(run(['scripts/panel.cjs','prompt','brief']),/精简提纲/)
+    assert.equal(run(['scripts/panel.cjs','prompt','html']),require('../src/writing.js').htmlPrompt)
+    assert.match(fs.readFileSync(path.join(dir,'examples/bakery.html'),'utf8'),/少赚 100 元/)
     const demo=call('demo')
     const next=cli(['update'],{mapId:'demo',baseVersion:1,ops:[
       {op:'add',id:'ref',parentId:'j2',topic:'看选片',targetId:'j8'}
