@@ -47,7 +47,7 @@ npm run pack:source
 
 - `node scripts/readme-motion.cjs --alipay --desktop "截图路径" --render` 生成支付宝分次退款演示。用无头浏览器在模拟订单里点击六张子图，再将第二次退款结果写入同一条时间轴。
 
-首页直接展示发布附件中的两张 WebP 动图。MP4 原片、截图和本机会话信息留在本机。不要把大文件提交到 Git。
+首页只展示支付宝分次退款案例。动图和体验文件分别使用发布附件中的 `openmind-alipay-refund.webp` 和 `openmind-alipay-refund.html`。MP4 原片、截图和本机会话信息留在本机。不要把大文件提交到 Git。
 
 ## README 多语言与示例图
 

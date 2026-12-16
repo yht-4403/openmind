@@ -10,11 +10,14 @@ for(const [index,file] of pages.entries())test(file+' 的语言导航、链接�
   const local=targets.filter(s=>!/^https?:/.test(s)).map(s=>path.join(path.dirname(file),s.split("#")[0]))
   for(const target of local)assert.ok(fs.statSync(target).isFile(),target)
   for(const page of pages)if(page!==file)assert.ok(local.includes(page),page)
-  const assets='https://github.com/yht-4403/open-mubu/releases/download/v'+require('../package.json').version+'/'
-  for(const name of ['openmind-bakery.html','openmind-marketing-15.webp','openmind-alipay-refund.html','openmind-alipay-refund.webp'])assert.ok(targets.includes(assets+name),name)
-  assert.doesNotMatch(md,/\.mp4|\[!\[|<details/i)
-  assert.equal((md.match(/<img src="https:\/\/[^"]+\.webp"/g)||[]).length,2)
-  assert.match(md,/^> .*https:\/\/github\.com\/yht-4403\/open-mubu/m)
+  const repo='https://github.com/yht-4403/open-mubu'
+  const demo=repo+'/releases/download/v'+require('../package.json').version+'/openmind-alipay-refund'
+  assert.deepEqual(targets.filter(t=>t.startsWith('https:')),[demo+'.webp',demo+'.html'])
+  assert.ok(md.includes('<img src="'+demo+'.webp"'))
+  assert.doesNotMatch(md,/\.mp4|\[!\[|<details|openmind-(marketing|bakery)/i)
+  assert.equal((md.match(/^- \*\*.+?\*\* · /gm)||[]).length,5)
+  assert.deepEqual(md.split('\n').filter(line=>line.startsWith('>')&&line.includes(repo)),['> <'+repo+'>'])
+  assert.ok(!local.some(t=>['PANEL.md','GUIDE.md','DIAGRAMS.md','LICENSE'].includes(t)))
   const lang=['zh','en','ja','ko','tw'][index]
   const maps=['day','night','small-day','small-night'].map(mode=>'docs/readme/map-'+lang+'-'+mode+'.svg')
   const sample=require('../examples/tutorials.json')[lang]
