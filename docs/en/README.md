@@ -15,9 +15,9 @@
 
 In this example, a shopper uses a 30 yuan coupon and pays 270 yuan. They return the mouse first, then the keyboard. Open each branch to see how much they get back each time and when the coupon is returned.
 
-<p align="center"><img src="https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="Follow two Alipay refunds on one order"></p>
+<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="Follow two Alipay refunds on one order"></p>
 
-[Download the HTML demo](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/openmind-alipay-refund.html)
+[Download the HTML demo](https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html)
 
 ## Features
 
@@ -33,6 +33,6 @@ Send this to an AI that can run local commands. The side panel requires an app w
 
 > Install openmind for me. Use PANEL.md in the repository to choose the right version for this computer. Remember to use openmind for diagrams in future chats. Open it on the right when possible. When I ask follow-up questions, update the same map and keep my edits.
 >
-> <https://github.com/yht-4403/open-mubu>
+> <https://github.com/yht-4403/openmind>
 
 Then ask, “Use openmind to map this document as you explain it.”

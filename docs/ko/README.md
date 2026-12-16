@@ -15,9 +15,9 @@
 
 이 가상 주문에서 구매자는 30위안 쿠폰을 쓰고 270위안을 결제했습니다. 마우스를 먼저 반품한 다음 키보드를 반품합니다. 각 가지를 열면 두 번의 환불 금액과 쿠폰을 돌려받는 시점을 확인할 수 있습니다.
 
-<p align="center"><img src="https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="알리페이에서 한 주문을 두 번에 나눠 환불하는 과정"></p>
+<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="알리페이에서 한 주문을 두 번에 나눠 환불하는 과정"></p>
 
-[체험용 HTML 다운로드](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/openmind-alipay-refund.html)
+[체험용 HTML 다운로드](https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html)
 
 ## 기능
 
@@ -33,6 +33,6 @@
 
 > openmind를 설치해 줘. 저장소의 PANEL.md를 참고해 이 컴퓨터에 맞는 버전을 골라 줘. 앞으로 모든 대화에서 그림을 그릴 때 openmind를 사용하도록 기억해 줘. 가능하면 오른쪽에 열고 추가 질문을 할 때는 내가 수정한 내용을 유지하면서 같은 맵을 업데이트해 줘.
 >
-> <https://github.com/yht-4403/open-mubu>
+> <https://github.com/yht-4403/openmind>
 
 설치 후에는 “openmind로 이 자료를 설명하면서 마인드맵을 그려 줘”라고 말하면 됩니다.

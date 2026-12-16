@@ -15,9 +15,9 @@
 
 この架空の注文では、購入者は 30 元分のクーポンを使い、270 元を支払いました。マウス、キーボードの順に返品します。各枝を開くと、返金額とクーポンが戻るタイミングがわかります。
 
-<p align="center"><img src="https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="Alipay で 1 件の注文を 2 回に分けて返金する流れ"></p>
+<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="Alipay で 1 件の注文を 2 回に分けて返金する流れ"></p>
 
-[体験版 HTML をダウンロード](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/openmind-alipay-refund.html)
+[体験版 HTML をダウンロード](https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html)
 
 ## 機能
 
@@ -33,6 +33,6 @@
 
 > openmind をインストールしてください。リポジトリの PANEL.md を参照してこのパソコンに合う版を選んでください。今後の会話でも作図には openmind を使うことを覚えておいてください。可能なら右側で開き、追加の質問には私の編集を残して同じ図を更新してください。
 >
-> <https://github.com/yht-4403/open-mubu>
+> <https://github.com/yht-4403/openmind>
 
 インストール後は「openmind でこの資料を図にしながら説明して」と頼めます。

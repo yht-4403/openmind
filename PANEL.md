@@ -1,6 +1,6 @@
 # 边聊边画，右边跟着更新
 
-用[咖啡定价案例](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/open-mubu-coffee.html)试试配图和 HTML 问答。下载后双击即可离线阅读。想把自己的问题加进图里，请按下面的步骤打开面板。
+用[咖啡定价案例](https://github.com/yht-4403/openmind/releases/download/v0.10.0/open-mubu-coffee.html)试试配图和 HTML 问答。下载后双击即可离线阅读。想把自己的问题加进图里，请按下面的步骤打开面板。
 
 ## 选择安装包
 
@@ -8,9 +8,9 @@
 
 下载适合电脑的版本，解压到准备长期保留的目录。两个版本功能相同。安装包无需修改系统设置。
 
-- **Mac 标准版**　点苹果菜单里的「关于本机」。看到 Apple M 系列就选 [Apple 芯片](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/open-mubu-panel-standard-darwin-arm64.zip)，看到 Intel 就选 [Intel 芯片](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/open-mubu-panel-standard-darwin-x64.zip)。
-- **Linux 标准版**　按处理器选 [x64](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/open-mubu-panel-standard-linux-x64.zip) 或 [ARM64](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/open-mubu-panel-standard-linux-arm64.zip)。标准版自带独立 Node.js。
-- **[轻量版](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/open-mubu-panel.zip)**　电脑上已有 Node.js 20 或更新版本时选它。缺少运行环境时会提示换用标准版。
+- **Mac 标准版**　点苹果菜单里的「关于本机」。看到 Apple M 系列就选 [Apple 芯片](https://github.com/yht-4403/openmind/releases/download/v0.10.0/open-mubu-panel-standard-darwin-arm64.zip)，看到 Intel 就选 [Intel 芯片](https://github.com/yht-4403/openmind/releases/download/v0.10.0/open-mubu-panel-standard-darwin-x64.zip)。
+- **Linux 标准版**　按处理器选 [x64](https://github.com/yht-4403/openmind/releases/download/v0.10.0/open-mubu-panel-standard-linux-x64.zip) 或 [ARM64](https://github.com/yht-4403/openmind/releases/download/v0.10.0/open-mubu-panel-standard-linux-arm64.zip)。标准版自带独立 Node.js。
+- **[轻量版](https://github.com/yht-4403/openmind/releases/download/v0.10.0/open-mubu-panel.zip)**　电脑上已有 Node.js 20 或更新版本时选它。缺少运行环境时会提示换用标准版。
 
 面板暂不支持原生 Windows。两个版本都无需安装 npm 包或配置 API Key。用 AI 聊天仍需你自己的客户端和账号。
 

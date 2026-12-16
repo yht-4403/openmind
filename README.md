@@ -15,9 +15,9 @@
 
 在这笔模拟订单里，买家用了一张 30 元券，实付 270 元。先退鼠标，再退键盘。点开分支，看看两次各退多少钱，优惠券什么时候退回。
 
-<p align="center"><img src="https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="用一张思维导图讲清支付宝分次退款"></p>
+<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="用一张思维导图讲清支付宝分次退款"></p>
 
-[下载体验 HTML](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/openmind-alipay-refund.html)
+[下载体验 HTML](https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html)
 
 ## 功能
 
@@ -33,6 +33,6 @@
 
 > 帮我安装 openmind。请按仓库里的 PANEL.md 选择适合这台电脑的版本。请记住，以后每次对话需要画图时，都用 openmind，优先在右侧打开。我继续追问时，请更新同一张图，保留我的修改。
 >
-> <https://github.com/yht-4403/open-mubu>
+> <https://github.com/yht-4403/openmind>
 
 装好后直接说「用 openmind 帮我梳理这份材料，边讲边画」。

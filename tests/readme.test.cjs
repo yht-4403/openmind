@@ -10,7 +10,7 @@ for(const [index,file] of pages.entries())test(file+' 的语言导航、链接�
   const local=targets.filter(s=>!/^https?:/.test(s)).map(s=>path.join(path.dirname(file),s.split("#")[0]))
   for(const target of local)assert.ok(fs.statSync(target).isFile(),target)
   for(const page of pages)if(page!==file)assert.ok(local.includes(page),page)
-  const repo='https://github.com/yht-4403/open-mubu'
+  const repo='https://github.com/yht-4403/openmind'
   const demo=repo+'/releases/download/v'+require('../package.json').version+'/openmind-alipay-refund'
   assert.deepEqual(targets.filter(t=>t.startsWith('https:')),[demo+'.webp',demo+'.html'])
   assert.ok(md.includes('<img src="'+demo+'.webp"'))

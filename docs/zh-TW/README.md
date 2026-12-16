@@ -15,9 +15,9 @@
 
 在這筆模擬訂單中，買家用了 30 元折價券，實付 270 元。先退滑鼠，再退鍵盤。點開分支，看看兩次各退多少錢，折價券何時退回。
 
-<p align="center"><img src="https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="用一張心智圖看懂支付寶分次退款"></p>
+<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="用一張心智圖看懂支付寶分次退款"></p>
 
-[下載體驗 HTML](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/openmind-alipay-refund.html)
+[下載體驗 HTML](https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html)
 
 ## 功能
 
@@ -33,6 +33,6 @@
 
 > 幫我安裝 openmind。請依照儲存庫裡的 PANEL.md 選擇適合這台電腦的版本。請記住，往後每次對話需要畫圖時，都用 openmind，優先在右側開啟。我繼續追問時，請更新同一張圖，保留我的修改。
 >
-> <https://github.com/yht-4403/open-mubu>
+> <https://github.com/yht-4403/openmind>
 
 安裝後直接說「用 openmind 幫我整理這份資料，邊講邊畫」。

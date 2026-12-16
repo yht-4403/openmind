@@ -51,8 +51,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yht-4403/open-mubu.git"
+    "url": "git+https://github.com/yht-4403/openmind.git"
   },
-  "homepage": "https://github.com/yht-4403/open-mubu#readme",
+  "homepage": "https://github.com/yht-4403/openmind#readme",
   "license": "MIT"
 }

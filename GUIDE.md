@@ -2,21 +2,21 @@
 
 ## 选一种方式开始
 
-- **想直接看效果**　[下载咖啡案例](https://github.com/yht-4403/open-mubu/releases/download/v0.10.0/open-mubu-coffee.html)，双击打开，点配图放大，点第二个分支下方的按钮展开答案。
+- **想直接看效果**　[下载咖啡案例](https://github.com/yht-4403/openmind/releases/download/v0.10.0/open-mubu-coffee.html)，双击打开，点配图放大，点第二个分支下方的按钮展开答案。
 - **想和 AI 边聊边改**　[安装右侧面板](PANEL.md)，在解压后的目录让 AI 运行 `./zhitu coffee`。再问「如果只剩 6 分钟就要发车呢？请把新的选择加在原图上」。
 - **想自己画**　用下面的离线编辑器。打开「openmind 入门」，点「思维导图」看成图，点「大纲笔记」改内容。
 
 ## 打开离线编辑器
 
-[下载离线 HTML](https://github.com/yht-4403/open-mubu/releases/latest/download/open-mubu.html)，双击打开即可编辑示例。点击「粘贴大纲」可以导入自己的内容。点右侧「设置」选择序号和引导范围，按 ↑ 或 ↓ 逐个看分支。
+[下载离线 HTML](https://github.com/yht-4403/openmind/releases/latest/download/open-mubu.html)，双击打开即可编辑示例。点击「粘贴大纲」可以导入自己的内容。点右侧「设置」选择序号和引导范围，按 ↑ 或 ↓ 逐个看分支。
 
 ## 连接本机笔记文件夹
 
 需要连接本机 Markdown 文件夹或通过脚本出图时，请安装 Node.js 20 或更高版本，在终端执行以下命令。
 
 ```sh
-git clone https://github.com/yht-4403/open-mubu.git
-cd open-mubu
+git clone https://github.com/yht-4403/openmind.git
+cd openmind
 npm ci --ignore-scripts
 npm start
 ```
