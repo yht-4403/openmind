@@ -4,16 +4,16 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../readme/brand-night.svg">
-    <img src="../readme/brand-day.svg" width="100%" alt="openmind">
+    <source media="(prefers-color-scheme: dark)" srcset="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-night-8f94cb61cc94.svg">
+    <img src="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-day-1ce6b4363400.svg" width="100%" alt="openmind">
   </picture>
 </p>
 
 <p align="center"><strong>和 AI 邊聊邊畫心智圖</strong></p>
 
-<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="展開範例訂單的兩次退款與退券時間"></p>
+<p align="center"><a href="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-alipay-refund-d745f1d8f935.mp4"><img src="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-alipay-refund-preview-d6597db01783.webp" width="100%" alt="展開範例訂單的兩次退款與退券時間"></a></p>
 
-<p align="center"><a href="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html">下載互動心智圖（HTML）</a></p>
+<p align="center"><a href="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-alipay-refund-d745f1d8f935.mp4">觀看 30 秒示範</a> · <a href="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html">下載互動心智圖（HTML）</a></p>
 
 ## 功能
 

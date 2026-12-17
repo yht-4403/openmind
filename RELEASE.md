@@ -47,10 +47,10 @@ npm run pack:source
 
 - `node scripts/readme-motion.cjs --alipay --desktop "截图路径" --render` 生成支付宝分次退款演示。用无头浏览器在模拟订单里点击六张子图，再将第二次退款结果写入同一条时间轴。
 
-首页只展示支付宝分次退款案例。动图和体验文件分别使用发布附件中的 `openmind-alipay-refund.webp` 和 `openmind-alipay-refund.html`。MP4 原片、截图和本机会话信息留在本机。不要把大文件提交到 Git。
+五种语言的 README 共用 `https://assets.onlybuiltcounts.cn/jc/github/openmind/` 下的深浅色标志、退款演示预览动图和完整 MP4。动图的文件名带有 `-preview`，点击预览播放完整视频。文件名在扩展名前加短横线和文件 SHA-256 的前 12 位。先确认新地址能匿名加载，再统一更新链接。保留旧地址供历史版本使用。互动导图 HTML 继续使用对应版本的 GitHub Release 附件。不要把视频母版、截图或会话资料提交到 Git。
 
 ## README 多语言与示例图
 
 根目录 README.md 使用简体中文。繁体中文、英文、日文和韩文分别在 docs/zh-TW、docs/en、docs/ja 和 docs/ko。涉及界面路径、安装和隐私的更改需同步到各语言版。
 
-多语言入门大纲保存在 `examples/tutorials.json`。修改示例后执行 `npm run build` 和 `node scripts/readme-examples.cjs`，重新生成各版插图。发布前运行 `npm test`，确认本地链接、示例和插图一致。更换演示时检查各版指向的 Release 附件。
+多语言入门大纲保存在 `examples/tutorials.json`。修改示例后执行 `npm run build` 和 `node scripts/readme-examples.cjs`，重新生成各版插图。发布前运行 `npm test`，确认本地链接、示例和插图一致。更换演示时检查各语言首页的图片和互动导图下载链接。

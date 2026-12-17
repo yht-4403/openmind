@@ -4,16 +4,16 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../readme/brand-night.svg">
-    <img src="../readme/brand-day.svg" width="100%" alt="openmind">
+    <source media="(prefers-color-scheme: dark)" srcset="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-night-8f94cb61cc94.svg">
+    <img src="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-day-1ce6b4363400.svg" width="100%" alt="openmind">
   </picture>
 </p>
 
 <p align="center"><strong>AI와 대화하며 마인드맵 만들기</strong></p>
 
-<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="예시 주문의 두 차례 환불 과정을 보여 주는 마인드맵"></p>
+<p align="center"><a href="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-alipay-refund-d745f1d8f935.mp4"><img src="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-alipay-refund-preview-d6597db01783.webp" width="100%" alt="예시 주문의 두 차례 환불 과정을 보여 주는 마인드맵"></a></p>
 
-<p align="center"><a href="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html">인터랙티브 마인드맵 다운로드 (HTML)</a></p>
+<p align="center"><a href="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-alipay-refund-d745f1d8f935.mp4">30초 데모 보기</a> · <a href="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html">인터랙티브 마인드맵 다운로드 (HTML)</a></p>
 
 ## 기능
 

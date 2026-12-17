@@ -2,6 +2,13 @@ const test=require('node:test')
 const assert=require('node:assert/strict')
 const fs=require('node:fs'),path=require('node:path')
 const {parse}=require('../src/outline.js')
+const {createHash}=require('node:crypto')
+const assets='https://assets.onlybuiltcounts.cn/jc/github/openmind/'
+const brand=mode=>{
+  const src=fs.readFileSync('docs/readme/brand-'+mode+'.svg')
+  const hash=createHash('sha256').update(src).digest('hex').slice(0,12)
+  return assets+'openmind-'+mode+'-'+hash+'.svg'
+}
 const pages=['README.md',...['en','ja','ko','zh-TW'].map(lang=>'docs/'+lang+'/README.md')]
 
 for(const [index,file] of pages.entries())test(file+' 的语言导航、链接和插图对应大纲',()=>{
@@ -12,9 +19,18 @@ for(const [index,file] of pages.entries())test(file+' 的语言导航、链接�
   for(const page of pages)if(page!==file)assert.ok(local.includes(page),page)
   const repo='https://github.com/yht-4403/openmind'
   const demo=repo+'/releases/download/v'+require('../package.json').version+'/openmind-alipay-refund'
-  assert.deepEqual(targets.filter(t=>t.startsWith('https:')),[demo+'.webp',demo+'.html'])
-  assert.ok(md.includes('<img src="'+demo+'.webp"'))
-  assert.doesNotMatch(md,/\.mp4|\[!\[|<details|openmind-(marketing|bakery)/i)
+  const preview=targets.find(t=>t.startsWith(assets)&&t.endsWith('.webp'))
+  assert.ok(preview && /^openmind-alipay-refund-preview-[a-f0-9]{12}\.webp$/.test(preview.slice(assets.length)))
+  const movie=targets.find(t=>t.startsWith(assets)&&t.endsWith('.mp4'))
+  assert.ok(movie && /^openmind-alipay-refund-[a-f0-9]{12}\.mp4$/.test(movie.slice(assets.length)))
+  assert.deepEqual(targets.filter(t=>t.startsWith('https:')),[brand('night'),brand('day'),movie,preview,movie,demo+'.html'])
+  const main=fs.readFileSync('README.md','utf8')
+  for(const page of [main,md]){
+    assert.ok(page.includes('<a href="'+movie+'"><img src="'+preview+'"'))
+    assert.ok(page.includes('srcset="'+brand('night')+'"'))
+    assert.ok(page.includes('src="'+brand('day')+'"'))
+  }
+  assert.doesNotMatch(md,/<video|\[!\[|<details|openmind-(marketing|bakery)/i)
   assert.equal((md.match(/^- \*\*.+?\*\* · /gm)||[]).length,5)
   assert.deepEqual(md.split('\n').filter(line=>line.startsWith('>')&&line.includes(repo)),['> <'+repo+'>'])
   assert.ok(!local.some(t=>['PANEL.md','GUIDE.md','DIAGRAMS.md','LICENSE'].includes(t)))

@@ -4,16 +4,16 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../readme/brand-night.svg">
-    <img src="../readme/brand-day.svg" width="100%" alt="openmind">
+    <source media="(prefers-color-scheme: dark)" srcset="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-night-8f94cb61cc94.svg">
+    <img src="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-day-1ce6b4363400.svg" width="100%" alt="openmind">
   </picture>
 </p>
 
 <p align="center"><strong>Build a mind map as you chat with AI</strong></p>
 
-<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="Interactive map of two refunds for a sample order"></p>
+<p align="center"><a href="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-alipay-refund-d745f1d8f935.mp4"><img src="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-alipay-refund-preview-d6597db01783.webp" width="100%" alt="Interactive map of two refunds for a sample order"></a></p>
 
-<p align="center"><a href="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html">Download the interactive map (HTML)</a></p>
+<p align="center"><a href="https://assets.onlybuiltcounts.cn/jc/github/openmind/openmind-alipay-refund-d745f1d8f935.mp4">Watch the 30-second demo</a> · <a href="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html">Download the interactive map (HTML)</a></p>
 
 ## Features
 
