@@ -82,3 +82,37 @@ test('静态序号按深度、折叠和同级次序绘制，原大纲不变',()=
  assert.equal(style.text,data)
  assert.deepEqual(layout(tree,style,s=>s.length*16).nodes.map(n=>n.number),[0,1,0,0,2,0])
 })
+
+test('横向正文按实测字宽排满一行，序号和窗口不挤占正文，向下布局仍适配窗口',()=>{
+ const first='春'.repeat(31),tail='夏秋冬'
+ const {tree,style}=api.prepare('# 读书计划\n## 记录\n- '+first+tail+'\n- '+'AB'.repeat(32))
+ const measure=(s,f)=>[...s].reduce((w,c)=>w+(c==='A'||c==='B'?f/2:f),0)
+ for(const options of [{},{compact:true,viewport:670},{compact:true,viewport:390,linked:true}]){
+   const {nodes}=layout(tree,{...style,...options,reading:true},measure)
+   assert.deepEqual(nodes[2].rows,[first,tail])
+   assert.deepEqual(nodes[3].rows,['AB'.repeat(31),'AB'])
+ }
+ const column=layout(tree,{...style,compact:true,column:320,viewport:320},measure)
+ assert(column.nodes[2].rows.length>2)
+ for(const n of column.nodes)assert(n.x+n.w<=320)
+})
+
+test('分叉居中取中间子项的标题锚点，左右独立，附件和折叠不影响对齐',()=>{
+ const {tree,style}=api.prepare('# 旅行\n## 路线\n- 出发\n- 车站\n- 到达\n- '+'山'.repeat(65)+'\n  - 观景\n  - 拍照\n## 返程\n- 短句\n- 回程\n- '+'林'.repeat(65)+'\n## 装备\n- 相机\n## 其他')
+ const last=tree.children[0].children[3]
+ last.imageKey='map'
+ tree.children[1].htmlKey='info'
+ for(const dir of [0,1,2])for(const folded of [[],[last.id]]){
+   const {nodes,height}=layout(tree,{...style,compact:true,layout:dir,viewport:670,folded},(s,f)=>s.length*f)
+   for(const n of nodes){
+     assert(n.y-n.h/2>=56&&n.y+n.h/2<=height-56)
+     for(const side of [true,false]){
+       const group=n.kids.filter(k=>(k.x>n.x)===side)
+       if(!group.length)continue
+       const middle=Math.floor(group.length/2)
+       assert.equal(n.titleY,(group[middle].titleY+group[group.length-1-middle].titleY)/2)
+     }
+     for(const m of nodes)if(m!==n)assert(n.x+n.w<=m.x||m.x+m.w<=n.x||Math.abs(n.y-m.y)>=(n.h+m.h)/2)
+   }
+ }
+})

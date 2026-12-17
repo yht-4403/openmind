@@ -83,6 +83,21 @@ fs.mkdirSync(out,{recursive:true})
       assert(result.live.some(d=>!d.includes(' V ')))
     }
   }
+  // 第一条短，最后一条跨行，父节点应落在中间两条连线之间。
+  await p.setViewportSize({width:1440,height:840})
+  await p.evaluate(()=>create('# 现场记录\n## 第一站\n- 出发\n- 进站\n- 乘车\n- '+'山'.repeat(31)+'最后一站\n## 第二站\n- 抵达','map','numbered'))
+  for(const direction of [0,1,2]){
+    const result=await p.evaluate(async dir=>{
+      restyle('layout',dir)
+      const group=[...engine.nodes.querySelectorAll('me-main>me-wrapper')].find(w=>w.innerText.includes('第一站'))
+      const mid=el=>{const r=el.getBoundingClientRect();return r.y+r.height/2}
+      const c=[...group.querySelectorAll('me-tpc')].map(mid)
+      const svg=new DOMParser().parseFromString(await vector().text(),'image/svg+xml')
+      return {error:Math.abs(c[0]-(c[2]+c[3])/2),lines:[...svg.querySelectorAll('text')].map(t=>t.textContent)}
+    },direction)
+    assert(result.error<1,JSON.stringify(result))
+    assert(result.lines.includes('山'.repeat(31))&&result.lines.includes('最后一站'))
+  }
   const touch=await browser.newPage({viewport:{width:390,height:800},hasTouch:true,offline:true})
   await touch.goto(p.url())
   await touch.locator('#railToggle').tap()

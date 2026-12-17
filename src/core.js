@@ -22,6 +22,21 @@ function colors(id=3,override){
   const root=id>=7?'#252537':'#ffffff'
   return {name,bg,ink,color,root,palette:palette||[ink]}
 }
+// 分叉按可见子项的标题中心对齐。奇数对准中间一条，偶数取中间两条的中点。
+// 分别记录锚点上、下的占用高度，换行、图片和后代仍占空间。
+function forkBounds(kids,gap){
+  const middle=Math.floor(kids.length/2)
+  let height=0,above=0
+  kids.forEach((kid,i)=>{
+    if(i)height+=gap??kid.gapBefore
+    const y=height+kid.above
+    if(i===middle-1)above=y
+    if(i===middle)above=kids.length%2?y:(above+y)/2
+    height=y+kid.below
+  })
+  return {above,below:height-above}
+}
+const bodyWidth=500
 // 连线止于文本块边缘。子节点的文字无论换几行，都从垂直中心接入。
 function orthogonal(x1,y1,x2,y2){
   // 引擎逐层取整后的节点中心可能相差一个 CSS 像素，近水平边只走一段。
@@ -89,5 +104,5 @@ function wheelZoom(apply){
     }else step(e,continuous)
   }
 }
-return {themes,colors,orthogonal,scaleFor,siblingNumber,badgeColors,badgeSize,label,wheelZoom}
+return {themes,colors,bodyWidth,forkBounds,orthogonal,scaleFor,siblingNumber,badgeColors,badgeSize,label,wheelZoom}
 })())

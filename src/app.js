@@ -31,6 +31,7 @@ const O=window.Outline
 const seed=document.getElementById('seed')?.textContent
 const key=seed?'jc-mindmap:standalone:'+document.getElementById('seed').dataset.key:'jc-mindmap:1'
 const {themes,orthogonal}=MapCore
+$('map').style.setProperty('--body-width',MapCore.bodyWidth+'px')
 const layouts=[['right','向右逻辑图',Engine.RIGHT],['both','双向导图',Engine.SIDE],['left','向左逻辑图',Engine.LEFT]]
 const demo=`# 旅行摄影
 ## 出发前
@@ -110,6 +111,34 @@ function theme(){
     '--node-gap-x':'23px','--node-gap-y':'0px','--selected':ink,'--bgcolor':bg}}
 }
 
+// 编辑器用浏览器实际排版的高度，与面板共用分叉中点算法。
+// 先读完全部尺寸，再一起设置间距，避免逐节点反复触发布局。
+function centerForks(nodes){
+  const offsets=[]
+  function align(head,groups){
+    const style=getComputedStyle(head)
+    const half=parseFloat(style.height)/2
+    const above=Math.max(half+parseFloat(style.marginBottom),...groups.map(g=>g.above))
+    const below=Math.max(half,...groups.map(g=>g.below))
+    offsets.push([head,above-half])
+    for(const g of groups)offsets.push([g.el,above-g.above])
+    return {above,below}
+  }
+  function group(el){
+    const kids=Array.from(el.children,wrapper=>{
+      const head=wrapper.firstElementChild,sub=head.nextElementSibling
+      const bounds=align(head,sub?.tagName==='ME-CHILDREN'?[group(sub)]:[])
+      return {...bounds,gapBefore:parseFloat(getComputedStyle(wrapper).marginTop)}
+    })
+    const {above,below}=MapCore.forkBounds(kids)
+    const outer=kids[0]?.gapBefore||0
+    return {el,above:above+outer,below:below+outer}
+  }
+  const root=nodes.querySelector('me-root')
+  if(!root)return
+  align(root,Array.from(nodes.querySelectorAll('me-main'),group))
+  for(const [el,top] of offsets)el.style.marginTop=top+'px'
+}
 function primary({pL,pW,pT,pH,cL,cT,cH,cW,direction}){
   const left=direction==='lhs',x=left?pL:pL+pW,y=left?cL+cW:cL
   return orthogonal(x,pT+pH/2,y,cT+cH/2)
@@ -324,9 +353,13 @@ function render(){
       else engine.move(-e.deltaX,-e.deltaY)
     },
     scaleMin:.01,scaleMax:2,generateMainBranch:primary,generateSubBranch:secondary,mouseSelectionButton:2})
-  engine.init({nodeData:O.normalize(tree)})
+  const owner=engine,link=owner.linkDiv.bind(owner)
+  owner.linkDiv=branch=>{
+    centerForks(owner.nodes)
+    link(branch)
+  }
+  owner.init({nodeData:O.normalize(tree)})
   dirty=false
-  const owner=engine
   function sync(){
     if(engine!==owner)return
     try{

@@ -239,7 +239,10 @@ window.createMindmapView=function({onEdit,asset,storageKey,onProgress,onChapter,
       const box=bounds(list)
       return box.w*.84<=available&&box.h*.84<=high
     }
-    if(!fits(group))group=[head]
+    // 横向导图的正文不随窗口变窄而重排。聚焦时先容纳这一组的行宽，
+    // 子项过多时仍以标题为准，避免为了容纳整列而缩成小字。
+    const branch=bounds(group)
+    if(!fits(group)&&(column()||branch.h*Math.min(.84,available/branch.w)>high))group=[head]
     if(parent&&(!clean||!head.kids.length||column())&&fits([parent,...group]))group.unshift(parent)
     const box=bounds(group)
     scale=Math.max(.01,Math.min(Math.max(1,scale),available/box.w,high/box.h))
