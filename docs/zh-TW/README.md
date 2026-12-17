@@ -11,13 +11,9 @@
 
 <p align="center"><strong>和 AI 邊聊邊畫心智圖</strong></p>
 
-## 用一張心智圖看懂支付寶分次退款
+<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="展開範例訂單的兩次退款與退券時間"></p>
 
-在這筆模擬訂單中，買家用了 30 元折價券，實付 270 元。先退滑鼠，再退鍵盤。點開分支，看看兩次各退多少錢，折價券何時退回。
-
-<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="用一張心智圖看懂支付寶分次退款"></p>
-
-[下載體驗 HTML](https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html)
+<p align="center"><a href="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html">下載互動心智圖（HTML）</a></p>
 
 ## 功能
 

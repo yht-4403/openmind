@@ -11,13 +11,9 @@
 
 <p align="center"><strong>AI と話しながらマインドマップを作る</strong></p>
 
-## Alipay で 1 件の注文を 2 回に分けて返金する流れ
+<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="サンプル注文の分割返金をマップで確認"></p>
 
-この架空の注文では、購入者は 30 元分のクーポンを使い、270 元を支払いました。マウス、キーボードの順に返品します。各枝を開くと、返金額とクーポンが戻るタイミングがわかります。
-
-<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="Alipay で 1 件の注文を 2 回に分けて返金する流れ"></p>
-
-[体験版 HTML をダウンロード](https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html)
+<p align="center"><a href="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html">インタラクティブなマップをダウンロード（HTML）</a></p>
 
 ## 機能
 

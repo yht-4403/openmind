@@ -11,15 +11,9 @@
 
 <p align="center"><strong>和 AI 边聊边画思维导图</strong></p>
 
-## 用一张思维导图讲清支付宝分次退款
+<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="模拟订单的两次退款，展开导图查看金额与退券时间"></p>
 
-这笔模拟订单里，鼠标 100 元，键盘 200 元。买家用了一张 30 元券，实付 270 元。
-
-买家先退鼠标，收到 100 元。再退键盘时，剩下的 170 元和那张 30 元券都退回来了。
-
-<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="支付宝分次退款演示，依次展开退鼠标、退键盘和退款结果三个分支"></p>
-
-[下载互动导图（HTML）](https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html)，用浏览器打开。点开「退款结果」分支里的时间轴，核对两次退款明细。
+<p align="center"><a href="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html">下载互动导图（HTML）</a></p>
 
 ## 绘制、编辑和阅读导图
 

@@ -11,13 +11,9 @@
 
 <p align="center"><strong>AI와 대화하며 마인드맵 만들기</strong></p>
 
-## 알리페이에서 한 주문을 두 번에 나눠 환불하는 과정
+<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="예시 주문의 두 차례 환불 과정을 보여 주는 마인드맵"></p>
 
-이 가상 주문에서 구매자는 30위안 쿠폰을 쓰고 270위안을 결제했습니다. 마우스를 먼저 반품한 다음 키보드를 반품합니다. 각 가지를 열면 두 번의 환불 금액과 쿠폰을 돌려받는 시점을 확인할 수 있습니다.
-
-<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="알리페이에서 한 주문을 두 번에 나눠 환불하는 과정"></p>
-
-[체험용 HTML 다운로드](https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html)
+<p align="center"><a href="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html">인터랙티브 마인드맵 다운로드 (HTML)</a></p>
 
 ## 기능
 

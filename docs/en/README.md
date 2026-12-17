@@ -11,13 +11,9 @@
 
 <p align="center"><strong>Build a mind map as you chat with AI</strong></p>
 
-## Follow two Alipay refunds on one order
+<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="Interactive map of two refunds for a sample order"></p>
 
-In this example, a shopper uses a 30 yuan coupon and pays 270 yuan. They return the mouse first, then the keyboard. Open each branch to see how much they get back each time and when the coupon is returned.
-
-<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="Follow two Alipay refunds on one order"></p>
-
-[Download the HTML demo](https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html)
+<p align="center"><a href="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html">Download the interactive map (HTML)</a></p>
 
 ## Features
 
