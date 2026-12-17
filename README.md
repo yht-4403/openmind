@@ -13,26 +13,32 @@
 
 ## 用一张思维导图讲清支付宝分次退款
 
-在这笔模拟订单里，买家用了一张 30 元券，实付 270 元。先退鼠标，再退键盘。点开分支，看看两次各退多少钱，优惠券什么时候退回。
+这笔模拟订单里，鼠标 100 元，键盘 200 元。买家用了一张 30 元券，实付 270 元。
 
-<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="用一张思维导图讲清支付宝分次退款"></p>
+买家先退鼠标，收到 100 元。再退键盘时，剩下的 170 元和那张 30 元券都退回来了。
 
-[下载体验 HTML](https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html)
+<p align="center"><img src="https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.webp" width="100%" alt="支付宝分次退款演示，依次展开退鼠标、退键盘和退款结果三个分支"></p>
 
-## 功能
+[下载互动导图（HTML）](https://github.com/yht-4403/openmind/releases/download/v0.10.0/openmind-alipay-refund.html)，用浏览器打开。点开「退款结果」分支里的时间轴，核对两次退款明细。
 
-- **对话画图** · 在 AI 对话框里查看思维导图。继续追问，右侧面板会实时更新同一张图。
+## 绘制、编辑和阅读导图
+
+- **对话画图** · 在 AI 对话中查看导图。继续追问时，AI 会在右侧面板更新同一张图。
 - **双向编辑** · 随时切换大纲和思维导图，在一边修改，另一边自动同步。
-- **引导阅读** · 自动给分支编号，跟着 AI 的讲解逐个聚焦分支。
+- **引导阅读** · openmind 自动给分支编号，你可以跟着 AI 的讲解逐个查看分支。
 - **嵌入图片和 HTML** · 在任意节点添加图片、图表、知识卡片和互动问答。
-- **多种图形** · 在思维导图的分支中打开流程图、架构图、关系网络图、时序图、时间轴和泳道图。子图之间可以互相跳转。
+- **打开子图** · 从导图分支打开流程图、架构图、关系网络图、时序图、时间轴和泳道图。子图之间可以互相跳转。
 
 ## 让 AI 安装 openmind
 
-把这段话发给能在电脑上运行命令的 AI。右侧显示导图需要客户端支持分屏。
+面板支持 macOS 和 Linux，暂不支持原生 Windows。要在对话右侧查看导图，客户端还需支持分屏。
+
+把下面这段话发给能在电脑上运行命令的 AI。
 
 > 帮我安装 openmind。请按仓库里的 PANEL.md 选择适合这台电脑的版本。请记住，以后每次对话需要画图时，都用 openmind，优先在右侧打开。我继续追问时，请更新同一张图，保留我的修改。
 >
 > <https://github.com/yht-4403/openmind>
 
 装好后直接说「用 openmind 帮我梳理这份材料，边讲边画」。
+
+要把 Markdown 大纲导出为 PNG、SVG 或可编辑的 HTML，请看[命令行示例](API.md#cli)。
